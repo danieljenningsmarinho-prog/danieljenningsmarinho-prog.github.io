@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prospecção Silcard</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root{
+  --bg:#f5f6f8; --panel:#fff; --ink:#16202c; --muted:#5d6b7a; --line:#dde2e8;
+  --brand:#0b5cad; --brand-ink:#fff; --ok:#1d8a4e; --warn:#b7791f; --bad:#b83232; --chip:#eef2f7;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f141a; --panel:#18202a; --ink:#e6ebf1; --muted:#97a3b0; --line:#2a3440;
+    --brand:#4b9bea; --brand-ink:#0b1420; --ok:#4cc38a; --warn:#e3a94a; --bad:#ef6b6b; --chip:#222c37;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:16px;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{margin:0;font-size:20px}
+header p{margin:4px 0 0;color:var(--muted);font-size:14px}
+main{display:grid;grid-template-columns:360px 1fr;gap:16px;padding:16px;max-width:1500px;margin:0 auto}
+main > *{min-width:0}
+@media (max-width:900px){main{grid-template-columns:1fr;padding:12px 16px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:16px}
+.card h2{font-size:15px;margin:0 0 10px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input,select,textarea,button{font:inherit;color:inherit}
+input[type=text],input[type=password],select,textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+textarea{min-height:70px;resize:vertical}
+button{border:1px solid var(--line);background:var(--chip);border-radius:8px;padding:8px 12px;cursor:pointer}
+button.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-weight:600}
+button:disabled{opacity:.55;cursor:wait}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row > *{flex:1 1 auto}
+.check{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--ink);margin:6px 0}
+.check input{width:auto}
+.muted{color:var(--muted);font-size:13px}
+.cities{max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg)}
+.cities .check{margin:2px 0}
+#map{height:430px;border-radius:10px;border:1px solid var(--line)}
+#status{font-size:13px;color:var(--muted);min-height:20px;margin-top:8px;white-space:pre-line}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.stat{background:var(--chip);border-radius:8px;padding:6px 10px;font-size:13px}
+.stat b{font-size:16px;display:block}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.toolbar input,.toolbar select{flex:1 1 160px;width:auto}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;cursor:pointer;white-space:nowrap}
+td .name{font-weight:600}
+td .addr{color:var(--muted);font-size:12px}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;background:var(--chip);margin:2px 4px 0 0}
+.tag.ind{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.tag.chain{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.tag.maybe{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
+.score{font-weight:700;font-variant-numeric:tabular-nums}
+td select{padding:4px 6px;font-size:13px}
+td textarea{min-height:34px;font-size:13px;padding:4px 6px}
+.actions a{display:inline-block;margin:2px 6px 2px 0;font-size:13px;color:var(--brand)}
+details summary{cursor:pointer;font-weight:600;font-size:14px}
+.pill-ok{color:var(--ok)} .pill-bad{color:var(--bad)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Prospecção Silcard: mercados do interior</h1>
+  <p>Encontra mercados independentes no interior do Amazonas e de Rondônia, pelo Google Maps e pelo OpenStreetMap, e organiza os leads.</p>
+</header>
+
+<main>
+<aside>
+  <section class="card">
+    <h2>1. Onde buscar</h2>
+    <label for="uf">Estado</label>
+    <select id="uf">
+      <option value="AM">Amazonas (interior, sem Manaus)</option>
+      <option value="RO">Rondônia (interior, sem Porto Velho)</option>
+    </select>
+    <label>Cidades <span class="muted" id="cityCount"></span></label>
+    <div class="row" style="margin-bottom:6px">
+      <button type="button" id="selAll">Todas</button>
+      <button type="button" id="selNone">Nenhuma</button>
+    </div>
+    <input type="text" id="cityFilter" placeholder="Filtrar cidade…" style="margin-bottom:6px">
+    <div class="cities" id="cities"></div>
+  </section>
+
+  <section class="card">
+    <h2>2. Fontes</h2>
+    <label class="check"><input type="checkbox" id="useGoogle" checked> Google Maps (precisa de chave)</label>
+    <label class="check"><input type="checkbox" id="useOsm" checked> OpenStreetMap (grátis)</label>
+    <label for="gkey">Chave da API do Google Maps</label>
+    <input type="password" id="gkey" placeholder="AIza…" autocomplete="off">
+    <p class="muted">Fica salva só neste navegador. Ative "Maps JavaScript API" e "Places API (New)" no Google Cloud e restrinja a chave ao endereço deste site.</p>
+    <label for="terms">Termos de busca no Google (um por linha)</label>
+    <textarea id="terms">supermercado
+mercado
+mercearia
+minibox
+comercial</textarea>
+  </section>
+
+  <section class="card">
+    <button class="primary" id="run" style="width:100%">Buscar mercados</button>
+    <div id="status"></div>
+  </section>
+
+  <section class="card">
+    <details>
+      <summary>Redes grandes a excluir</summary>
+      <p class="muted">Um nome por linha. Quem bater com um destes é marcado como rede e fica fora da lista por padrão. Também marco como "possível rede" o nome que aparece em 3 ou mais cidades.</p>
+      <textarea id="chains" style="min-height:160px"></textarea>
+    </details>
+  </section>
+
+  <section class="card">
+    <details open>
+      <summary>Operação Silcard e mensagem</summary>
+      <label for="pitch">Resumo da operação (cole aqui)</label>
+      <textarea id="pitch" placeholder="Como funciona o cartão Silcard para o mercado: taxa, repasse, limite do cliente, o que o mercado ganha…" style="min-height:120px"></textarea>
+      <label for="msg">Mensagem do WhatsApp</label>
+      <textarea id="msg" style="min-height:110px">Olá, tudo bem? Falo com o responsável pelo {nome}, em {cidade}? Trabalho com a Silcard, um cartão de crédito próprio para o mercado oferecer aos clientes que já compram aí. Posso te explicar em 5 minutos como funciona?</textarea>
+      <p class="muted">Use {nome} e {cidade}. O botão WhatsApp de cada lead já sai com essa mensagem.</p>
+    </details>
+  </section>
+</aside>
+
+<section>
+  <div class="card" style="padding:8px"><div id="map"></div></div>
+
+  <div class="card">
+    <div class="stats" id="stats"></div>
+    <div class="toolbar">
+      <input type="text" id="q" placeholder="Buscar por nome, bairro…">
+      <select id="fCity"><option value="">Todas as cidades</option></select>
+      <select id="fStatus">
+        <option value="">Todos os status</option>
+      </select>
+      <select id="fKind">
+        <option value="ind">Só independentes</option>
+        <option value="all">Incluir redes</option>
+      </select>
+      <button type="button" id="csv">Exportar CSV</button>
+      <button type="button" id="clear" title="Apaga os leads salvos neste navegador">Limpar</button>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr>
+          <th data-sort="score">Nota</th>
+          <th data-sort="name">Mercado</th>
+          <th data-sort="city">Cidade</th>
+          <th data-sort="reviews">Avaliações</th>
+          <th>Contato</th>
+          <th data-sort="status">Status</th>
+          <th>Anotações</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p class="muted" id="empty">Nenhum lead ainda. Escolha as cidades e clique em "Buscar mercados".</p>
+  </div>
+</section>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+"use strict";
+// ---------- Dados base ----------
+const STATES = {
+  AM: { name: "Amazonas", ibge: 13, capital: "Manaus", center: [-4.5, -63.5], zoom: 5,
+    cities: ["Alvarães","Amaturá","Anamã","Anori","Apuí","Atalaia do Norte","Autazes","Barcelos","Barreirinha","Benjamin Constant","Beruri","Boa Vista do Ramos","Boca do Acre","Borba","Caapiranga","Canutama","Carauari","Careiro","Careiro da Várzea","Coari","Codajás","Eirunepé","Envira","Fonte Boa","Guajará","Humaitá","Ipixuna","Iranduba","Itacoatiara","Itamarati","Itapiranga","Japurá","Juruá","Jutaí","Lábrea","Manacapuru","Manaquiri","Manicoré","Maraã","Maués","Nhamundá","Nova Olinda do Norte","Novo Airão","Novo Aripuanã","Parintins","Pauini","Presidente Figueiredo","Rio Preto da Eva","Santa Isabel do Rio Negro","Santo Antônio do Içá","São Gabriel da Cachoeira","São Paulo de Olivença","São Sebastião do Uatumã","Silves","Tabatinga","Tapauá","Tefé","Tonantins","Uarini","Urucará","Urucurituba"] },
+  RO: { name: "Rondônia", ibge: 11, capital: "Porto Velho", center: [-10.9, -62.8], zoom: 6,
+    cities: ["Alta Floresta D'Oeste","Alto Alegre dos Parecis","Alto Paraíso","Alvorada D'Oeste","Ariquemes","Buritis","Cabixi","Cacaulândia","Cacoal","Campo Novo de Rondônia","Candeias do Jamari","Castanheiras","Cerejeiras","Chupinguaia","Colorado do Oeste","Corumbiara","Costa Marques","Cujubim","Espigão D'Oeste","Governador Jorge Teixeira","Guajará-Mirim","Itapuã do Oeste","Jaru","Ji-Paraná","Machadinho D'Oeste","Ministro Andreazza","Mirante da Serra","Monte Negro","Nova Brasilândia D'Oeste","Nova Mamoré","Nova União","Novo Horizonte do Oeste","Ouro Preto do Oeste","Parecis","Pimenta Bueno","Pimenteiras do Oeste","Presidente Médici","Primavera de Rondônia","Rio Crespo","Rolim de Moura","Santa Luzia D'Oeste","São Felipe D'Oeste","São Francisco do Guaporé","São Miguel do Guaporé","Seringueiras","Teixeirópolis","Theobroma","Urupá","Vale do Anari","Vale do Paraíso","Vilhena"] }
+};
+const DEFAULT_CHAINS = ["Atacadão","Assaí","Carrefour","Makro","DB Supermercados","Nova Era","Irmãos Gonçalves","Fort Atacadista","Atack","Pátio Gourmet","Mateus","Grupo Mateus","Big Bompreço","Walmart","Pão de Açúcar","Extra"];
+const STATUSES = [["novo","Novo"],["contatar","A contatar"],["contatado","Contatado"],["interessado","Interessado"],["visita","Visita marcada"],["fechado","Fechado"],["descartado","Descartado"]];
+const STATUS_COLOR = {novo:"#0b5cad",contatar:"#6a4fc9",contatado:"#b7791f",interessado:"#1d8a4e",visita:"#0f8f8f",fechado:"#145c33",descartado:"#8a94a0"};
+const GOOGLE_FIELDS = ["id","displayName","formattedAddress","location","nationalPhoneNumber","internationalPhoneNumber","rating","userRatingCount","websiteURI","googleMapsURI","businessStatus","primaryType","types"];
+
+// ---------- Estado e armazenamento ----------
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem("silcard:"+k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem("silcard:"+k, JSON.stringify(v)); }catch(e){} }
+};
+let leads = store.get("leads", {});          // id -> lead
+let sortKey = "score", sortDir = -1;
+const $ = s => document.querySelector(s);
+const norm = s => (s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[’`´]/g,"'").replace(/\s+/g," ").trim();
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const setStatus = t => { $("#status").textContent = t; };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// ---------- Campos persistentes ----------
+function bindPersist(id, def){
+  const el = $("#"+id); const v = store.get("f:"+id, def);
+  if (el.type === "checkbox") { el.checked = v; el.addEventListener("change", () => store.set("f:"+id, el.checked)); }
+  else { el.value = v; el.addEventListener("input", () => store.set("f:"+id, el.value)); }
+}
+bindPersist("gkey", ""); bindPersist("terms", $("#terms").value); bindPersist("pitch", "");
+bindPersist("msg", $("#msg").value); bindPersist("chains", DEFAULT_CHAINS.join("\n"));
+bindPersist("useGoogle", true); bindPersist("useOsm", true); bindPersist("uf", "AM");
+bindPersist("fKind", "ind");
+
+// ---------- Cidades ----------
+let selected = new Set(store.get("cities", []));
+async function loadCities(){
+  const st = STATES[$("#uf").value];
+  let list = st.cities;
+  try {
+    const r = await fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${st.ibge}/municipios`);
+    if (r.ok) { const j = await r.json(); const names = j.map(m => m.nome).filter(n => n !== st.capital); if (names.length > 20) list = names; }
+  } catch(e) { /* usa a lista embutida */ }
+  list = [...list].sort((a,b) => a.localeCompare(b,"pt-BR"));
+  const box = $("#cities"); box.innerHTML = "";
+  list.forEach(c => {
+    const l = document.createElement("label"); l.className = "check"; l.dataset.n = norm(c);
+    l.innerHTML = `<input type="checkbox" value="${esc(c)}" ${selected.has(c)?"checked":""}> ${esc(c)}`;
+    box.appendChild(l);
+  });
+  box.onchange = e => { if (e.target.checked) selected.add(e.target.value); else selected.delete(e.target.value); saveCities(); };
+  map.setView(st.center, st.zoom);
+  saveCities();
+}
+function visibleCityInputs(){ return [...$("#cities").querySelectorAll("label")].filter(l => l.style.display !== "none").map(l => l.querySelector("input")); }
+function saveCities(){
+  const all = [...$("#cities").querySelectorAll("input")];
+  const n = all.filter(i => i.checked).length;
+  $("#cityCount").textContent = `(${n} de ${all.length} marcadas)`;
+  store.set("cities", [...selected]);
+}
+$("#selAll").onclick = () => { visibleCityInputs().forEach(i => { i.checked = true; selected.add(i.value); }); saveCities(); };
+$("#selNone").onclick = () => { visibleCityInputs().forEach(i => { i.checked = false; selected.delete(i.value); }); saveCities(); };
+$("#cityFilter").oninput = e => { const q = norm(e.target.value); $("#cities").querySelectorAll("label").forEach(l => l.style.display = l.dataset.n.includes(q) ? "" : "none"); };
+$("#uf").addEventListener("change", loadCities);
+
+// ---------- Mapa ----------
+const map = L.map("map").setView(STATES.AM.center, 5);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
+const layer = L.layerGroup().addTo(map);
+
+// ---------- Google Maps ----------
+let googleReady = null;
+function loadGoogle(key){
+  if (googleReady) return googleReady;
+  googleReady = new Promise((resolve, reject) => {
+    window.__gmInit = () => resolve();
+    window.gm_authFailure = () => reject(new Error("A chave do Google foi recusada. Confira se ela é válida, se a Maps JavaScript API e a Places API (New) estão ativas e se este endereço está liberado na restrição da chave."));
+    const s = document.createElement("script");
+    s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(key)}&v=weekly&libraries=places&language=pt-BR&region=BR&loading=async&callback=__gmInit`;
+    s.onerror = () => reject(new Error("Não consegui carregar o Google Maps."));
+    document.head.appendChild(s);
+  }).catch(e => { googleReady = null; throw e; });
+  return googleReady;
+}
+function inCity(address, city, uf){
+  const a = " " + norm(address).replace(/,/g," ,");
+  const c = norm(city);
+  return new RegExp(`[ ,]${c.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")} - ${uf.toLowerCase()}\\b`).test(a);
+}
+async function searchGoogle(city, uf){
+  const { Place } = await google.maps.importLibrary("places");
+  const terms = $("#terms").value.split("\n").map(s => s.trim()).filter(Boolean);
+  const out = [];
+  for (const t of terms) {
+    let res;
+    try {
+      res = await Place.searchByText({ textQuery: `${t} em ${city}, ${STATES[uf].name}, Brasil`, fields: GOOGLE_FIELDS, language: "pt-BR", region: "br", maxResultCount: 20 });
+    } catch(e) { throw new Error("Google: " + (e.message || e)); }
+    for (const p of (res.places || [])) {
+      if (!inCity(p.formattedAddress, city, uf)) continue;
+      if (p.businessStatus && p.businessStatus !== "OPERATIONAL") continue;
+      out.push({
+        id: "g:" + p.id, source: "Google", name: p.displayName, address: p.formattedAddress, city, uf,
+        lat: p.location?.lat(), lng: p.location?.lng(), phone: p.nationalPhoneNumber || "", intlPhone: p.internationalPhoneNumber || "",
+        rating: p.rating ?? null, reviews: p.userRatingCount ?? 0, website: p.websiteURI || "", mapsUrl: p.googleMapsURI || "",
+        type: p.primaryType || ""
+      });
+    }
+    await sleep(250);
+  }
+  return out;
+}
+
+// ---------- OpenStreetMap (Overpass) ----------
+async function searchOsm(city, uf){
+  const re = city.replace(/[.*+?^${}()|[\]\\]/g, ".").replace(/['’]/g, ".");
+  const q = `[out:json][timeout:60];
+area["name"="${STATES[uf].name}"]["admin_level"="4"]->.st;
+area["name"~"^${re}$",i]["admin_level"="8"](area.st)->.c;
+nwr(area.c)["shop"~"^(supermarket|convenience|grocery|general|wholesale|butcher|greengrocer|frozen_food)$"];
+out center tags;`;
+  const hosts = ["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter"];
+  let data = null, lastErr;
+  for (const h of hosts) {
+    try { const r = await fetch(h, { method: "POST", body: "data=" + encodeURIComponent(q) }); if (r.ok) { data = await r.json(); break; } lastErr = "HTTP " + r.status; }
+    catch(e) { lastErr = e.message; }
+  }
+  if (!data) throw new Error("OpenStreetMap: " + lastErr);
+  return data.elements.filter(e => e.tags && e.tags.name).map(e => {
+    const t = e.tags;
+    const addr = [t["addr:street"], t["addr:housenumber"], t["addr:suburb"] || t["addr:neighbourhood"]].filter(Boolean).join(", ");
+    return {
+      id: `o:${e.type}/${e.id}`, source: "OSM", name: t.name, address: addr ? `${addr} - ${city}/${uf}` : `${city}/${uf}`, city, uf,
+      lat: e.lat ?? e.center?.lat, lng: e.lon ?? e.center?.lon, phone: t.phone || t["contact:phone"] || t["contact:whatsapp"] || "",
+      intlPhone: "", rating: null, reviews: 0, website: t.website || t["contact:website"] || "",
+      mapsUrl: `https://www.openstreetmap.org/${e.type}/${e.id}`, type: t.shop
+    };
+  });
+}
+
+// ---------- Classificação ----------
+function chainList(){ return $("#chains").value.split("\n").map(norm).filter(Boolean); }
+function baseName(n){ return norm(n).replace(/\b(supermercados?|mercados?|mercearia|comercial|atacadista|atacado|minibox|mini box|e cia|ltda|me|loja \d+|filial.*)\b/g," ").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim(); }
+function classify(){
+  const chains = chainList();
+  const cityCount = {};
+  Object.values(leads).forEach(l => { const b = baseName(l.name); if (b.length < 3) return; (cityCount[b] ||= new Set()).add(l.city); });
+  Object.values(leads).forEach(l => {
+    const n = norm(l.name);
+    const b = baseName(l.name);
+    if (chains.some(c => c && (n.includes(c)))) l.kind = "chain";
+    else if (b.length >= 3 && cityCount[b] && cityCount[b].size >= 3) l.kind = "maybe";
+    else l.kind = "ind";
+    // Nota 0–100: independência, contato, movimento (avaliações), reputação
+    let s = l.kind === "ind" ? 40 : l.kind === "maybe" ? 15 : 0;
+    if (l.phone) s += 15;
+    s += Math.min(25, Math.round(Math.log10((l.reviews||0) + 1) * 12));
+    if (l.rating != null && l.rating >= 4) s += 8; else if (l.rating != null && l.rating >= 3.5) s += 4;
+    if (/supermarket|grocery|market|convenience|general/.test(l.type || "")) s += 7;
+    if (l.website) s += 5;
+    l.score = Math.min(100, s);
+  });
+}
+function mergeLead(n){
+  const old = leads[n.id];
+  // Evita duplicar o mesmo mercado vindo do Google e do OSM
+  if (!old) {
+    const dup = Object.values(leads).find(l => l.source !== n.source && l.city === n.city && baseName(l.name) === baseName(n.name) && l.lat && n.lat && Math.abs(l.lat-n.lat) < 0.003 && Math.abs(l.lng-n.lng) < 0.003);
+    if (dup) { if (!dup.phone && n.phone) dup.phone = n.phone; return false; }
+  }
+  leads[n.id] = Object.assign({ status: "novo", notes: "", found: new Date().toISOString().slice(0,10) }, old || {}, n, old ? { status: old.status, notes: old.notes, found: old.found } : {});
+  return !old;
+}
+
+// ---------- Busca ----------
+$("#run").onclick = async () => {
+  const uf = $("#uf").value;
+  const cities = [...$("#cities").querySelectorAll("input")].filter(i => i.checked).map(i => i.value);
+  const useG = $("#useGoogle").checked, useO = $("#useOsm").checked;
+  if (!cities.length) return setStatus("Marque pelo menos uma cidade.");
+  if (!useG && !useO) return setStatus("Escolha pelo menos uma fonte.");
+  const key = $("#gkey").value.trim();
+  if (useG && !key) return setStatus("Cole a chave da API do Google, ou desmarque o Google e use só o OpenStreetMap.");
+  $("#run").disabled = true;
+  let added = 0; const errors = [];
+  try {
+    if (useG) { setStatus("Carregando Google Maps…"); await loadGoogle(key); }
+    for (let i = 0; i < cities.length; i++) {
+      const c = cities[i];
+      setStatus(`Buscando ${c} (${i+1} de ${cities.length})… ${added} novos até agora`);
+      const jobs = [];
+      if (useG) jobs.push(searchGoogle(c, uf).catch(e => { errors.push(`${c}: ${e.message}`); return []; }));
+      if (useO) jobs.push(searchOsm(c, uf).catch(e => { errors.push(`${c}: ${e.message}`); return []; }));
+      const results = (await Promise.all(jobs)).flat();
+      results.forEach(r => { if (mergeLead(r)) added++; });
+      classify(); store.set("leads", leads); render();
+      if (useO) await sleep(1200); // respeita o limite do Overpass
+    }
+    setStatus(`Pronto: ${added} mercados novos em ${cities.length} cidade(s).` + (errors.length ? `\nFalhas (${errors.length}):\n` + errors.slice(0,6).join("\n") : ""));
+  } catch(e) {
+    setStatus(e.message);
+  } finally { $("#run").disabled = false; }
+};
+
+// ---------- Tabela, filtros e mapa ----------
+STATUSES.forEach(([v,t]) => $("#fStatus").insertAdjacentHTML("beforeend", `<option value="${v}">${t}</option>`));
+function waLink(l){
+  let d = (l.intlPhone || l.phone || "").replace(/\D/g,"");
+  if (!d) return "";
+  if (!d.startsWith("55")) d = "55" + d.replace(/^0+/,"");
+  const msg = $("#msg").value.replaceAll("{nome}", l.name).replaceAll("{cidade}", l.city);
+  return `https://wa.me/${d}?text=${encodeURIComponent(msg)}`;
+}
+function filtered(){
+  const q = norm($("#q").value), fc = $("#fCity").value, fs = $("#fStatus").value, fk = $("#fKind").value;
+  return Object.values(leads).filter(l =>
+    (fk === "all" || l.kind !== "chain") &&
+    (!fc || l.city === fc) && (!fs || l.status === fs) &&
+    (!q || norm(l.name + " " + l.address + " " + l.notes).includes(q)));
+}
+function render(){
+  const all = Object.values(leads);
+  // filtro de cidades
+  const cur = $("#fCity").value;
+  const cs = [...new Set(all.map(l => l.city))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+  $("#fCity").innerHTML = `<option value="">Todas as cidades</option>` + cs.map(c => `<option ${c===cur?"selected":""}>${esc(c)}</option>`).join("");
+  // números
+  const ind = all.filter(l => l.kind === "ind").length;
+  const withPhone = all.filter(l => l.kind !== "chain" && l.phone).length;
+  const by = s => all.filter(l => l.status === s).length;
+  $("#stats").innerHTML = [["Mercados", all.length],["Independentes", ind],["Com telefone", withPhone],["Cidades", cs.length],["Interessados", by("interessado")+by("visita")],["Fechados", by("fechado")]]
+    .map(([t,v]) => `<div class="stat"><b>${v}</b>${t}</div>`).join("");
+  // linhas
+  const rows = filtered().sort((a,b) => {
+    const x = a[sortKey], y = b[sortKey];
+    return (typeof x === "number" ? (x||0)-(y||0) : String(x||"").localeCompare(String(y||""),"pt-BR")) * sortDir;
+  });
+  $("#empty").style.display = all.length ? "none" : "";
+  $("#tbody").innerHTML = rows.map(l => {
+    const tag = l.kind === "ind" ? `<span class="tag ind">independente</span>` : l.kind === "maybe" ? `<span class="tag maybe">possível rede</span>` : `<span class="tag chain">rede</span>`;
+    const wa = waLink(l);
+    return `<tr data-id="${esc(l.id)}">
+      <td class="score">${l.score}</td>
+      <td><div class="name">${esc(l.name)}</div><div class="addr">${esc(l.address)}</div>${tag}<span class="tag">${esc(l.source)}</span></td>
+      <td>${esc(l.city)}/${esc(l.uf)}</td>
+      <td>${l.reviews ? `${l.reviews}${l.rating!=null?` · ★${l.rating.toFixed(1)}`:""}` : "<span class='muted'>–</span>"}</td>
+      <td class="actions">${l.phone ? esc(l.phone)+"<br>" : "<span class='muted'>sem telefone</span><br>"}
+        ${wa ? `<a href="${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
+        ${l.phone ? `<a href="tel:${esc(l.phone.replace(/[^\d+]/g,""))}">Ligar</a>` : ""}
+        ${l.mapsUrl ? `<a href="${esc(l.mapsUrl)}" target="_blank" rel="noopener">Mapa</a>` : ""}
+        ${l.website ? `<a href="${esc(l.website)}" target="_blank" rel="noopener">Site</a>` : ""}</td>
+      <td><select data-f="status">${STATUSES.map(([v,t]) => `<option value="${v}" ${l.status===v?"selected":""}>${t}</option>`).join("")}</select></td>
+      <td><textarea data-f="notes" placeholder="Dono, horário, retorno…">${esc(l.notes)}</textarea></td>
+    </tr>`;
+  }).join("");
+  // mapa
+  layer.clearLayers();
+  const pts = [];
+  rows.forEach(l => {
+    if (l.lat == null || l.lng == null) return;
+    pts.push([l.lat, l.lng]);
+    L.circleMarker([l.lat, l.lng], { radius: 7, weight: 2, color: "#fff", fillColor: STATUS_COLOR[l.status] || "#0b5cad", fillOpacity: .9 })
+      .bindPopup(`<b>${esc(l.name)}</b><br>${esc(l.address)}<br>${l.phone ? esc(l.phone) : "sem telefone"}<br>Nota ${l.score}`).addTo(layer);
+  });
+  if (pts.length && !render.fitted) { map.fitBounds(pts, { padding: [30,30], maxZoom: 13 }); render.fitted = true; }
+}
+$("#tbody").addEventListener("change", e => {
+  const tr = e.target.closest("tr"); const f = e.target.dataset.f; if (!tr || !f) return;
+  leads[tr.dataset.id][f] = e.target.value; store.set("leads", leads); if (f === "status") render();
+});
+$("#tbody").addEventListener("input", e => {
+  if (e.target.dataset.f !== "notes") return;
+  const tr = e.target.closest("tr"); leads[tr.dataset.id].notes = e.target.value; store.set("leads", leads);
+});
+["#q","#fCity","#fStatus","#fKind"].forEach(s => $(s).addEventListener("input", () => { render.fitted = false; render(); }));
+$("#chains").addEventListener("input", () => { classify(); store.set("leads", leads); render(); });
+document.querySelectorAll("th[data-sort]").forEach(th => th.onclick = () => {
+  const k = th.dataset.sort; sortDir = sortKey === k ? -sortDir : (k === "score" || k === "reviews" ? -1 : 1); sortKey = k; render();
+});
+$("#csv").onclick = () => {
+  const cols = [["score","Nota"],["name","Mercado"],["kind","Tipo"],["address","Endereço"],["city","Cidade"],["uf","UF"],["phone","Telefone"],["reviews","Avaliações"],["rating","Nota Google"],["status","Status"],["notes","Anotações"],["website","Site"],["mapsUrl","Link mapa"],["source","Fonte"],["found","Encontrado em"]];
+  const q = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
+  const lines = [cols.map(c => q(c[1])).join(";")].concat(filtered().map(l => cols.map(c => q(l[c[0]])).join(";")));
+  const blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `leads-silcard-${new Date().toISOString().slice(0,10)}.csv`; a.click();
+};
+$("#clear").onclick = () => { if (confirm("Apagar todos os leads salvos neste navegador?")) { leads = {}; store.set("leads", leads); render(); } };
+
+loadCities(); classify(); render();
+</script>
+</body>
+</html>
