@@ -100,13 +100,19 @@ do Claude"). Cada item virou uma etapa desta skill. `SK=.claude/skills/jennings-
    dia e horário. Não repita tema já feito.
 4. Monte todos, mostre a prévia e a legenda de cada um e agende só os aprovados. Rode o radar de novo no fim.
 
-## 3. Visual (já implementado em `scripts/build.py`)
-- 1080×1350, fundo papel `#f3f2ee`, tinta `#151413`, acento terracota `#e0582b` (títulos) e `#b5401a` (texto pequeno).
-- Títulos em **Instrument Serif** na cor de acento, com a palavra-chave em *itálico*. Corpo em **Inter**, com
-  **negrito** nos termos-chave. Etiquetas, paginação ("02 / 07") e legendas pequenas em **JetBrains Mono** espaçada.
-- Topo: paginação à esquerda e @danieljennings à direita. Kicker mono em terracota, título, filete cinza curto.
-- Faixa visual no meio (foto, panorama ou frase em zoom) e itens numerados em círculos com número em itálico.
-- O Daniel gosta de **fotos** nos slides do miolo (Unsplash com ID conhecido baixa bem do container).
+## 3. Visual: identidade própria do @danieljennings (já implementada em `scripts/build.py`)
+**Não imite o visual de nenhum perfil de referência** (pedido do Daniel em 08/12/2026: "não imite o gio"). Das
+referências vêm só a estratégia, o storytelling e as regras; o visual é dele:
+- 1080×1350, fundo **azul-noite** `#0e1a2b`, texto claro `#f5f3ee`, acento **âmbar** `#f2a93b` (8.9:1), cinza `#a9b4c2`.
+- Títulos em **Plus Jakarta Sans 800** (sans pesada), brancos, alinhados à esquerda, com a palavra-chave em âmbar
+  (`<i>…</i>` vira âmbar, sem itálico; `<span class="hl">…</span>` é uma tarja âmbar). Corpo em **Inter**.
+- Slide de conteúdo: **imagem sangrada** no topo (690 px) com degradê para o azul; abaixo, kicker âmbar com barrinha
+  ("▌1 · A DIRETORIA"), título, itens com número âmbar ("01") e, no rodapé, a etiqueta (`tag`) à esquerda e a ponte
+  para o próximo slide (`caption`) à direita.
+- Capa: imagem na tela toda, degradê embaixo, manchete grande em branco por cima, "ARRASTA →" em âmbar.
+- Diagrama (`flow`), comparação (`compare`) e slide final nas mesmas cores.
+- Imagens: geradas pelo **Nano Banana** a partir do texto de cada slide (seção 3.4) ou fotos que combinam com o
+  texto (seção 3.3).
 
 ### 3.1 As 5 regras de design (revisão obrigatória antes de mostrar a prévia)
 Vieram do segundo post de referência, da @gut1n (instagram.com/p/DfIH4czm2Rp, "carrossel que flopa vs. carrossel que
@@ -197,6 +203,21 @@ configurações do ambiente, em *Network secrets*: host `api.pexels.com`, cabeç
 Uma nova sessão passa a usá-la. Sem a chave, `fotos.py` avisa e para. Nesse caso, use o caminho antigo: monte uma
 folha de contatos com IDs do Unsplash conhecidos (seção 7) e escolha pelo mesmo critério do passo 3. A busca e as
 páginas do site do Unsplash ficam atrás de verificação anti-robô: não tente contorná-la.
+
+### 3.4 Imagens geradas pelo Nano Banana (Gemini)
+1. Em cada slide que leva imagem, escreva `gerar`: a cena que **aquele texto** descreve, concreta (quem, onde,
+   fazendo o quê, luz). Ex.: "Ele pergunta o preço" → "mulher brasileira de uns 35 anos no sofá à noite, digitando no
+   celular, luz da tela no rosto". No `compare`, `gerar` vai dentro de `wrong` e de `right`.
+2. `python3 $SK/scripts/gerar_imagens.py <pasta>` gera as imagens (modelo padrão `gemini-3.1-flash-image`, "Nano
+   Banana 2"; `--modelo gemini-3-pro-image` para o Pro). O script soma o estilo da marca (foto editorial realista,
+   Brasil, sem texto nem logo na imagem), salva em `<pasta>/imagens/` e grava `photo` no spec. `--refazer 3` gera de
+   novo o slide 3.
+3. Confira cada imagem contra o texto (seção 3.3, passo 4): mão com seis dedos, texto inventado na cena ou pessoa
+   que não combina com o slide, refaça.
+4. **Chave:** cabeçalho `x-goog-api-key`. Vem do segredo de rede do ambiente (host `generativelanguage.googleapis.com`)
+   ou de `GEMINI_API_KEY` / `GEMINI_API_KEY_FILE`. Nunca grave a chave no repositório nem na skill.
+   **Geração de imagem não tem cota no plano gratuito** (o erro 429 diz "limit: 0"): o projeto do Google precisa de
+   faturamento ativo (aistudio.google.com → Billing).
 
 ## 4. Fluxo de produção
 ```bash
