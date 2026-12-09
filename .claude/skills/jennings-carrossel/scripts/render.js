@@ -13,8 +13,8 @@ const path = require('path');
   await p.goto('file://' + path.join(dir, 'carrossel.html'), { waitUntil: 'networkidle' });
   await p.evaluate(() => document.fonts.ready);
   const over = await p.evaluate(() => [...document.querySelectorAll('.title')]
-    .map((e, i) => e.scrollWidth > e.clientWidth + 2 ? i : -1).filter(i => i >= 0));
-  if (over.length) console.warn('ATENÇÃO: título largo demais nos slides de conteúdo', over, '-> reduza title_size');
+    .map((e, i) => (e.scrollWidth > e.clientWidth + 2 || e.scrollHeight > e.clientHeight + 4) ? i : -1).filter(i => i >= 0));
+  if (over.length) console.warn('ATENÇÃO: título largo demais nos slides de conteúdo', over, '-> reduza title_size ou o texto');
   // Regra 3 (contraste): mede cada texto contra o fundo do elemento mais próximo que tem cor de fundo.
   // Texto sobre foto não é medido (confira no olho). Mínimo 4.5:1, ou 3:1 em texto >= 32 px (ou >= 24 px em negrito).
   const low = await p.evaluate((W) => {
@@ -31,7 +31,7 @@ const path = require('path');
         if (c && !/rgba\(.*, 0\)|transparent/.test(c)) { bg = c; break; }
         e = e.parentElement;
       }
-      if (overPhoto) continue;
+      if (overPhoto || el.closest('.sobrefoto')) continue;
       bg = bg || getComputedStyle(document.body).backgroundColor;
       const cs = getComputedStyle(el), fg = cs.color;
       const [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x), ratio = (a + 0.05) / (b + 0.05);
