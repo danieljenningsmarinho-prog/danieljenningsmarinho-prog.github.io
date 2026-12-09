@@ -110,7 +110,7 @@ def img(ref, cache, extra=""):
 def cover(s, handle, cache=None):
     """Capa: imagem sangrada na tela toda, degradê embaixo e manchete grande por cima (regra 6)."""
     bg = (f'<div style="position:absolute;inset:0"><img src="{photo(s["photo"], cache)}" style="width:100%;height:100%;object-fit:cover"></div>'
-          f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba({RGB},.5) 0%,rgba({RGB},0) 18%,rgba({RGB},0) 38%,rgba({RGB},.92) 66%,{BG} 100%)"></div>'
+          f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba({RGB},.5) 0%,rgba({RGB},0) 18%,rgba({RGB},0) {s.get('fade',[38,66])[0]}%,rgba({RGB},.92) {s.get('fade',[38,66])[1]}%,{BG} 100%)"></div>'
           if s.get("photo") else "")
     sub = (f'<div class="sobrefoto" style="font-size:40px;line-height:1.25;color:{BODY};margin-top:28px">{s["subtitle"]}</div>'
            if s.get("subtitle") else "")

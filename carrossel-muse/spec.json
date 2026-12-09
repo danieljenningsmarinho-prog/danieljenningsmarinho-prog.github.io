@@ -1,109 +1,114 @@
 {
-  "format": "linha",
-  "handle": "@danieljennings",
-  "tema": "escuro",
-  "slides": [
-    {
-      "type": "cover",
-      "headline": "O <span class=\"hl\">Muse</span> chegou ao Brasil. 10 coisas para quem vende pelo Instagram e WhatsApp.",
-      "size": 80,
-      "photo": "1611262588024-d12430b98920"
-    },
-    {
-      "type": "step",
-      "kick": "O QUE É",
-      "title": "Um agente que <i>faz</i>",
-      "flow": [
-        "Você pede",
-        "O Muse executa",
-        "Você aprova"
-      ],
-      "flow_hl": 1,
-      "caption": "E NO SEU DIA? →",
-      "items": [
-        "Agente pessoal de IA da Meta. Chegou ao Brasil em <b>3 de dezembro</b>, em português.",
-        "Funciona no app, no muse.ai e <b>dentro do WhatsApp</b>. Tem plano grátis, com limite de uso."
-      ]
-    },
-    {
-      "type": "step",
-      "kick": "A SUA AGENDA",
-      "title": "Agenda e e-mail no <i>lugar</i>",
-      "photo": "1588453251771-cd919b362ed4",
-      "caption": "E O INSTAGRAM? →",
-      "items": [
-        "Conecta o seu <b>calendário</b> e organiza os compromissos da semana.",
-        "Lê e resume os seus <b>e-mails</b>. Enviar, só com a sua aprovação."
-      ]
-    },
-    {
-      "type": "step",
-      "kick": "O SEU INSTAGRAM",
-      "title": "Conversa com a sua <i>conta</i>",
-      "photo": "1577563908411-5077b6dc7624",
-      "caption": "E QUANDO VOCÊ ESTÁ NA RUA? →",
-      "items": [
-        "Conecta o seu <b>Instagram</b> e mostra, por exemplo, quem não te segue de volta.",
-        "Você pede pelo <b>WhatsApp</b>, de onde estiver, sem abrir outro app."
-      ]
-    },
-    {
-      "type": "step",
-      "kick": "NA RUA",
-      "title": "Semana de visitas <i>resolvida</i>",
-      "photo": "1503376780353-7e6692767b70",
-      "caption": "E LÁ FORA, O QUE JÁ TEM? →",
-      "items": [
-        "Busca <b>carro</b> na Localiza e reserva na Movida, direto na conversa.",
-        "Compara, compra e refaz pedidos. Toda compra passa pela <b>sua aprovação</b>."
-      ]
-    },
-    {
-      "type": "step",
-      "kick": "LÁ FORA · EUA E CANADÁ",
-      "title": "Muse para pequenas <i>empresas</i>",
-      "photo": "1551288049-bebda4e38f71",
-      "caption": "E QUEM ATENDE O CLIENTE? →",
-      "items": [
-        "Analisa o <b>desempenho</b> das páginas e prepara <b>campanhas</b>.",
-        "Revisa os gastos e avisa quais <b>mensagens</b> precisam de resposta. Sem data para o Brasil."
-      ]
-    },
-    {
-      "type": "step",
-      "kick": "O ATENDENTE",
-      "title": "Para o cliente, é <i>outro</i> agente",
-      "flow": [
-        "Cliente chama",
-        "Business Agent responde",
-        "Marca o horário",
-        "Passa a uma pessoa"
-      ],
-      "flow_hl": 2,
-      "caption": "ENTÃO, ONDE ERRAM? →",
-      "items": [
-        "O <b>Meta Business Agent</b> atende no WhatsApp Business e no Instagram.",
-        "Responde, recomenda do catálogo, <b>marca horário</b> na conversa e qualifica o lead."
-      ]
-    },
-    {
-      "type": "compare",
-      "wrong": {
-        "text": "Achar que o Muse vai <b>atender o seu cliente</b>. Ele trabalha para você.",
-        "photo": "1586892477838-2b96e85e0f96"
-      },
-      "right": {
-        "text": "Muse no <b>seu dia</b>. Um agente com o <b>seu processo</b> no atendimento.",
-        "photo": "1556745757-8d76bdb6984b"
-      }
-    },
-    {
-      "type": "final",
-      "kick": "O RECADO",
-      "message": "O Muse organiza o <i>seu</i> dia. Quem vende ainda é o seu processo.",
-      "size": 80,
-      "closing": "Escreva como você atende, agenda<br>e faz pós-venda. É isso que qualquer IA<br>vai precisar <b>saber</b>.",
-      "sources": "FONTES: META (JUN E DEZ/2026), EXAME, TECHCRUNCH E AXIOS (SET/2026), INFOMONEY"
-    }
-  ]
+ "format": "linha",
+ "handle": "@danieljennings",
+ "tema": "escuro",
+ "slides": [
+  {
+   "type": "cover",
+   "headline": "O <span class=\"hl\">Muse</span> chegou ao Brasil. 10 coisas para quem vende pelo Instagram e WhatsApp.",
+   "size": 72,
+   "photo": "capa-muse.jpg",
+   "bottom": 150,
+   "fade": [
+    52,
+    64
+   ]
+  },
+  {
+   "type": "step",
+   "kick": "O QUE É",
+   "title": "Um agente que <i>faz</i>",
+   "flow": [
+    "Você pede",
+    "O Muse executa",
+    "Você aprova"
+   ],
+   "flow_hl": 1,
+   "caption": "E NO SEU DIA? →",
+   "items": [
+    "Agente pessoal de IA da Meta. Chegou ao Brasil em <b>3 de dezembro</b>, em português.",
+    "Funciona no app, no muse.ai e <b>dentro do WhatsApp</b>. Tem plano grátis, com limite de uso."
+   ]
+  },
+  {
+   "type": "step",
+   "kick": "A SUA AGENDA",
+   "title": "Agenda e e-mail no <i>lugar</i>",
+   "photo": "1588453251771-cd919b362ed4",
+   "caption": "E O INSTAGRAM? →",
+   "items": [
+    "Conecta o seu <b>calendário</b> e organiza os compromissos da semana.",
+    "Lê e resume os seus <b>e-mails</b>. Enviar, só com a sua aprovação."
+   ]
+  },
+  {
+   "type": "step",
+   "kick": "O SEU INSTAGRAM",
+   "title": "Conversa com a sua <i>conta</i>",
+   "photo": "1577563908411-5077b6dc7624",
+   "caption": "E QUANDO VOCÊ ESTÁ NA RUA? →",
+   "items": [
+    "Conecta o seu <b>Instagram</b> e mostra, por exemplo, quem não te segue de volta.",
+    "Você pede pelo <b>WhatsApp</b>, de onde estiver, sem abrir outro app."
+   ]
+  },
+  {
+   "type": "step",
+   "kick": "NA RUA",
+   "title": "Semana de visitas <i>resolvida</i>",
+   "photo": "1503376780353-7e6692767b70",
+   "caption": "E LÁ FORA, O QUE JÁ TEM? →",
+   "items": [
+    "Busca <b>carro</b> na Localiza e reserva na Movida, direto na conversa.",
+    "Compara, compra e refaz pedidos. Toda compra passa pela <b>sua aprovação</b>."
+   ]
+  },
+  {
+   "type": "step",
+   "kick": "LÁ FORA · EUA E CANADÁ",
+   "title": "Muse para pequenas <i>empresas</i>",
+   "photo": "1551288049-bebda4e38f71",
+   "caption": "E QUEM ATENDE O CLIENTE? →",
+   "items": [
+    "Analisa o <b>desempenho</b> das páginas e prepara <b>campanhas</b>.",
+    "Revisa os gastos e avisa quais <b>mensagens</b> precisam de resposta. Sem data para o Brasil."
+   ]
+  },
+  {
+   "type": "step",
+   "kick": "O ATENDENTE",
+   "title": "Para o cliente, é <i>outro</i> agente",
+   "flow": [
+    "Cliente chama",
+    "Business Agent responde",
+    "Marca o horário",
+    "Passa a uma pessoa"
+   ],
+   "flow_hl": 2,
+   "caption": "ENTÃO, ONDE ERRAM? →",
+   "items": [
+    "O <b>Meta Business Agent</b> atende no WhatsApp Business e no Instagram.",
+    "Responde, recomenda do catálogo, <b>marca horário</b> na conversa e qualifica o lead."
+   ]
+  },
+  {
+   "type": "compare",
+   "wrong": {
+    "text": "Achar que o Muse vai <b>atender o seu cliente</b>. Ele trabalha para você.",
+    "photo": "1586892477838-2b96e85e0f96"
+   },
+   "right": {
+    "text": "Muse no <b>seu dia</b>. Um agente com o <b>seu processo</b> no atendimento.",
+    "photo": "1556745757-8d76bdb6984b"
+   }
+  },
+  {
+   "type": "final",
+   "kick": "O RECADO",
+   "message": "O Muse organiza o <i>seu</i> dia. Quem vende ainda é o seu processo.",
+   "size": 80,
+   "closing": "Escreva como você atende, agenda<br>e faz pós-venda. É isso que qualquer IA<br>vai precisar <b>saber</b>.",
+   "sources": "FONTES: META (JUN E DEZ/2026), EXAME, TECHCRUNCH E AXIOS (SET/2026), INFOMONEY"
+  }
+ ]
 }
