@@ -116,8 +116,8 @@ referências vêm só a estratégia, o storytelling e as regras; o visual é del
 
 ### 3.0 Xadrez na grade (sempre)
 O Daniel quer a grade do perfil em **xadrez**: cada post alterna a cor do anterior. Com 3 colunas, alternar post a
-post já forma o xadrez. No `spec.json`, use `"tema": "escuro"` (azul-noite, padrão) ou `"tema": "claro"` (creme
-`#f4f0e8`, texto azul-noite, acento âmbar escuro `#9a4f08` para texto pequeno).
+post já forma o xadrez. No `spec.json`, use `"tema": "escuro"` (azul-noite, padrão) ou `"tema": "claro"` (branco `#ffffff`,
+texto azul-noite, acento âmbar escuro `#9a4f08` para texto pequeno).
 - Antes de montar, veja a capa do post imediatamente anterior na fila (publicado ou agendado, em ordem de data) e
   escolha o tema oposto. Na dúvida, meça a cor média do `slide1.png` dele (clara > 128).
 - Ao agendar a semana, monte a sequência inteira alternando (escuro, claro, escuro…).

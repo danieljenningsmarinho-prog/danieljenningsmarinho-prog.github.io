@@ -4,19 +4,16 @@
   "slides": [
     {
       "type": "cover",
-      "headline": "Conselhos brutalmente<br>honestos pra quem<br>tem empresa<br>em <i class=\"acc\">2027</i>.",
-      "size": 112,
-      "top": 230,
+      "headline": "Conselhos brutalmente honestos pra quem tem empresa em <span class=\"hl\">2027</span>.",
       "subtitle": "Nenhum deles é sobre ter <i class=\"acc\">mais ideias</i>.",
-      "sub_top": 800
+      "photo": "1507679799987-c73779587ccf",
+      "size": 78
     },
     {
       "type": "step",
       "kick": "1 · O MARKETING",
       "title": "Nome bonito não <i>vende</i>",
-      "title_size": 100,
       "photo": "1557838923-2985c318be48",
-      "tag": "CAMPANHA SEM PROCESSO",
       "caption": "O LEAD CHEGOU. QUEM RESPONDEU? →",
       "items": [
         "A campanha atrai. Quem <b>vende</b> é o processo.",
@@ -29,7 +26,6 @@
       "kick": "2 · A VELOCIDADE",
       "title": "Lead esfria em <i>horas</i>",
       "photo": "1556656793-08538906a9f8",
-      "tag": "TEMPO DE RESPOSTA",
       "caption": "E QUEM DEVERIA ESTAR RESPONDENDO… →",
       "items": [
         "Respondendo em até 1 hora, a chance de qualificar é <b>~7x maior</b>.",
@@ -41,9 +37,7 @@
       "type": "step",
       "kick": "3 · O VENDEDOR",
       "title": "Pare de entregar <i>endereços</i>",
-      "title_size": 92,
       "photo": "1558036117-15d82a90b9b1",
-      "tag": "UMA PORTA QUE PODE NEM ABRIR",
       "caption": "O QUE ELE PRECISA RECEBER É OUTRA COISA →",
       "items": [
         "Vendedor passa <b>menos da metade</b> do tempo vendendo.",
@@ -56,7 +50,6 @@
       "kick": "4 · A IA",
       "title": "IA é <i>processo</i>, não app",
       "photo": "1485827404703-89b55fcc595e",
-      "tag": "ONDE A IA ENTRA DE VERDADE",
       "caption": "MAS PROCESSO SEM GENTE NÃO ANDA →",
       "items": [
         "Comprar ferramenta não muda nada se o processo <b>continua igual</b>.",
@@ -69,7 +62,6 @@
       "kick": "5 · O TIME",
       "title": "Fale a <i>verdade</i> pro time",
       "photo": "1551836022-d5d88e9218df",
-      "tag": "FEEDBACK SEM ENROLAÇÃO",
       "caption": "E QUEM FALA A VERDADE PRA VOCÊ? →",
       "items": [
         "Ninguém melhora no que <b>não sabe</b> que precisa melhorar.",
@@ -82,7 +74,6 @@
       "kick": "6 · VOCÊ",
       "title": "Não decida <i>sozinho</i>",
       "photo": "1517048676732-d65bc937f952",
-      "tag": "CONSELHEIROS E MENTORES",
       "caption": "ENTÃO, O QUE 2027 VAI COBRAR? →",
       "items": [
         "O dono costuma ser o último a ouvir <b>um não</b>.",
@@ -94,11 +85,10 @@
       "type": "final",
       "kick": "O RECADO PRA 2027",
       "message": "2027 não vai premiar a melhor ideia. Vai premiar quem tem <i class=\"acc\">processo</i>.",
-      "size": 86,
-      "top": 300,
       "closing": "Desenhe o processo. Coloque IA nele.<br>E deixe o seu time <b>vender</b>.",
-      "closing_top": 860,
-      "sources": "DADOS: HBR (2011), SALESFORCE · INSPIRADO EM BRUNO NARDON"
+      "sources": "DADOS: HBR (2011), SALESFORCE · INSPIRADO EM BRUNO NARDON",
+      "size": 80
     }
-  ]
+  ],
+  "tema": "claro"
 }

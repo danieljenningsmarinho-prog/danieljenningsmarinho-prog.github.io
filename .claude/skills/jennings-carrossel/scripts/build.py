@@ -24,7 +24,7 @@ BAND_TOP, BAND_H = 0, IMG_H          # usado pelo panorama (cena-continua)
 TEMAS = {
     "escuro": dict(BG="#0e1a2b", BG2="#17283f", RGB="14,26,43", HEAD="#ffffff", BODY="{BODY}",
                    MUTED="#a9b4c2", ACC="#f2a93b", ACC_TXT="#f2a93b", BOX="#22385a", BOX_TXT="#ffffff"),
-    "claro":  dict(BG="#f4f0e8", BG2="#e8e0d0", RGB="244,240,232", HEAD="#0e1a2b", BODY="#2a3646",
+    "claro":  dict(BG="#ffffff", BG2="#eef1f5", RGB="255,255,255", HEAD="#0e1a2b", BODY="#2a3646",
                    MUTED="#566170", ACC="#f2a93b", ACC_TXT="#9a4f08", BOX="#ffffff", BOX_TXT="#0e1a2b"),
 }
 NAVY = "#0e1a2b"                     # texto sobre o marca-texto âmbar, nos dois temas
