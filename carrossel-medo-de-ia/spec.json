@@ -1,100 +1,100 @@
 {
-  "format": "linha",
-  "handle": "@danieljennings",
-  "slides": [
-    {
-      "type": "cover",
-      "headline": "<span class=\"hl\">64%</span> dos clientes preferem que a empresa não use IA no atendimento.",
-      "size": 84,
-      "photo": "1519501025264-65ba15a82390"
-    },
-    {
-      "type": "step",
-      "kick": "1 · O DADO",
-      "title": "O cliente <i>desconfia</i>",
-      "tag": "GARTNER · 5.728 CLIENTES",
-      "caption": "MAS DESCONFIA DE QUÊ? →",
-      "items": [
-        "Pesquisa Gartner com <b>5.728 clientes</b>.",
-        "Mais da metade pensaria em <b>trocar de empresa</b> por causa da IA."
-      ],
-      "chart": {
-        "type": "bars",
-        "rows": [
-          [
-            "Prefeririam que a empresa não usasse IA",
-            64
-          ],
-          [
-            "Considerariam trocar de empresa",
-            53
-          ]
-        ]
-      }
-    },
-    {
-      "type": "step",
-      "kick": "2 · O MEDO DE VERDADE",
-      "title": "Não falar com <i>ninguém</i>",
-      "photo": "1534536281715-e28d76689b4d",
-      "tag": "A MAIOR PREOCUPAÇÃO",
-      "caption": "E DE ONDE VEM ESSE MEDO? →",
-      "items": [
-        "O medo nº 1: ficar <b>mais difícil falar com uma pessoa</b>.",
-        "Depois vêm perder empregos e receber respostas erradas."
-      ]
-    },
-    {
-      "type": "step",
-      "kick": "3 · O LABIRINTO",
-      "title": "Menu, menu, <i>menu</i>",
-      "photo": "1600267185393-e158a98703de",
-      "tag": "O ROBÔ QUE PRENDE",
-      "caption": "ENTÃO COMO SE FAZ? →",
-      "items": [
-        "O robô que não entende, repete opções e <b>esconde o atendente</b>.",
-        "É dessa IA que o cliente foge."
-      ]
-    },
-    {
-      "type": "step",
-      "kick": "4 · A SAÍDA",
-      "title": "IA com a porta <i>aberta</i>",
-      "tag": "O CAMINHO CERTO",
-      "flow": [
-        "Cliente pergunta",
-        "IA resolve",
-        "Não resolveu?",
-        "Pessoa assume"
-      ],
-      "flow_hl": 3,
-      "caption": "E O QUE O CLIENTE SENTE? →",
-      "items": [
-        "A IA resolve o simples em segundos.",
-        "Se travar, passa para uma pessoa <b>com o histórico</b>: ninguém repete nada."
-      ]
-    },
-    {
-      "type": "compare",
-      "wrong": {
-        "label": "Errado",
-        "text": "Robô que finge ser gente e <b>não deixa sair</b> do menu.",
-        "photo": "1523206489230-c012c64b2b48"
-      },
-      "right": {
-        "label": "Certo",
-        "text": "IA que <b>diz que é IA</b>, resolve rápido e chama uma pessoa quando precisa.",
-        "photo": "1556745753-b2904692b3cd"
-      }
-    },
-    {
-      "type": "final",
-      "kick": "O RECADO",
-      "message": "O cliente não tem medo de IA.<br>Tem medo de ficar <i class=\"acc\">preso</i> nela.",
-      "size": 80,
-      "closing": "Rapidez da IA, saída para o humano.<br>É isso que faz o cliente <b>voltar</b>.",
-      "sources": "DADOS: GARTNER, PESQUISA COM 5.728 CLIENTES (JUL/2024)"
-    }
-  ],
-  "tema": "escuro"
+ "format": "linha",
+ "handle": "@danieljennings",
+ "slides": [
+  {
+   "type": "cover",
+   "headline": "<span class=\"hl\">64%</span> dos clientes preferem que a empresa não use IA no atendimento.",
+   "size": 84,
+   "photo": "1519501025264-65ba15a82390"
+  },
+  {
+   "type": "step",
+   "kick": "1 · O DADO",
+   "title": "O cliente <i>desconfia</i>",
+   "tag": "GARTNER · 5.728 CLIENTES",
+   "caption": "MAS DESCONFIA DE QUÊ? →",
+   "items": [
+    "Pesquisa Gartner com <b>5.728 clientes</b>.",
+    "Mais da metade pensaria em <b>trocar de empresa</b> por causa da IA."
+   ],
+   "chart": {
+    "type": "bars",
+    "rows": [
+     [
+      "Prefeririam que a empresa não usasse IA",
+      64
+     ],
+     [
+      "Considerariam trocar de empresa",
+      53
+     ]
+    ]
+   }
+  },
+  {
+   "type": "step",
+   "kick": "2 · O MEDO DE VERDADE",
+   "title": "Não falar com <i>ninguém</i>",
+   "photo": "1534536281715-e28d76689b4d",
+   "tag": "A MAIOR PREOCUPAÇÃO",
+   "caption": "E DE ONDE VEM ESSE MEDO? →",
+   "items": [
+    "O medo nº 1: ficar <b>mais difícil falar com uma pessoa</b>.",
+    "Depois vêm perder empregos e receber respostas erradas."
+   ]
+  },
+  {
+   "type": "step",
+   "kick": "3 · O LABIRINTO",
+   "title": "Menu, menu, <i>menu</i>",
+   "photo": "1600267185393-e158a98703de",
+   "tag": "O ROBÔ QUE PRENDE",
+   "caption": "ENTÃO COMO SE FAZ? →",
+   "items": [
+    "O robô que não entende, repete opções e <b>esconde o atendente</b>.",
+    "É dessa IA que o cliente foge."
+   ]
+  },
+  {
+   "type": "step",
+   "kick": "4 · A SAÍDA",
+   "title": "IA com a porta <i>aberta</i>",
+   "tag": "O CAMINHO CERTO",
+   "flow": [
+    "Cliente pergunta",
+    "IA resolve",
+    "Não resolveu?",
+    "Pessoa assume"
+   ],
+   "flow_hl": 3,
+   "caption": "E O QUE O CLIENTE SENTE? →",
+   "items": [
+    "A IA resolve o simples em segundos.",
+    "Se travar, passa para uma pessoa <b>com o histórico</b>: ninguém repete nada."
+   ]
+  },
+  {
+   "type": "compare",
+   "wrong": {
+    "label": "Errado",
+    "text": "Robô que finge ser gente e <b>não deixa sair</b> do menu.",
+    "photo": "1523206489230-c012c64b2b48"
+   },
+   "right": {
+    "label": "Certo",
+    "text": "IA que <b>diz que é IA</b>, resolve rápido e chama uma pessoa quando precisa.",
+    "photo": "1556745753-b2904692b3cd"
+   }
+  },
+  {
+   "type": "final",
+   "kick": "O RECADO",
+   "message": "O cliente não tem medo de IA.<br>Tem medo de ficar <i class=\"acc\">preso</i> nela.",
+   "size": 80,
+   "closing": "Rapidez da IA, saída para o humano.<br>É isso que faz o cliente <b>voltar</b>.",
+   "sources": "DADOS: GARTNER, PESQUISA COM 5.728 CLIENTES (JUL/2024)"
+  }
+ ],
+ "tema": "claro"
 }

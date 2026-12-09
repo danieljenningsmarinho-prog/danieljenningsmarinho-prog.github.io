@@ -1,108 +1,112 @@
 {
-  "format": "linha",
-  "handle": "@danieljennings",
-  "slides": [
-    {
-      "type": "cover",
-      "headline": "Uma empresa pôs a IA para fazer o trabalho de <span class=\"hl\">700</span> atendentes.",
-      "size": 96,
-      "photo": "1560264280-88b68371db39"
-    },
-    {
-      "type": "step",
-      "kick": "1 · O ANÚNCIO",
-      "title": "2,3 milhões de <i>conversas</i>",
-      "tag": "KLARNA · FEV/2024",
-      "caption": "E O CLIENTE GOSTOU? →",
-      "items": [
-        "A Klarna, fintech sueca de pagamentos, lançou um assistente de IA.",
-        "No 1º mês: <b>2/3 dos chats</b>, o equivalente a <b>700 atendentes</b>."
-      ],
-      "chart": {
-        "type": "waffle",
-        "value": 67,
-        "display": "2/3",
-        "label": "dos chats no 1º mês ficaram com a IA"
-      }
-    },
-    {
-      "type": "step",
-      "kick": "2 · A VELOCIDADE",
-      "title": "De 11 para <i>2 minutos</i>",
-      "tag": "NÚMEROS DA EMPRESA",
-      "caption": "PARECIA O FIM DA HISTÓRIA… →",
-      "items": [
-        "O tempo para resolver caiu de <b>11 min</b> para <b>menos de 2</b>.",
-        "Satisfação no mesmo nível do atendimento humano, segundo a Klarna."
-      ],
-      "chart": {
-        "type": "bars",
-        "max": 11,
-        "rows": [
-          [
-            "Antes do assistente",
-            11,
-            "11 min"
-          ],
-          [
-            "Com o assistente de IA",
-            2,
-            "&lt;2 min"
-          ]
-        ]
-      }
-    },
-    {
-      "type": "step",
-      "kick": "3 · A VIRADA",
-      "title": "Mas <i>não</i> foi",
-      "photo": "1497366216548-37526070297c",
-      "tag": "MAIO/2025",
-      "caption": "O QUE ELES MUDARAM? →",
-      "items": [
-        "O CEO admitiu que a busca por cortar custos <b>foi longe demais</b>.",
-        "A qualidade caiu, e a Klarna voltou a recrutar <b>atendentes humanos</b>."
-      ]
-    },
-    {
-      "type": "step",
-      "kick": "4 · O EQUILÍBRIO",
-      "title": "IA no volume, <i>gente</i> na exceção",
-      "tag": "COMO FICOU",
-      "flow": [
-        "Pergunta simples",
-        "IA resolve",
-        "Caso complexo",
-        "Pessoa assume"
-      ],
-      "flow_hl": 3,
-      "caption": "E NA SUA EMPRESA? →",
-      "items": [
-        "A IA continua lá, com cada vez mais tarefas.",
-        "Mas o cliente sempre pode <b>falar com uma pessoa</b>."
-      ]
-    },
-    {
-      "type": "compare",
-      "wrong": {
-        "label": "Errado",
-        "text": "Usar IA para <b>cortar gente</b> e medir só o custo.",
-        "photo": "1524758631624-e2822e304c36"
-      },
-      "right": {
-        "label": "Certo",
-        "text": "Usar IA para <b>responder rápido</b> e liberar gente para o que exige confiança.",
-        "photo": "1600880292203-757bb62b4baf"
-      }
-    },
-    {
-      "type": "final",
-      "kick": "O RECADO",
-      "message": "A IA resolve o volume.<br>A confiança ainda tem <i class=\"acc\">rosto</i>.",
-      "size": 80,
-      "closing": "Automatize o repetitivo.<br>Deixe a porta para o <b>humano</b> sempre aberta.",
-      "sources": "DADOS: KLARNA (FEV/2024) · BLOOMBERG E ENTREPRENEUR (MAI/2025)"
-    }
-  ],
-  "tema": "claro"
+ "format": "linha",
+ "handle": "@danieljennings",
+ "slides": [
+  {
+   "type": "cover",
+   "headline": "Uma empresa pôs a IA para fazer o trabalho de <span class=\"hl\">700</span> atendentes.",
+   "size": 96,
+   "photo": "1560264280-88b68371db39",
+   "fade": [
+    28,
+    50
+   ]
+  },
+  {
+   "type": "step",
+   "kick": "1 · O ANÚNCIO",
+   "title": "2,3 milhões de <i>conversas</i>",
+   "tag": "KLARNA · FEV/2024",
+   "caption": "E O CLIENTE GOSTOU? →",
+   "items": [
+    "A Klarna, fintech sueca de pagamentos, lançou um assistente de IA.",
+    "No 1º mês: <b>2/3 dos chats</b>, o equivalente a <b>700 atendentes</b>."
+   ],
+   "chart": {
+    "type": "waffle",
+    "value": 67,
+    "display": "2/3",
+    "label": "dos chats no 1º mês ficaram com a IA"
+   }
+  },
+  {
+   "type": "step",
+   "kick": "2 · A VELOCIDADE",
+   "title": "De 11 para <i>2 minutos</i>",
+   "tag": "NÚMEROS DA EMPRESA",
+   "caption": "PARECIA O FIM DA HISTÓRIA… →",
+   "items": [
+    "O tempo para resolver caiu de <b>11 min</b> para <b>menos de 2</b>.",
+    "Satisfação no mesmo nível do atendimento humano, segundo a Klarna."
+   ],
+   "chart": {
+    "type": "bars",
+    "max": 11,
+    "rows": [
+     [
+      "Antes do assistente",
+      11,
+      "11 min"
+     ],
+     [
+      "Com o assistente de IA",
+      2,
+      "&lt;2 min"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "step",
+   "kick": "3 · A VIRADA",
+   "title": "Mas <i>não</i> foi",
+   "photo": "1497366216548-37526070297c",
+   "tag": "MAIO/2025",
+   "caption": "O QUE ELES MUDARAM? →",
+   "items": [
+    "O CEO admitiu que a busca por cortar custos <b>foi longe demais</b>.",
+    "A qualidade caiu, e a Klarna voltou a recrutar <b>atendentes humanos</b>."
+   ]
+  },
+  {
+   "type": "step",
+   "kick": "4 · O EQUILÍBRIO",
+   "title": "IA no volume, <i>gente</i> na exceção",
+   "tag": "COMO FICOU",
+   "flow": [
+    "Pergunta simples",
+    "IA resolve",
+    "Caso complexo",
+    "Pessoa assume"
+   ],
+   "flow_hl": 3,
+   "caption": "E NA SUA EMPRESA? →",
+   "items": [
+    "A IA continua lá, com cada vez mais tarefas.",
+    "Mas o cliente sempre pode <b>falar com uma pessoa</b>."
+   ]
+  },
+  {
+   "type": "compare",
+   "wrong": {
+    "label": "Errado",
+    "text": "Usar IA para <b>cortar gente</b> e medir só o custo.",
+    "photo": "1524758631624-e2822e304c36"
+   },
+   "right": {
+    "label": "Certo",
+    "text": "Usar IA para <b>responder rápido</b> e liberar gente para o que exige confiança.",
+    "photo": "1600880292203-757bb62b4baf"
+   }
+  },
+  {
+   "type": "final",
+   "kick": "O RECADO",
+   "message": "A IA resolve o volume.<br>A confiança ainda tem <i class=\"acc\">rosto</i>.",
+   "size": 80,
+   "closing": "Automatize o repetitivo.<br>Deixe a porta para o <b>humano</b> sempre aberta.",
+   "sources": "DADOS: KLARNA (FEV/2024) · BLOOMBERG E ENTREPRENEUR (MAI/2025)"
+  }
+ ],
+ "tema": "escuro"
 }

@@ -1,105 +1,105 @@
 {
-  "format": "linha",
-  "handle": "@danieljennings",
-  "slides": [
-    {
-      "type": "cover",
-      "headline": "Até 2029, a IA vai resolver sozinha <span class=\"hl\">80%</span> dos problemas comuns de atendimento.",
-      "size": 78,
-      "photo": "1573164713988-8665fc963095"
-    },
-    {
-      "type": "step",
-      "kick": "1 · A PREVISÃO",
-      "title": "A IA que <i>age</i>",
-      "tag": "GARTNER · MAR/2025",
-      "caption": "E O QUE ISSO MUDA NA CONTA? →",
-      "items": [
-        "Não é só o robô que responde: é a IA que <b>age pelo cliente</b>.",
-        "<b>80%</b> dos problemas comuns resolvidos <b>sem intervenção humana</b>."
-      ],
-      "chart": {
-        "type": "waffle",
-        "value": 80,
-        "label": "dos problemas comuns resolvidos <b>sem pessoas</b> até 2029 (previsão)"
-      }
-    },
-    {
-      "type": "step",
-      "kick": "2 · O CUSTO",
-      "title": "<i>30%</i> menos custo",
-      "tag": "ESCALA",
-      "caption": "MAS ELA APRENDE COM O QUÊ? →",
-      "items": [
-        "A Gartner prevê <b>30% de redução</b> no custo operacional.",
-        "Quem começa antes chega a 2029 com a IA <b>já treinada</b>."
-      ],
-      "chart": {
-        "type": "bars",
-        "rows": [
-          [
-            "Custo operacional hoje",
-            100,
-            "100"
-          ],
-          [
-            "Previsão para 2029",
-            70,
-            "70"
-          ]
-        ]
-      }
-    },
-    {
-      "type": "step",
-      "kick": "3 · A CONDIÇÃO",
-      "title": "Ela aprende o que você <i>escreve</i>",
-      "photo": "1552581234-26160f608093",
-      "tag": "PROCESSO ANTES DA FERRAMENTA",
-      "caption": "E ONDE ELA TRABALHA? →",
-      "items": [
-        "Preços, prazos, trocas, políticas: se não está escrito, <b>ela não sabe</b>.",
-        "Processo confuso vira IA confusa."
-      ]
-    },
-    {
-      "type": "step",
-      "kick": "4 · ONDE ELA AGE",
-      "title": "Não só responde: <i>resolve</i>",
-      "tag": "DO PEDIDO À SOLUÇÃO",
-      "flow": [
-        "Entende o pedido",
-        "Consulta o sistema",
-        "Resolve",
-        "Registra"
-      ],
-      "flow_hl": 2,
-      "caption": "E OS OUTROS 20%? →",
-      "items": [
-        "Ligada à agenda, ao estoque e ao CRM, ela <b>marca, troca e rastreia</b>.",
-        "Sem integração, ela só conversa."
-      ]
-    },
-    {
-      "type": "step",
-      "kick": "5 · OS OUTROS 20%",
-      "title": "Gente para o que <i>importa</i>",
-      "photo": "1521737604893-d14cc237f11d",
-      "tag": "O PAPEL DA EQUIPE",
-      "caption": "ENTÃO, POR ONDE COMEÇAR? →",
-      "items": [
-        "Casos complexos e emocionais continuam com <b>pessoas</b>.",
-        "Treine a equipe para eles, não para a fila."
-      ]
-    },
-    {
-      "type": "final",
-      "kick": "O RECADO",
-      "message": "A IA de 2029 vai ser tão boa quanto o processo que você <i class=\"acc\">escrever hoje</i>.",
-      "size": 80,
-      "closing": "Comece pelo que mais se repete<br>no seu atendimento.",
-      "sources": "PREVISÃO: GARTNER (MAR/2025)"
-    }
-  ],
-  "tema": "claro"
+ "format": "linha",
+ "handle": "@danieljennings",
+ "slides": [
+  {
+   "type": "cover",
+   "headline": "Até 2029, a IA vai resolver sozinha <span class=\"hl\">80%</span> dos problemas comuns de atendimento.",
+   "size": 78,
+   "photo": "1573164713988-8665fc963095"
+  },
+  {
+   "type": "step",
+   "kick": "1 · A PREVISÃO",
+   "title": "A IA que <i>age</i>",
+   "tag": "GARTNER · MAR/2025",
+   "caption": "E O QUE ISSO MUDA NA CONTA? →",
+   "items": [
+    "Não é só o robô que responde: é a IA que <b>age pelo cliente</b>.",
+    "<b>80%</b> dos problemas comuns resolvidos <b>sem intervenção humana</b>."
+   ],
+   "chart": {
+    "type": "waffle",
+    "value": 80,
+    "label": "dos problemas comuns resolvidos <b>sem pessoas</b> até 2029 (previsão)"
+   }
+  },
+  {
+   "type": "step",
+   "kick": "2 · O CUSTO",
+   "title": "<i>30%</i> menos custo",
+   "tag": "ESCALA",
+   "caption": "MAS ELA APRENDE COM O QUÊ? →",
+   "items": [
+    "A Gartner prevê <b>30% de redução</b> no custo operacional.",
+    "Quem começa antes chega a 2029 com a IA <b>já treinada</b>."
+   ],
+   "chart": {
+    "type": "bars",
+    "rows": [
+     [
+      "Custo operacional hoje",
+      100,
+      "100"
+     ],
+     [
+      "Previsão para 2029",
+      70,
+      "70"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "step",
+   "kick": "3 · A CONDIÇÃO",
+   "title": "Ela aprende o que você <i>escreve</i>",
+   "photo": "1552581234-26160f608093",
+   "tag": "PROCESSO ANTES DA FERRAMENTA",
+   "caption": "E ONDE ELA TRABALHA? →",
+   "items": [
+    "Preços, prazos, trocas, políticas: se não está escrito, <b>ela não sabe</b>.",
+    "Processo confuso vira IA confusa."
+   ]
+  },
+  {
+   "type": "step",
+   "kick": "4 · ONDE ELA AGE",
+   "title": "Não só responde: <i>resolve</i>",
+   "tag": "DO PEDIDO À SOLUÇÃO",
+   "flow": [
+    "Entende o pedido",
+    "Consulta o sistema",
+    "Resolve",
+    "Registra"
+   ],
+   "flow_hl": 2,
+   "caption": "E OS OUTROS 20%? →",
+   "items": [
+    "Ligada à agenda, ao estoque e ao CRM, ela <b>marca, troca e rastreia</b>.",
+    "Sem integração, ela só conversa."
+   ]
+  },
+  {
+   "type": "step",
+   "kick": "5 · OS OUTROS 20%",
+   "title": "Gente para o que <i>importa</i>",
+   "photo": "1521737604893-d14cc237f11d",
+   "tag": "O PAPEL DA EQUIPE",
+   "caption": "ENTÃO, POR ONDE COMEÇAR? →",
+   "items": [
+    "Casos complexos e emocionais continuam com <b>pessoas</b>.",
+    "Treine a equipe para eles, não para a fila."
+   ]
+  },
+  {
+   "type": "final",
+   "kick": "O RECADO",
+   "message": "A IA de 2029 vai ser tão boa quanto o processo que você <i class=\"acc\">escrever hoje</i>.",
+   "size": 80,
+   "closing": "Comece pelo que mais se repete<br>no seu atendimento.",
+   "sources": "PREVISÃO: GARTNER (MAR/2025)"
+  }
+ ],
+ "tema": "escuro"
 }
