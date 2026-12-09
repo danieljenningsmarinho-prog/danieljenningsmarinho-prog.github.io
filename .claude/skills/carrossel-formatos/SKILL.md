@@ -1,11 +1,12 @@
 ---
 name: carrossel-formatos
-description: Cria e publica carrossel para o Instagram @danieljennings usando os 5 formatos de retenção (cena contínua, linha que conduz, revelação no fim, zoom progressivo, do borrado ao nítido) e o visual editorial claro (papel, serifada terracota, etiquetas mono). Use quando o Daniel pedir um carrossel, um post em slides, "o assunto da hora" para o Instagram, ou citar esse modelo.
+description: Cria e publica carrossel para o Instagram @danieljennings usando os 5 formatos de retenção (cena contínua, linha de pensamento, revelação no fim, zoom progressivo, do borrado ao nítido), as 5 regras de design que fazem a pessoa parar no slide (leitura, formato 4:5, contraste, função por slide, imagem integrada) e o visual editorial claro (papel, serifada terracota, etiquetas mono). Use quando o Daniel pedir um carrossel, um post em slides, "o assunto da hora" para o Instagram, ou citar esse modelo.
 ---
 
 # Carrossel nos 5 formatos
 
-O modelo veio de um post de referência sobre "5 formatos de carrossel que fazem a pessoa arrastar". A ideia central:
+Duas referências formam esta skill: a de **estratégia** (5 formatos de narrativa) e a de **design** (5 regras de
+revisão, seção 3.1). O modelo de estratégia veio de um post de referência sobre "5 formatos de carrossel que fazem a pessoa arrastar". A ideia central:
 **o formato é uma mecânica de narrativa que obriga o dedo a ir para o próximo slide**, não um desenho. Nada de
 ilustrar o nome do formato (por exemplo, desenhar um envelope para o formato de revelação). A mecânica tem de estar na
 própria construção: a imagem que continua, o raciocínio que puxa o próximo slide, a frase que só fecha no fim.
@@ -43,12 +44,31 @@ imagens e no encadeamento do texto. As imagens têm de ser **fotos reais** escol
 3. A legenda tem de dizer exatamente o que a fonte diz (ex.: "converteu 72% melhor" ≠ "comprou 72% mais").
 
 ## 3. Visual (já implementado em `scripts/build.py`)
-- 1080×1350, fundo papel `#f3f2ee`, tinta `#151413`, acento terracota `#e0582b`.
+- 1080×1350, fundo papel `#f3f2ee`, tinta `#151413`, acento terracota `#e0582b` (títulos) e `#b5401a` (texto pequeno).
 - Títulos em **Instrument Serif** na cor de acento, com a palavra-chave em *itálico*. Corpo em **Inter**, com
   **negrito** nos termos-chave. Etiquetas, paginação ("02 / 07") e legendas pequenas em **JetBrains Mono** espaçada.
 - Topo: paginação à esquerda e @danieljennings à direita. Kicker mono em terracota, título, filete cinza curto.
 - Faixa visual no meio (foto, panorama ou frase em zoom) e itens numerados em círculos com número em itálico.
 - O Daniel gosta de **fotos** nos slides do miolo (Unsplash com ID conhecido baixa bem do container).
+
+### 3.1 As 5 regras de design (revisão obrigatória antes de mostrar a prévia)
+Vieram do segundo post de referência ("carrossel que flopa vs. carrossel que viraliza"): conteúdo bom não salva
+carrossel em que a pessoa não para no primeiro slide, e quase sempre o problema é de design, não de assunto.
+
+| # | Errado | Certo | Como esta skill garante |
+|---|---|---|---|
+| 1 | Ignora o jeito que a gente lê | **Ordem natural de leitura**: da esquerda pra direita, de cima pra baixo. Primeiro o que deve ser lido primeiro (título grande no alto), depois o apoio. | Hierarquia fixa: kicker → título → visual → itens. Nunca pôr a informação principal embaixo ou num canto. |
+| 2 | Formato quadrado (1080×1080) ou deitado | **Vertical 4:5 (1080×1350)**: mais tela no celular, mais atenção. | `build.py` só gera 1080×1350. |
+| 3 | Não pensa no contraste (texto cinza no fundo escuro, cor que some com brilho baixo) | **Cores fortes e fáceis de ler**: no mínimo 4.5:1 em texto pequeno e 3:1 em texto ≥ 32 px. | `render.js` mede o contraste de cada texto e avisa "CONTRASTE BAIXO". O terracota claro `#e0582b` (3.35:1) só vai em título grande; texto pequeno usa `#b5401a` e o cinza `#6a665f`. Texto sobre foto não é medido: confira no olho. |
+| 4 | Não segue uma estrutura (gancho sem graça, sem motivo pra arrastar, vende antes de ajudar, informação solta) | **Cada slide tem uma função**: 1 para o scroll → 2–3 despertam interesse com exemplo → 4–5 seguram a atenção com algo visual → miolo com informação prática → último fecha. | Escrever a função de cada slide antes do texto (ver Roteiro). Se um slide não tem função, corte. Ajudar antes de vender. |
+| 5 | Imagem chapada (fundo diferente, sem sombra, parece colada) | **Imagem integrada**, com o mesmo fundo, luz e sombra: parece profissional. | Foto sempre dentro de card arredondado com sombra suave sobre o papel; nada de recorte jogado sem sombra. |
+
+Para mostrar um erro e o acerto lado a lado, use o slide `compare` (Errado ✕ em cinza em cima, Certo ✓ em tinta
+forte embaixo, com foto opcional em cada metade; a foto do "errado" sai em preto e branco).
+
+Sobre CTA: a referência de design fecha com um "CTA simples". Para o Daniel isso **nunca** é "comente PALAVRA".
+Use uma frase de fechamento forte e, se quiser, um convite leve (salvar o post para revisar depois ou uma pergunta
+reflexiva).
 
 ## 4. Fluxo de produção
 ```bash
@@ -58,12 +78,14 @@ node   $SK/scripts/render.js saida/               # fatia em slide1..N.png e ger
 ```
 - O spec é JSON; veja `exemplos/spec-exemplo.json` (formato `linha`: IA no processo de vendas, visitas agendadas).
 - Tipos de slide: `cover` (headline, subtitle, footer), `step` (kick, title, title_size, photo, blur, tag, note,
-  phrase+zoom, caption, items), `final` (kick, message, closing, sources).
+  phrase+zoom, caption, items), `compare` (wrong {label, text, photo}, right {label, text, photo}),
+  `final` (kick, message, closing, sources).
 - Campos do formato: `panorama` + `panorama_slides` (cena contínua); `blur` em cada slide (nítido); `phrase` + `zoom`
   em cada slide (zoom). `linha` e `revelacao` não têm camada visual própria: vivem na escolha das fotos e no texto
   (kicker numerado + `caption` como ponte para o slide seguinte).
 - Fotos: ID do Unsplash, URL https ou caminho local.
-- Sempre **olhar o preview.jpg** antes de mostrar: o render avisa se algum título estourou (reduza `title_size`).
+- Sempre **olhar o preview.jpg** antes de mostrar e passar pelas 5 regras da seção 3.1. O render avisa se algum
+  título estourou (reduza `title_size`) e se algum texto ficou com contraste baixo.
   Confira se o panorama não passa por cima de texto e se as fotos contam a jornada na ordem certa.
 
 ## 5. Publicação (só com aprovação explícita da prévia e da legenda)

@@ -18,6 +18,9 @@ import base64, json, math, pathlib, subprocess, sys, hashlib
 W, H = 1080, 1350
 BAND_TOP, BAND_H = 400, 420          # faixa visual de cada slide de conteúdo
 ACC, INK, PAPER = "#e0582b", "#151413", "#f3f2ee"
+# Regra de contraste: texto pequeno (< 32 px) precisa de 4.5:1 sobre o papel.
+# O terracota claro (3.35:1) só vale em título grande; em texto pequeno usa-se a versão escura.
+ACC_TXT, MUTED = "#b5401a", "#6a665f"      # 5.05:1 e 5.10:1 sobre #f3f2ee
 
 CSS = f"""
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
@@ -27,7 +30,7 @@ body{{background:{PAPER};color:{INK};font-family:Inter,sans-serif;position:relat
 .s{{position:absolute;top:0;width:{W}px;height:{H}px}}
 .top{{position:absolute;top:70px;left:88px;right:88px;display:flex;justify-content:space-between;font-family:'JetBrains Mono';font-size:25px;letter-spacing:6px;color:#55524d;z-index:5}}
 .top .h{{letter-spacing:0;font-family:Inter;font-size:26px;color:{INK};font-weight:500}}
-.kick{{position:absolute;top:168px;width:100%;text-align:center;font-family:'JetBrains Mono';font-size:24px;letter-spacing:7px;color:{ACC}}}
+.kick{{position:absolute;top:168px;width:100%;text-align:center;font-family:'JetBrains Mono';font-size:24px;letter-spacing:7px;color:{ACC_TXT}}}
 .title{{position:absolute;top:210px;left:40px;right:40px;text-align:center;font-family:'Instrument Serif';line-height:1;color:{ACC};letter-spacing:-1px;white-space:nowrap}}
 .rule{{position:absolute;top:350px;left:50%;width:200px;margin-left:-100px;height:2px;background:#d9d6cf}}
 .band{{position:absolute;top:{BAND_TOP}px;left:88px;right:88px;height:{BAND_H}px;border-radius:26px;overflow:hidden}}
@@ -36,11 +39,18 @@ body{{background:{PAPER};color:{INK};font-family:Inter,sans-serif;position:relat
 .tag{{position:absolute;left:28px;top:24px;background:#fff;border-radius:40px;padding:10px 20px;font-family:'JetBrains Mono';font-size:19px;letter-spacing:3px;display:flex;align-items:center;gap:10px;z-index:3}}
 .tag:before{{content:'';width:12px;height:12px;border-radius:50%;background:{ACC}}}
 .note{{position:absolute;left:44px;right:44px;font-family:'Instrument Serif';font-size:46px;line-height:1.08;z-index:3}}
-.cap{{position:absolute;top:840px;width:100%;text-align:center;font-family:'JetBrains Mono';font-size:21px;letter-spacing:4px;color:{ACC}}}
+.cap{{position:absolute;top:840px;width:100%;text-align:center;font-family:'JetBrains Mono';font-size:21px;letter-spacing:4px;color:{ACC_TXT}}}
 .items{{position:absolute;top:905px;left:88px;right:88px}}
 .it{{display:flex;align-items:center;gap:30px;margin-bottom:34px;font-size:34px;line-height:1.3;color:#2a2826}}
 .it .n{{flex:0 0 78px;height:78px;border:2px solid #efb9a4;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif';font-style:italic;font-size:42px;color:{ACC}}}
-.mono{{font-family:'JetBrains Mono';letter-spacing:5px;color:#8f8b84}}
+.mono{{font-family:'JetBrains Mono';letter-spacing:5px;color:{MUTED}}}
+.cmp{{position:absolute;left:88px;right:88px;height:520px}}
+.cmp .lab{{font-family:'Instrument Serif';font-size:92px;line-height:1;display:flex;align-items:center;gap:22px}}
+.cmp .ico{{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Inter;font-size:34px;font-weight:800}}
+.cmp .txt b{{color:inherit}}
+.cmp .txt{{margin-top:22px;font-size:38px;line-height:1.3;max-width:520px}}
+.cmp .pic{{position:absolute;right:0;top:40px;width:360px;height:420px;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.12)}}
+.cmp .pic img{{width:100%;height:100%;object-fit:cover}}
 .phrase{{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Instrument Serif';line-height:1}}
 """
 
@@ -107,6 +117,26 @@ def final(s, n, total, spec):
 <div class="mono" style="position:absolute;bottom:70px;width:100%;text-align:center;font-size:18px;letter-spacing:4px">{s.get('sources','')}</div>"""
 
 
+def compare(s, n, total, spec, cache):
+    """Slide comparativo Errado x Certo (do post de referência de design): metade de cima é o erro,
+    em cinza e sem ênfase; metade de baixo é o acerto, em tinta forte. Foto opcional em cada metade."""
+    def half(part, top, wrong):
+        pic = ""
+        if part.get("photo"):
+            filt = "grayscale(1) contrast(.85) brightness(1.05)" if wrong else "saturate(.8)"
+            pic = f'<div class="pic"><img src="{photo(part["photo"], cache)}" style="filter:{filt}"></div>'
+        color = MUTED if wrong else INK
+        ico = (f'<span class="ico" style="border:3px solid {MUTED};color:{MUTED}">✕</span>' if wrong else
+               f'<span class="ico" style="background:{INK};color:#fff">✓</span>')
+        return (f'<div class="cmp" style="top:{top}px"><div class="lab" style="color:{color}">'
+                f'{part.get("label", "Errado" if wrong else "Certo")}{ico}</div>'
+                f'<div class="txt" style="color:{color}">{part["text"]}</div>{pic}</div>')
+    return f"""{top(n, total, spec['handle'])}
+{half(s['wrong'], 150, True)}
+<div style="position:absolute;top:680px;left:0;right:0;height:2px;background:#d9d6cf"></div>
+{half(s['right'], 730, False)}"""
+
+
 def panorama_layer(spec, total, cache):
     """Foto larga que atravessa a faixa visual de todos os slides de conteúdo."""
     pano = spec.get("panorama")
@@ -129,6 +159,7 @@ def main():
     for n, s in enumerate(slides, 1):
         body = {"cover": lambda: cover(s, spec["handle"]),
                 "step": lambda: step(s, n, total, spec, cache),
+                "compare": lambda: compare(s, n, total, spec, cache),
                 "final": lambda: final(s, n, total, spec)}[s["type"]]()
         panels.append(f'<div class="s" style="left:{(n-1)*W}px;z-index:1">{body}</div>')
     doc = (f"<!DOCTYPE html><html><head><meta charset='utf-8'><style>{CSS}"
