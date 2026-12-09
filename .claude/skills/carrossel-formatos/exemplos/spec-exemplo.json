@@ -1,0 +1,82 @@
+{
+  "format": "linha",
+  "handle": "@danieljennings",
+  "line_end_slide": 7,
+  "line_end_x": 540,
+  "line_end_y": 760,
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "A IA entrou em metade das lojas na Black Friday.<br>E comprou em menos de <i class=\"acc\">1%</i>.",
+      "size": 100,
+      "top": 260,
+      "subtitle": "Por que isso importa pra quem <i class=\"acc\">vende</i>.",
+      "sub_top": 760
+    },
+    {
+      "type": "step",
+      "kick": "O QUE ACONTECEU",
+      "title": "O 1º Natal dos <i>agentes</i>",
+      "note": "Agentes de IA visitaram<br><i class=\"acc\">55% das lojas</i>…",
+      "caption": "DADOS: ACCERTIFY",
+      "items": [
+        "Fizeram pedidos em <b>55%</b> das lojas online.",
+        "Mas ficaram com <b>menos de 1%</b> das compras."
+      ]
+    },
+    {
+      "type": "step",
+      "kick": "O OUTRO LADO",
+      "title": "Quem vem da IA <i>compra</i>",
+      "note": "…e quem chegou por eles<br>converteu <i class=\"acc\">72% melhor</i>.",
+      "caption": "DADOS: ADOBE, CYBER MONDAY",
+      "items": [
+        "Conversão <b>72% maior</b> (era 17% em 2025).",
+        "<b>103% mais receita</b> por visita."
+      ]
+    },
+    {
+      "type": "step",
+      "kick": "O PONTO CENTRAL",
+      "title": "A IA ainda <i>indica</i>",
+      "note": "A pesquisa mudou<br>de <i class=\"acc\">lugar</i>.",
+      "caption": "O CLIENTE PERGUNTA PRO CHAT ANTES",
+      "items": [
+        "Quando chega, já vem <b>quase decidido</b>.",
+        "Quem não aparece na resposta <b>nem entra</b> na disputa."
+      ]
+    },
+    {
+      "type": "step",
+      "kick": "PRA QUEM VENDE",
+      "title": "Fale com <i>duas</i> plateias",
+      "title_size": 100,
+      "note": "Pessoas e<br><i class=\"acc\">máquinas</i>.",
+      "caption": "A IA SÓ RECOMENDA O QUE ENTENDE",
+      "items": [
+        "Preço, prazo e diferencial <b>claros</b> na página.",
+        "Dúvidas respondidas e <b>avaliações reais</b>."
+      ]
+    },
+    {
+      "type": "step",
+      "kick": "O QUE NÃO MUDA",
+      "title": "Confiança é <i>humana</i>",
+      "note": "O cliente delega a busca,<br><i class=\"acc\">não a decisão</i>.",
+      "caption": "O FECHAMENTO AINDA É SEU",
+      "items": [
+        "Poucos deixam o robô <b>pagar</b> por eles.",
+        "Atendimento rápido e humano é o que <b>fecha</b>."
+      ]
+    },
+    {
+      "type": "final",
+      "kick": "ONDE A LINHA TERMINA",
+      "message": "A IA traz o cliente até a porta.<br>Quem <i class=\"acc\">abre a porta</i> ainda é você.",
+      "size": 84,
+      "top": 290,
+      "closing": "",
+      "sources": "FONTES: ACCERTIFY, FORTER, ADOBE ANALYTICS, FORRESTER"
+    }
+  ]
+}
