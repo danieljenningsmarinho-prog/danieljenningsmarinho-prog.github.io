@@ -26,7 +26,7 @@ CSS = f"""
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 *{{margin:0;padding:0;box-sizing:border-box}}
 body{{background:{PAPER};color:{INK};font-family:Inter,sans-serif;position:relative;overflow:hidden}}
-.acc{{color:{ACC}}} i{{font-style:italic}} b{{font-weight:800;color:{INK}}}
+.acc{{color:{ACC}}} .hl{{background:#b5401a;color:#fff;font-style:normal;padding:0 .14em;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}} i{{font-style:italic}} b{{font-weight:800;color:{INK}}}
 .s{{position:absolute;top:0;width:{W}px;height:{H}px}}
 .top{{position:absolute;top:70px;left:88px;right:88px;display:flex;justify-content:space-between;font-family:'JetBrains Mono';font-size:25px;letter-spacing:6px;color:#55524d;z-index:5}}
 .top .h{{letter-spacing:0;font-family:Inter;font-size:26px;color:{INK};font-weight:500}}
@@ -74,7 +74,12 @@ def top(n, total, handle):
     return f'<div class="top"><span>{n:02d} / {total:02d}</span><span class="h">{handle}</span></div>'
 
 
-def cover(s, handle):
+def cover(s, handle, cache=None):
+    if s.get("photo"):  # capa com foto: manchete grande no alto, foto em card embaixo (regra 6)
+        return f"""<div class="top" style="justify-content:center"><span class="h">{handle}</span></div>
+<div style="position:absolute;top:{s.get('top',170)}px;left:60px;right:60px;text-align:center;font-family:'Instrument Serif';font-size:{s.get('size',104)}px;line-height:1.02;letter-spacing:-1.5px">{s['headline']}</div>
+<div style="position:absolute;top:{s.get('photo_top',580)}px;left:88px;right:88px;bottom:150px;border-radius:26px;overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.16)"><img src="{photo(s['photo'], cache)}" style="width:100%;height:100%;object-fit:cover;filter:saturate(.8)"></div>
+<div class="mono" style="position:absolute;bottom:90px;width:100%;text-align:center;font-size:22px;letter-spacing:6px">{s.get('footer','ARRASTA →')}</div>"""
     return f"""<div class="top" style="justify-content:center"><span class="h">{handle}</span></div>
 <div style="position:absolute;top:{s.get('top',300)}px;left:60px;right:60px;text-align:center;font-family:'Instrument Serif';font-size:{s.get('size',112)}px;line-height:1;letter-spacing:-1.5px">{s['headline']}</div>
 <div style="position:absolute;top:{s.get('sub_top',800)}px;left:60px;right:60px;text-align:center;font-family:'Instrument Serif';font-size:58px;color:#2a2826">{s.get('subtitle','')}</div>
@@ -157,7 +162,7 @@ def main():
     slides = spec["slides"]; total = len(slides)
     panels = []
     for n, s in enumerate(slides, 1):
-        body = {"cover": lambda: cover(s, spec["handle"]),
+        body = {"cover": lambda: cover(s, spec["handle"], cache),
                 "step": lambda: step(s, n, total, spec, cache),
                 "compare": lambda: compare(s, n, total, spec, cache),
                 "final": lambda: final(s, n, total, spec)}[s["type"]]()

@@ -104,6 +104,17 @@ Sobre CTA: a referência de design fecha com um "CTA simples". Para o Daniel iss
 Use uma frase de fechamento forte e, se quiser, um convite leve (salvar o post para revisar depois ou uma pergunta
 reflexiva).
 
+### 3.2 Parte 2: mais 4 regras de "viraliza vs. flopa"
+Vieram da continuação do post de referência de design (instagram.com/p/DgA4jpcFD1q, "Carrossel que viraliza vs.
+carrossel que flopa, parte 2"). Valem junto com as 5 regras acima.
+
+| # | Errado | Certo | Como aplicar aqui |
+|---|---|---|---|
+| 6 | **Capa** com texto pequeno e simples por cima da foto | **Capa chamativa**: texto grande, uma palavra-chave destacada e uma foto que conversa com a manchete | No `cover`, use manchete de 100 px ou mais, com no máximo 12 palavras. Destaque **uma** palavra com `<span class="hl">…</span>` (tarja terracota com letra branca) ou `<i class="acc">…</i>`. Para a capa com foto, use `"photo": "<id>"`: a manchete fica no alto e a foto vai num card embaixo (`photo_top` ajusta a altura). |
+| 7 | **Carrossel só com texto**: parede de letra, nada para o olho | **Ilustrado com prints**: foto ou captura de tela em todo slide | Todo slide `step` leva `photo`. Quando o slide cita um estudo ou um caso, prefira um **print da fonte** (manchete da matéria, gráfico, tela do produto) a uma foto genérica. Tire o print com Playwright, recorte só o trecho e passe o caminho local em `photo`. O print entra como evidência: nada de logo de outra marca como assinatura. |
+| 8 | **Postado sem música** | **Com um áudio em alta** do Instagram | A API (Zernio e Meta) só põe música em Reel, não em carrossel de fotos. Antes de agendar, pergunte ao Daniel: (a) agendar pelo Zernio, sem música, ou (b) mandar os PNGs para ele postar pelo app, com um áudio em alta escolhido na hora. No fim, sempre sugira 2 ou 3 estilos de áudio que combinam com o tom do post. |
+| 9 | **Carrossel automático com cara de IA**: modelo genérico, inglês, frase de efeito vazia, igual ao de todo mundo | **Copy e personalidade**: a voz e a opinião do dono do perfil | Escreva como o Daniel fala: português direto, frases curtas, opinião assumida ("eu vejo isso todo dia…"), exemplos do mundo dele (vendas, atendimento, equipe). Nada de clichê ("no mundo de hoje", "revolucionar", "game changer"), de texto em inglês nem de lista genérica. Leia o roteiro em voz alta: se qualquer perfil pudesse ter escrito, reescreva. |
+
 ## 4. Fluxo de produção
 ```bash
 SK=.claude/skills/jennings-carrossel
@@ -111,7 +122,7 @@ python3 $SK/scripts/build.py spec.json saida/     # monta UMA tela larga (N×108
 node   $SK/scripts/render.js saida/               # fatia em slide1..N.png e gera preview.jpg
 ```
 - O spec é JSON; veja `exemplos/spec-exemplo.json` (formato `linha`: IA no processo de vendas, visitas agendadas).
-- Tipos de slide: `cover` (headline, subtitle, footer), `step` (kick, title, title_size, photo, blur, tag, note,
+- Tipos de slide: `cover` (headline, size, top, subtitle, sub_top, footer; ou `photo` + `photo_top` para capa com foto), `step` (kick, title, title_size, photo, blur, tag, note,
   phrase+zoom, caption, items), `compare` (wrong {label, text, photo}, right {label, text, photo}),
   `final` (kick, message, closing, sources).
 - Campos do formato: `panorama` + `panorama_slides` (cena contínua); `blur` em cada slide (nítido); `phrase` + `zoom`
@@ -123,7 +134,7 @@ node   $SK/scripts/render.js saida/               # fatia em slide1..N.png e ger
   Confira se o panorama não passa por cima de texto e se as fotos contam a jornada na ordem certa.
 
 ## 5. Publicação (só com aprovação explícita da prévia e da legenda)
-1. Mostrar o `preview.jpg` (SendUserFile) e a legenda; perguntar antes de publicar.
+1. Mostrar o `preview.jpg` (SendUserFile) e a legenda; perguntar antes de publicar, e perguntar também se vai com música (regra 8: agendar sem música pelo Zernio ou ele posta pelo app com áudio em alta).
 2. `python3 $SK/scripts/publish.py saida/ legenda.txt` faz o seguinte:
    - confere em `/api/v1/accounts` se o Instagram está `isActive` e pega o `accountId` atual, que muda a cada reconexão;
    - faz o presign e o PUT de cada slide;
