@@ -1,9 +1,14 @@
 ---
-name: carrossel-formatos
-description: Cria e publica carrossel para o Instagram @danieljennings usando os 5 formatos de retenção (cena contínua, linha de pensamento, revelação no fim, zoom progressivo, do borrado ao nítido), as 5 regras de design que fazem a pessoa parar no slide (leitura, formato 4:5, contraste, função por slide, imagem integrada) e o visual editorial claro (papel, serifada terracota, etiquetas mono). Use quando o Daniel pedir um carrossel, um post em slides, "o assunto da hora" para o Instagram, ou citar esse modelo.
+name: jennings-carrossel
+description: Jennings Carrossel. Cria e publica carrossel para o Instagram @danieljennings usando os 5 formatos de retenção (cena contínua, linha de pensamento, revelação no fim, zoom progressivo, do borrado ao nítido), as 5 regras de design que fazem a pessoa parar no slide (leitura, formato 4:5, contraste, função por slide, imagem integrada) e o visual editorial claro (papel, serifada terracota, etiquetas mono). Use quando o Daniel pedir um carrossel, um post em slides, "o assunto da hora" para o Instagram, citar esse modelo, ou pedir "Jennings carrossel".
 ---
 
-# Carrossel nos 5 formatos
+# Jennings Carrossel
+
+Tudo o que é preciso para criar, revisar e publicar um carrossel no Instagram @danieljennings: estratégia
+(seção 1), roteiro, pesquisa do assunto (seção 2), visual e regras de design (seção 3), produção (seção 4),
+publicação (seção 5), preferências do Daniel (seção 6) e o que funciona ou é bloqueado no container (seção 7).
+
 
 Duas referências formam esta skill: a de **estratégia** (5 formatos de narrativa) e a de **design** (5 regras de
 revisão, seção 3.1). O modelo de estratégia veio de um post de referência sobre "5 formatos de carrossel que fazem a pessoa arrastar". A ideia central:
@@ -72,7 +77,7 @@ reflexiva).
 
 ## 4. Fluxo de produção
 ```bash
-SK=.claude/skills/carrossel-formatos
+SK=.claude/skills/jennings-carrossel
 python3 $SK/scripts/build.py spec.json saida/     # monta UMA tela larga (N×1080) com as camadas contínuas
 node   $SK/scripts/render.js saida/               # fatia em slide1..N.png e gera preview.jpg
 ```
@@ -97,3 +102,36 @@ node   $SK/scripts/render.js saida/               # fatia em slide1..N.png e ger
    - acompanha até `published` e imprime a URL do post.
 3. Se o Instagram estiver inativo: `GET /api/v1/connect/instagram?profileId=<id>` devolve o link que o Daniel precisa abrir.
 4. Guardar os PNGs e o preview numa pasta `carrossel-<tema>/` do repositório e fazer o commit.
+
+## 6. Preferências do Daniel (acumuladas)
+- **Capa sem a barra de 3 textos no topo** ("Liderança com Propósito" / @ / data): só o @danieljennings centralizado.
+- **Formato livre**: não forçar "5 lições" nem lista de lições.
+- **Fotos reais** na capa ou no miolo, não só tipografia. Em carrossel sobre uma pessoa, o rosto dela não precisa
+  aparecer em todos os slides: use fotos temáticas no meio.
+- **Nada de ilustrar o nome do formato** (envelope, linha desenhada). O formato é mecânica de narrativa.
+- **Sem "comente PALAVRA"** em nenhum lugar (slide nem legenda).
+- **Temas preferidos: vendas e IA**, com o ângulo de **processo**: campanha com nome bonito não vende sem processo;
+  a IA precisa estar nos processos; o vendedor deve receber **visitas pré-agendadas (dia e hora)**, não endereços;
+  a IA tira dele o agendamento e o pós-venda. Evitar escândalo e fofoca corporativa.
+- Assinatura sempre @danieljennings. Nunca usar nome ou logo de outra marca (por exemplo, Forbes) como se fosse dele.
+- **Mostrar a prévia e a legenda e pedir aprovação** antes de publicar, mesmo quando ele disser "pra colocar agora".
+- Legenda: texto corrido, curto, com o dado exato da fonte, a lista de fontes e 4 a 6 hashtags.
+
+## 7. Operação no container (o que funciona e o que é bloqueado)
+- **Post de referência do Instagram:** `https://www.instagram.com/p/<código>/embed/captioned/` devolve o HTML com
+  todos os slides em `edge_sidecar_to_children` (procure `display_url`) e a legenda. Baixe tudo e monte uma grade
+  para ver. Não comite imagens de terceiros (o repositório é público); descreva o estilo no texto.
+- **Fotos:** `images.unsplash.com/photo-<ID>?w=1200&q=80&fm=jpg` funciona. Monte uma folha de contatos das
+  candidatas antes de escolher. `thumb.wikimedia.org` é bloqueado; `upload.wikimedia.org` e a API do Commons dão 429
+  com frequência (espaçar cerca de 25 s); `pt.wikipedia.org` é bloqueado pelo proxy.
+- **YouTube:** legenda, áudio, página e yt-dlp caem no bot-check. O oEmbed (`youtube.com/oembed?url=...`) dá o título;
+  com ele, o WebSearch acha as falas em reportagens. Melhor pedir ao Daniel o resumo logo de início.
+- **trends24.in** não responde do container; use WebSearch (modo `extended`) para o assunto da hora.
+- **Zernio** (credencial injetada pelo proxy; use `Authorization: Bearer dummy`):
+  - o `accountId` do Instagram muda a cada reconexão e às vezes volta `isActive=false` dias depois. `publish.py` já
+    confere isso. Para reconectar: `GET /api/v1/connect/instagram?profileId=<id>` devolve o authUrl que o Daniel abre;
+  - `media.zernio.com` não deixa baixar de volta: guarde as imagens locais.
+- **Repost de Reel/vídeo:** peça o .mp4 ao Daniel. Se vier em AV1, reencode para H.264/AAC (`yuv420p`, `+faststart`)
+  antes do presign. Poste com `mediaItems: [{type: "video", url}]` (sai como Reel em 1–2 min) e dê crédito ao autor.
+- Ao terminar: PNGs, preview e `spec.json` em `carrossel-<tema>/` (com `.gitignore` contendo `.fotos/`), commit e
+  push na branch de trabalho.
