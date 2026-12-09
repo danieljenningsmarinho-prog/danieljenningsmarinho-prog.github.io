@@ -6,14 +6,12 @@
       "type": "cover",
       "headline": "Uma empresa pôs a IA para fazer o trabalho de <span class=\"hl\">700</span> atendentes.",
       "size": 96,
-      "photo": "1560264280-88b68371db39",
-      "photo_top": 620
+      "photo": "1560264280-88b68371db39"
     },
     {
       "type": "step",
       "kick": "1 · O ANÚNCIO",
       "title": "2,3 milhões de <i>conversas</i>",
-      "title_size": 84,
       "photo": "1563986768609-322da13575f3",
       "tag": "KLARNA · FEV/2024",
       "caption": "E O CLIENTE GOSTOU? →",
@@ -26,7 +24,6 @@
       "type": "step",
       "kick": "2 · A VELOCIDADE",
       "title": "De 11 para <i>2 minutos</i>",
-      "title_size": 92,
       "photo": "1495364141860-b0d03eccd065",
       "tag": "NÚMEROS DA EMPRESA",
       "caption": "PARECIA O FIM DA HISTÓRIA… →",
@@ -51,7 +48,6 @@
       "type": "step",
       "kick": "4 · O EQUILÍBRIO",
       "title": "IA no volume, <i>gente</i> na exceção",
-      "title_size": 76,
       "tag": "COMO FICOU",
       "flow": [
         "Pergunta simples",
@@ -83,10 +79,8 @@
       "type": "final",
       "kick": "O RECADO",
       "message": "A IA resolve o volume.<br>A confiança ainda tem <i class=\"acc\">rosto</i>.",
-      "size": 90,
-      "top": 330,
+      "size": 80,
       "closing": "Automatize o repetitivo.<br>Deixe a porta para o <b>humano</b> sempre aberta.",
-      "closing_top": 850,
       "sources": "DADOS: KLARNA (FEV/2024) · BLOOMBERG E ENTREPRENEUR (MAI/2025)"
     }
   ]

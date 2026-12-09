@@ -111,8 +111,8 @@ referências vêm só a estratégia, o storytelling e as regras; o visual é del
   para o próximo slide (`caption`) à direita.
 - Capa: imagem na tela toda, degradê embaixo, manchete grande em branco por cima, "ARRASTA →" em âmbar.
 - Diagrama (`flow`), comparação (`compare`) e slide final nas mesmas cores.
-- Imagens: geradas pelo **Nano Banana** a partir do texto de cada slide (seção 3.4) ou fotos que combinam com o
-  texto (seção 3.3).
+- Imagens: **fotos reais** que combinam com o texto de cada slide (seção 3.3). **Não usar API de geração de imagem**
+  (Nano Banana/Gemini ou outra): o Daniel decidiu em 08/12/2026 não usar.
 
 ### 3.1 As 5 regras de design (revisão obrigatória antes de mostrar a prévia)
 Vieram do segundo post de referência, da @gut1n (instagram.com/p/DfIH4czm2Rp, "carrossel que flopa vs. carrossel que
@@ -204,21 +204,6 @@ Uma nova sessão passa a usá-la. Sem a chave, `fotos.py` avisa e para. Nesse ca
 folha de contatos com IDs do Unsplash conhecidos (seção 7) e escolha pelo mesmo critério do passo 3. A busca e as
 páginas do site do Unsplash ficam atrás de verificação anti-robô: não tente contorná-la.
 
-### 3.4 Imagens geradas pelo Nano Banana (Gemini)
-1. Em cada slide que leva imagem, escreva `gerar`: a cena que **aquele texto** descreve, concreta (quem, onde,
-   fazendo o quê, luz). Ex.: "Ele pergunta o preço" → "mulher brasileira de uns 35 anos no sofá à noite, digitando no
-   celular, luz da tela no rosto". No `compare`, `gerar` vai dentro de `wrong` e de `right`.
-2. `python3 $SK/scripts/gerar_imagens.py <pasta>` gera as imagens (modelo padrão `gemini-3.1-flash-image`, "Nano
-   Banana 2"; `--modelo gemini-3-pro-image` para o Pro). O script soma o estilo da marca (foto editorial realista,
-   Brasil, sem texto nem logo na imagem), salva em `<pasta>/imagens/` e grava `photo` no spec. `--refazer 3` gera de
-   novo o slide 3.
-3. Confira cada imagem contra o texto (seção 3.3, passo 4): mão com seis dedos, texto inventado na cena ou pessoa
-   que não combina com o slide, refaça.
-4. **Chave:** cabeçalho `x-goog-api-key`. Vem do segredo de rede do ambiente (host `generativelanguage.googleapis.com`)
-   ou de `GEMINI_API_KEY` / `GEMINI_API_KEY_FILE`. Nunca grave a chave no repositório nem na skill.
-   **Geração de imagem não tem cota no plano gratuito** (o erro 429 diz "limit: 0"): o projeto do Google precisa de
-   faturamento ativo (aistudio.google.com → Billing).
-
 ## 4. Fluxo de produção
 ```bash
 SK=.claude/skills/jennings-carrossel
@@ -254,6 +239,7 @@ node   $SK/scripts/render.js saida/               # fatia em slide1..N.png e ger
 ## 6. Preferências do Daniel (acumuladas)
 - **Capa sem a barra de 3 textos no topo** ("Liderança com Propósito" / @ / data): só o @danieljennings centralizado.
 - **Formato livre**: não forçar "5 lições" nem lista de lições.
+- **Sem API de geração de imagem** (Nano Banana/Gemini): decisão do Daniel em 08/12/2026.
 - **Fotos reais** na capa ou no miolo, não só tipografia. Em carrossel sobre uma pessoa, o rosto dela não precisa
   aparecer em todos os slides: use fotos temáticas no meio.
 - **Nada de ilustrar o nome do formato** (envelope, linha desenhada). O formato é mecânica de narrativa.

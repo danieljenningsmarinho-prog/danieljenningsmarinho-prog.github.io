@@ -5,9 +5,8 @@
     {
       "type": "cover",
       "headline": "<span class=\"hl\">64%</span> dos clientes preferem que a empresa não use IA no atendimento.",
-      "size": 92,
-      "photo": "1519501025264-65ba15a82390",
-      "photo_top": 640
+      "size": 84,
+      "photo": "1519501025264-65ba15a82390"
     },
     {
       "type": "step",
@@ -25,7 +24,6 @@
       "type": "step",
       "kick": "2 · O MEDO DE VERDADE",
       "title": "Não falar com <i>ninguém</i>",
-      "title_size": 90,
       "photo": "1534536281715-e28d76689b4d",
       "tag": "A MAIOR PREOCUPAÇÃO",
       "caption": "E DE ONDE VEM ESSE MEDO? →",
@@ -50,7 +48,6 @@
       "type": "step",
       "kick": "4 · A SAÍDA",
       "title": "IA com a porta <i>aberta</i>",
-      "title_size": 92,
       "tag": "O CAMINHO CERTO",
       "flow": [
         "Cliente pergunta",
@@ -82,10 +79,8 @@
       "type": "final",
       "kick": "O RECADO",
       "message": "O cliente não tem medo de IA.<br>Tem medo de ficar <i class=\"acc\">preso</i> nela.",
-      "size": 86,
-      "top": 330,
+      "size": 80,
       "closing": "Rapidez da IA, saída para o humano.<br>É isso que faz o cliente <b>voltar</b>.",
-      "closing_top": 850,
       "sources": "DADOS: GARTNER, PESQUISA COM 5.728 CLIENTES (JUL/2024)"
     }
   ]

@@ -93,7 +93,7 @@ def cover(s, handle, cache=None):
     return f"""{bg}<div class="top" style="justify-content:center"><span class="h">{handle}</span></div>
 <div class="sobrefoto" style="position:absolute;left:72px;right:72px;bottom:{s.get('bottom',170)}px">
 <div style="width:90px;height:10px;background:{ACC};border-radius:4px;margin-bottom:34px"></div>
-<div style="font-family:'Plus Jakarta Sans';font-weight:800;font-size:{s.get('size',96)}px;line-height:1.02;letter-spacing:-2px;color:#fff">{s['headline']}</div>{sub}</div>
+<div style="font-family:'Plus Jakarta Sans';font-weight:800;font-size:{s.get('size',96)}px;line-height:1.12;letter-spacing:-2px;color:#fff">{s['headline']}</div>{sub}</div>
 <div class="sobrefoto" style="position:absolute;bottom:72px;right:72px;font-family:'Plus Jakarta Sans';font-weight:800;font-size:24px;letter-spacing:4px;color:{ACC}">{s.get('footer','ARRASTA →')}</div>"""
 
 

@@ -5,7 +5,7 @@
     {
       "type": "cover",
       "headline": "A sua loja fecha às 18h.<br>O seu cliente <span class=\"hl\">não</span>.",
-      "size": 104,
+      "size": 96,
       "photo": "1528698827591-e19ccd7bc23d"
     },
     {
@@ -36,7 +36,6 @@
       "type": "step",
       "kick": "3 · O RELÓGIO",
       "title": "Imediato = <i>10 minutos</i>",
-      "title_size": 92,
       "photo": "1508962914676-134849a727f0",
       "tag": "PESQUISA HUBSPOT",
       "caption": "E SE NINGUÉM ESTIVER LÁ? →",
@@ -49,7 +48,6 @@
       "type": "step",
       "kick": "4 · A IA DE PLANTÃO",
       "title": "Ela <i>responde</i> por você",
-      "title_size": 92,
       "tag": "O CAMINHO DA MENSAGEM",
       "flow": [
         "Mensagem às 22h",
@@ -81,10 +79,8 @@
       "type": "final",
       "kick": "O RECADO",
       "message": "O seu horário comercial acabou.<br>O do seu cliente, <i class=\"acc\">não</i>.",
-      "size": 86,
-      "top": 330,
+      "size": 80,
       "closing": "Quem responde primeiro<br>tem a primeira chance de <b>vender</b>.",
-      "closing_top": 850,
       "sources": "DADOS: OPINION BOX (JUN/2025) · HUBSPOT"
     }
   ]
