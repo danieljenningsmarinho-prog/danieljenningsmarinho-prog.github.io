@@ -1,0 +1,102 @@
+{
+  "format": "linha",
+  "handle": "@danieljennings",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "91% dos chefes<br>acham que a IA<br>facilitou o trabalho<br>da <i class=\"acc\">equipe</i>.",
+      "size": 112,
+      "top": 230,
+      "subtitle": "A equipe pensa <i class=\"acc\">outra coisa</i>.",
+      "sub_top": 820
+    },
+    {
+      "type": "step",
+      "kick": "1 · A DIRETORIA",
+      "title": "Na reunião, a IA <i>deu certo</i>",
+      "title_size": 88,
+      "photo": "1517502884422-41eaead166d4",
+      "tag": "QUEM DECIDE",
+      "caption": "E LÁ NO BALCÃO? →",
+      "items": [
+        "<b>91%</b> dos executivos dizem que a IA facilita o trabalho da linha de frente.",
+        "A ferramenta foi escolhida, comprada e <b>anunciada</b>.",
+        "Na planilha, tudo ficou <b>mais rápido</b>."
+      ]
+    },
+    {
+      "type": "step",
+      "kick": "2 · O BALCÃO",
+      "title": "Quem atende acha <i>pior</i>",
+      "title_size": 96,
+      "photo": "1556740738-b6a63e27c4df",
+      "tag": "QUEM USA TODO DIA",
+      "caption": "MAS PIOR POR QUÊ? →",
+      "items": [
+        "<b>65%</b> dos trabalhadores da linha de frente dizem que a IA deixou o trabalho <b>mais difícil</b>.",
+        "É quem fala com o cliente o dia inteiro."
+      ]
+    },
+    {
+      "type": "step",
+      "kick": "3 · A SOBRECARGA",
+      "title": "Virou <i>mais uma</i> tarefa",
+      "photo": "1513258496099-48168024aec0",
+      "tag": "FERRAMENTA QUE NÃO AJUDA",
+      "caption": "E ALGUÉM PERGUNTOU A ELE? →",
+      "items": [
+        "<b>49%</b> dizem que a IA trouxe mais trabalho e mais esgotamento.",
+        "Uma tela a mais, um cadastro a mais, <b>uma cobrança a mais</b>."
+      ]
+    },
+    {
+      "type": "step",
+      "kick": "4 · O SILÊNCIO",
+      "title": "Ninguém <i>perguntou</i>",
+      "photo": "1604719312566-8912e9227c6a",
+      "tag": "A PERGUNTA QUE FALTOU",
+      "caption": "E O PREÇO DESSE SILÊNCIO… →",
+      "items": [
+        "<b>59%</b> dizem que a empresa nunca perguntou como a IA afeta o trabalho deles.",
+        "A decisão desceu pronta, <b>de cima para baixo</b>."
+      ]
+    },
+    {
+      "type": "step",
+      "kick": "5 · A SAÍDA",
+      "title": "Os jovens estão <i>saindo</i>",
+      "title_size": 96,
+      "photo": "1586528116311-ad8dd3c8310d",
+      "tag": "ROTATIVIDADE",
+      "caption": "ENTÃO, ONDE ESTÁ O ERRO? →",
+      "items": [
+        "<b>58%</b> da Geração Z na linha de frente, em empresas que usam IA, planejam sair.",
+        "Treinar quem chega custa mais do que <b>ouvir quem ficou</b>."
+      ]
+    },
+    {
+      "type": "compare",
+      "kick": "6 · O JEITO CERTO",
+      "wrong": {
+        "label": "Errado",
+        "text": "Escolher a ferramenta na sala de reunião e <b>anunciar</b> para a equipe.",
+        "photo": "1542744094-24638eff58bb"
+      },
+      "right": {
+        "label": "Certo",
+        "text": "Perguntar a quem atende <b>qual problema</b> a IA deve resolver primeiro.",
+        "photo": "1565688534245-05d6b5be184a"
+      }
+    },
+    {
+      "type": "final",
+      "kick": "O RECADO",
+      "message": "IA que o chefe aprova e a equipe odeia não é ganho. É <i class=\"acc\">rotatividade</i>.",
+      "size": 86,
+      "top": 300,
+      "closing": "<b>79%</b> usariam mais a IA se ela resolvesse problemas reais.<br>Antes de automatizar, <b>pergunte</b>.",
+      "closing_top": 840,
+      "sources": "DADOS: UKG / WORKPLACE INTELLIGENCE (DEZ/2026) · FORBES"
+    }
+  ]
+}

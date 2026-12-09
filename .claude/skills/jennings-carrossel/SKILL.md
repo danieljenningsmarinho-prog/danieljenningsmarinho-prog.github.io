@@ -1,6 +1,6 @@
 ---
 name: jennings-carrossel
-description: Jennings Carrossel. Cria e publica carrossel para o Instagram @danieljennings usando os 5 formatos de retenção (cena contínua, linha de pensamento, revelação no fim, zoom progressivo, do borrado ao nítido), as 5 regras de design que fazem a pessoa parar no slide (leitura, formato 4:5, contraste, função por slide, imagem integrada) e o visual editorial claro (papel, serifada terracota, etiquetas mono). Use quando o Daniel pedir um carrossel, um post em slides, "o assunto da hora" para o Instagram, citar esse modelo, ou pedir "Jennings carrossel".
+description: Jennings Carrossel. Cria e publica carrossel para o Instagram @danieljennings usando os 5 formatos de retenção (cena contínua, linha de pensamento, revelação no fim, zoom progressivo, do borrado ao nítido), as 5 regras de design que fazem a pessoa parar no slide (leitura, formato 4:5, contraste, função por slide, imagem integrada) e o visual editorial claro (papel, serifada terracota, etiquetas mono). Use quando o Daniel pedir um carrossel, um post em slides, "o assunto da hora" para o Instagram, citar esse modelo, ou pedir "Jennings carrossel". Também faz o radar da semana (temas já feitos, horários livres, pautas do nicho) para planejar um carrossel por dia.
 ---
 
 # Jennings Carrossel
@@ -47,6 +47,32 @@ imagens e no encadeamento do texto. As imagens têm de ser **fotos reais** escol
 2. **Checar cada número em duas fontes** e anotar a fonte de cada dado. Diferenciar dado de fornecedor com interesse
    comercial (ex.: Salesforce) de análise independente.
 3. A legenda tem de dizer exatamente o que a fonte diz (ex.: "converteu 72% melhor" ≠ "comprou 72% mais").
+
+### 2.1 Radar da semana (antes de planejar vários posts)
+Ideia vinda do post de referência da @erickcastilio.ia (instagram.com/p/DgtHWibIdMZ, "time de conteúdo no Claude"):
+antes de escrever, fazer um **radar** do que está em alta no nicho e organizar a semana de posts. Os slides desse
+post não carregaram no container (CDN do Instagram bloqueado); a seção foi montada a partir da legenda.
+
+1. **Radar da conta:** `python3 $SK/scripts/radar.py [--dias 7]` lista:
+   - os temas já feitos (capa de cada `carrossel-*/spec.json`), para não repetir assunto;
+   - as fotos já usadas;
+   - os posts já agendados no Zernio;
+   - o melhor horário de cada dia dos próximos N dias (best-time da conta, em horário de Brasília), marcado como
+     livre, ocupado ou já passou.
+2. **Radar do nicho:** WebSearch (`extended`) nas frentes do Daniel: vendas, atendimento com IA, IA nos processos,
+   liderança. Procure notícia das últimas 72 h, pesquisa nova com número e caso de empresa (antes/depois).
+   Reels em alta não dá para raspar do container: se o Daniel quiser essa camada, peça prints ou links dos Reels.
+3. **Quadro de pautas:** para cada pauta, uma linha com:
+   - tema;
+   - gancho (a frase da capa);
+   - dado principal, já checado em duas fontes;
+   - formato (seção 1);
+   - por que agora;
+   - dia e horário livre do radar.
+   Não repita tema da lista "já feito". Varie o ângulo na semana: dado novo, caso real, objeção do cliente,
+   tendência e processo.
+4. **Semana:** um carrossel por slot livre. Monte todos, mostre a prévia e a legenda de cada um e agende só os
+   aprovados (`publish.py ... --at`). Rode o radar de novo no fim para conferir a agenda.
 
 ## 3. Visual (já implementado em `scripts/build.py`)
 - 1080×1350, fundo papel `#f3f2ee`, tinta `#151413`, acento terracota `#e0582b` (títulos) e `#b5401a` (texto pequeno).
@@ -125,6 +151,8 @@ node   $SK/scripts/render.js saida/               # fatia em slide1..N.png e ger
 - Legenda: texto corrido, curto, com o dado exato da fonte, a lista de fontes e 4 a 6 hashtags.
 
 ## 7. Operação no container (o que funciona e o que é bloqueado)
+- **Imagens do Instagram:** desde 09/12/2026 o proxy recusa `scontent-*.cdninstagram.com`. O embed ainda dá a
+  legenda; para ver os slides, peça prints ao Daniel.
 - **Post de referência do Instagram:** `https://www.instagram.com/p/<código>/embed/captioned/` devolve o HTML com
   todos os slides em `edge_sidecar_to_children` (procure `display_url`) e a legenda. Baixe tudo e monte uma grade
   para ver. Não comite imagens de terceiros (o repositório é público); descreva o estilo no texto.
