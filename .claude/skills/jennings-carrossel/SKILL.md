@@ -1,17 +1,23 @@
 ---
 name: jennings-carrossel
-description: Jennings Carrossel. Cria e publica carrossel para o Instagram @danieljennings usando os 5 formatos de retenção (cena contínua, linha de pensamento, revelação no fim, zoom progressivo, do borrado ao nítido), as 5 regras de design que fazem a pessoa parar no slide (leitura, formato 4:5, contraste, função por slide, imagem integrada) e o visual editorial claro (papel, serifada terracota, etiquetas mono). Use quando o Daniel pedir um carrossel, um post em slides, "o assunto da hora" para o Instagram, citar esse modelo, ou pedir "Jennings carrossel". Também funciona como time de conteúdo (radar de tendências, ganchos e roteiros, adaptação de formatos, Reels, design, planejador semanal e respostas a comentários).
+description: Jennings Carrossel. Cria e publica carrossel para o Instagram @danieljennings usando os 5 formatos de retenção (cena contínua, linha de pensamento, revelação no fim, zoom progressivo, do borrado ao nítido), as 5 regras de design que fazem a pessoa parar no slide (leitura, formato 4:5, contraste, função por slide, imagem integrada) e o visual editorial claro (papel, serifada terracota, etiquetas mono). Use quando o Daniel pedir um carrossel, um post em slides, "o assunto da hora" para o Instagram, citar esse modelo, ou pedir "Jennings carrossel". Também funciona como time de conteúdo (radar de tendências, ganchos e roteiros, adaptação de formatos, Reels, design, planejador semanal e respostas a comentários) e aplica as 6 peças de storytelling (gancho, gatilho emocional, loop aberto, lacuna de curiosidade, quebra de padrão, ritmo).
 ---
 
 # Jennings Carrossel
 
 Tudo o que é preciso para criar, revisar e publicar um carrossel no Instagram @danieljennings: estratégia
-(seção 1), roteiro, pesquisa do assunto (seção 2), visual e regras de design (seção 3), produção (seção 4),
+(seção 1), roteiro e storytelling, pesquisa, radar e time de conteúdo do assunto (seção 2), visual e regras de design (seção 3), produção (seção 4),
 publicação (seção 5), preferências do Daniel (seção 6) e o que funciona ou é bloqueado no container (seção 7).
 
 
-Duas referências formam esta skill: a de **estratégia** (5 formatos de narrativa) e a de **design** (5 regras de
-revisão, seção 3.1). O modelo de estratégia veio de um post de referência sobre "5 formatos de carrossel que fazem a pessoa arrastar". A ideia central:
+Cinco referências formam esta skill:
+- **estratégia**: 5 formatos de narrativa (seção 1);
+- **storytelling**: 6 peças do texto (seção 1);
+- **time de conteúdo**: 7 itens (seção 2.1);
+- **design, parte 1**: 5 regras (seção 3.1);
+- **design, parte 2**: 4 regras (seção 3.2).
+
+O modelo de estratégia veio de um post de referência sobre "5 formatos de carrossel que fazem a pessoa arrastar". A ideia central:
 **o formato é uma mecânica de narrativa que obriga o dedo a ir para o próximo slide**, não um desenho. Nada de
 ilustrar o nome do formato (por exemplo, desenhar um envelope para o formato de revelação). A mecânica tem de estar na
 própria construção: a imagem que continua, o raciocínio que puxa o próximo slide, a frase que só fecha no fim.
@@ -40,6 +46,23 @@ imagens e no encadeamento do texto. As imagens têm de ser **fotos reais** escol
 - **Sem CTA do tipo "comente PALAVRA"** (o Daniel não quer). Se quiser fechar com algo além da frase, use uma
   pergunta reflexiva ou deixe só a frase.
 - Formato livre, sem forçar lista de "X lições".
+
+### Storytelling: as 6 peças do texto
+Vieram do post de referência da @jessicadomarketingg (instagram.com/p/Df4nU5xEViN, "Storytelling é…"). A primeira
+frase chama a atenção; a história dá o motivo para continuar lendo. Antes de mostrar a prévia, confira o roteiro
+peça por peça:
+
+| # | Peça | O que é | Como aplicar no carrossel |
+|---|---|---|---|
+| 1 | **Gancho** | A primeira frase decide se a pessoa fica ou passa. | A capa abre com tensão, uma pergunta ou uma afirmação que a pessoa queira contestar. Nunca abra com contexto ("Hoje vamos falar de…"). |
+| 2 | **Gatilho emocional** | As pessoas compartilham o que as faz sentir algo: raiva, surpresa, nostalgia, orgulho. A emoção leva a mensagem mais longe do que a própria mensagem. | Escolha **uma** emoção por post e diga qual é antes de escrever: surpresa com um número, incômodo com um erro comum, orgulho de quem faz certo. Sem apelação nem medo inventado. |
+| 3 | **Loop aberto** | Comece um raciocínio e adie a conclusão: o cérebro continua lendo para fechar a lacuna. | A promessa da capa só se cumpre no último slide. A legenda sob a foto (`caption`) abre a pergunta que o slide seguinte responde ("E QUEM RESPONDEU? →"). |
+| 4 | **Lacuna de curiosidade** | Mostre o suficiente para despertar interesse e esconda o suficiente para a pessoa deslizar. | Dê o dado, mas guarde o porquê para o próximo slide. Cada slide entrega uma parte e deixa uma pergunta. |
+| 5 | **Quebra de padrão** | A repetição faz o olho desligar. Quebre o ritmo com um visual inesperado, uma mudança de tom ou uma frase que para o scroll. | No meio do carrossel (slide 4 ou 5), mude alguma coisa: um slide `compare`, uma frase grande sozinha (`phrase`), um print em vez de foto ou uma virada de tom ("Mas não foi isso que aconteceu."). |
+| 6 | **Ritmo** | Frases curtas aceleram; frases longas desaceleram. Controle o ritmo e você controla como a história é sentida. | Itens com no máximo 2 linhas. Alterne frases curtas de impacto com uma frase mais longa que explica. No slide final, uma frase curta. |
+
+Teste final do roteiro: abra com uma pergunta relevante, desenvolva uma ideia por vez e entregue a resposta que
+prometeu. Cada frase deve dar vontade de ler a próxima.
 
 ## 2. Assunto da hora (quando pedirem)
 1. Pesquisar com WebSearch notícias das últimas 24–72 h ligadas aos temas do Daniel (liderança, vendas, IA, negócios).
