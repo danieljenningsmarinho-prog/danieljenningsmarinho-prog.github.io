@@ -1,0 +1,64 @@
+{
+  "format": "linha",
+  "handle": "@danieljennings",
+  "line_end_slide": 7,
+  "line_end_x": 540,
+  "line_end_y": 760,
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "Loja física, WhatsApp,<br>Instagram ou site.<br>Uma coisa vale<br>pra <i class=\"acc\">todos</i>.",
+      "size": 108, "top": 230,
+      "subtitle": "Siga a linha até o fim.",
+      "sub_top": 800
+    },
+    {
+      "type": "step", "kick": "O QUE MUDOU", "title": "O cliente não <i>espera</i>",
+      "photo": "1607082348824-0a96f2a4b9da", "tag": "CX TRENDS 2026",
+      "caption": "OCTADESK + OPINION BOX · MOBILE TIME + OPINION BOX",
+      "items": ["Rapidez é o <b>critério nº 1</b> num bom atendimento (51%).",
+                "<b>63%</b> esperam resposta no WhatsApp em <b>até 5 minutos</b>.",
+                "Demorou, o cliente <b>pergunta pro concorrente</b>."]
+    },
+    {
+      "type": "step", "kick": "SE VOCÊ VENDE NO", "title": "WhatsApp e no <i>direct</i>",
+      "photo": "1512941937669-90a1b58e7e9c", "tag": "77% FALAM COM MARCAS AQUI",
+      "caption": "PESQUISA WHATSAPP NO BRASIL 2026 · OPINION BOX",
+      "items": ["A IA responde <b>na hora</b>: de madrugada e no pico.",
+                "Tira dúvida de preço, prazo e frete <b>sem fila</b>.",
+                "Qualifica e passa o cliente <b>quente</b> pro vendedor."]
+    },
+    {
+      "type": "step", "kick": "SE VOCÊ VENDE NA", "title": "Loja <i>online</i>",
+      "photo": "1460925895917-afdab827c52f", "tag": "CYBER MONDAY 2026",
+      "caption": "DADOS: ADOBE ANALYTICS",
+      "items": ["Quem chegou pela IA converteu <b>72% melhor</b>.",
+                "Um assistente no site responde <b>como um vendedor</b>.",
+                "Catálogo claro pra ser <b>recomendado</b> pelos chats."]
+    },
+    {
+      "type": "step", "kick": "SE VOCÊ VENDE NO", "title": "<i>Balcão</i>",
+      "photo": "1556742049-0cfed4f6a45d", "tag": "LOJA FÍSICA",
+      "caption": "A IA TRABALHA ANTES E DEPOIS DA VISITA",
+      "items": ["Agenda, confirma e lembra o cliente <b>sozinha</b>.",
+                "Vendedor consulta estoque e histórico <b>em segundos</b>.",
+                "Pós-venda no WhatsApp que <b>traz de volta</b>."]
+    },
+    {
+      "type": "step", "kick": "SE VOCÊ VENDE NA", "title": "Venda <i>consultiva</i>",
+      "photo": "1552664730-d307ca884978", "tag": "B2B E SERVIÇOS",
+      "caption": "AGENTE DE IA: 6 MIN PRA RESOLVER, CONTRA 40 DO BOT ANTIGO",
+      "items": ["Lead respondido em <b>minutos</b>, não em dias.",
+                "Reunião resumida e proposta <b>pronta mais rápido</b>.",
+                "Follow-up que <b>nunca esquece</b> ninguém."]
+    },
+    {
+      "type": "final", "kick": "ONDE A LINHA TERMINA",
+      "message": "Seja qual for o seu jeito de vender, o seu atendimento <i class=\"acc\">precisa de IA</i>.",
+      "size": 84, "top": 280,
+      "closing": "Não pra tirar gente.<br>Pra <b>nenhum cliente</b> ficar sem resposta.",
+      "closing_top": 900,
+      "sources": "FONTES: OPINION BOX, OCTADESK, MOBILE TIME, NEOASSIST, ADOBE"
+    }
+  ]
+}
