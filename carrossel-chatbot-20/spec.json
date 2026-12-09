@@ -3,22 +3,107 @@
  "handle": "@danieljennings",
  "tema": "claro",
  "slides": [
-  {"type": "cover", "headline": "Só <span class=\"hl\">20%</span> dos brasileiros tiveram uma boa experiência com chatbot.", "size": 80, "photo": "1586473219010-2ffc57b0d282"},
-  {"type": "step", "kick": "O DADO", "title": "Um em cada <i>cinco</i>", "caption": "E O RESTO? →",
-   "chart": {"type": "waffle", "value": 20, "label": "dos que usaram chatbot avaliaram a experiência como <b>positiva</b>"},
-   "items": ["Pesquisa CX Trends 2026, da Opinion Box com a Octadesk, com <b>mais de 2 mil</b> consumidores.", "Para <b>36%</b>, a experiência foi negativa. Quase o dobro."]},
-  {"type": "step", "kick": "JÁ É ROTINA", "title": "A IA já está no <i>caminho</i>", "photo": "1512428559087-560fa5ceab42", "caption": "ENTÃO O QUE ELE QUER? →",
-   "items": ["<b>48%</b> dos brasileiros já falam com algum tipo de IA no atendimento.", "Ou seja: o cliente não está fugindo da IA. Está fugindo do <b>atendimento ruim</b>."]},
-  {"type": "step", "kick": "O QUE ELE QUER", "title": "Rápido e <i>certo</i>", "caption": "E QUANDO A IA NÃO SABE? →",
-   "chart": {"type": "bars", "rows": [["Rapidez na resposta", 51], ["Precisão da informação", 43]]},
-   "items": ["São os dois pontos que o consumidor <b>mais valoriza</b> num bom atendimento.", "Rapidez sem precisão é só um <b>erro mais rápido</b>."]},
-  {"type": "step", "kick": "A PORTA", "title": "Sempre uma <i>saída</i>", "flow": ["Cliente chama", "IA responde na hora", "Não sabe? Passa", "Pessoa resolve"], "flow_hl": 2, "caption": "ONDE A MAIORIA ERRA? →",
-   "items": ["Para <b>63%</b>, um bom atendimento automático precisa deixar falar com uma <b>pessoa</b>.", "A passagem tem de levar a conversa junto. Ninguém quer repetir tudo."]},
-  {"type": "compare",
-   "wrong": {"text": "Bot de menu, <b>sem saída</b>, colocado para cortar gente.", "photo": "1520923642038-b4259acecbd7"},
-   "right": {"text": "IA com o <b>seu processo</b>: responde rápido, certo e chama uma pessoa quando precisa.", "photo": "1601933973783-43cf8a7d4c5f"}},
-  {"type": "final", "kick": "O RECADO", "message": "O cliente não odeia IA. Odeia ficar <i>preso</i>.", "size": 84,
-   "closing": "Antes de ligar um robô, escreva<br>o que ele responde e quando<br>ele passa a <b>vez</b>.",
-   "sources": "FONTES: CX TRENDS 2026 (OPINION BOX E OCTADESK), VIA ESTADO DE MINAS E JORNAL DE BARUERI"}
+  {
+   "type": "cover",
+   "headline": "Só <span class=\"hl\">20%</span> dos brasileiros tiveram uma boa experiência com chatbot.",
+   "size": 80,
+   "photo": "1586473219010-2ffc57b0d282"
+  },
+  {
+   "type": "step",
+   "kick": "O DADO",
+   "title": "Um em cada <i>cinco</i>",
+   "caption": "E O RESTO? →",
+   "chart": {
+    "type": "waffle",
+    "value": 20,
+    "label": "dos que usaram chatbot avaliaram a experiência como <b>positiva</b>"
+   },
+   "items": [
+    "Pesquisa CX Trends 2026, da Opinion Box com a Octadesk, com <b>mais de 2 mil</b> consumidores.",
+    "Para <b>36%</b>, a experiência foi negativa. Quase o dobro."
+   ]
+  },
+  {
+   "type": "step",
+   "kick": "JÁ É ROTINA",
+   "title": "A IA já está no <i>caminho</i>",
+   "photo": "1512428559087-560fa5ceab42",
+   "caption": "ENTÃO O QUE ELE QUER? →",
+   "items": [
+    "<b>48%</b> dos brasileiros já falam com algum tipo de IA no atendimento.",
+    "Ou seja: o cliente não está fugindo da IA. Está fugindo do <b>atendimento ruim</b>."
+   ]
+  },
+  {
+   "type": "step",
+   "kick": "O QUE ELE QUER",
+   "title": "Rápido e <i>certo</i>",
+   "caption": "E QUANDO A IA NÃO SABE? →",
+   "chart": {
+    "type": "bars",
+    "rows": [
+     [
+      "Rapidez na resposta",
+      51
+     ],
+     [
+      "Precisão da informação",
+      43
+     ]
+    ]
+   },
+   "items": [
+    "São os dois pontos que o consumidor <b>mais valoriza</b> num bom atendimento.",
+    "Rapidez sem precisão é só um <b>erro mais rápido</b>."
+   ]
+  },
+  {
+   "type": "step",
+   "kick": "A PORTA",
+   "title": "Sempre uma <i>saída</i>",
+   "flow": [
+    "Cliente chama",
+    "IA responde na hora",
+    "Não sabe? Passa",
+    "Pessoa resolve"
+   ],
+   "flow_hl": 2,
+   "caption": "ENTÃO DÁ PARA FAZER SOZINHO? →",
+   "items": [
+    "Para <b>63%</b>, um bom atendimento automático precisa deixar falar com uma <b>pessoa</b>.",
+    "A passagem tem de levar a conversa junto. Ninguém quer repetir tudo."
+   ]
+  },
+  {
+   "type": "step",
+   "kick": "QUEM FAZ",
+   "title": "Não é coisa de <i>improviso</i>",
+   "photo": "1542744173-8e7e53415bb0",
+   "caption": "ONDE A MAIORIA ERRA? →",
+   "items": [
+    "Ligar um chatbot leva uma tarde. Fazer ele responder <b>rápido e certo</b> leva processo, base de informação e teste.",
+    "Um <b>profissional</b> mapeia o seu atendimento, treina a IA e define quando ela chama uma pessoa."
+   ]
+  },
+  {
+   "type": "compare",
+   "wrong": {
+    "text": "Montar o robô <b>sozinho</b>, no improviso, com um menu que não sai do lugar.",
+    "photo": "1520923642038-b4259acecbd7"
+   },
+   "right": {
+    "text": "Chamar <b>quem implanta</b>: processo escrito, IA treinada e uma pessoa pronta para assumir.",
+    "photo": "1601933973783-43cf8a7d4c5f"
+   }
+  },
+  {
+   "type": "final",
+   "kick": "O RECADO",
+   "message": "O cliente não odeia IA. Odeia ficar <i>preso</i>.",
+   "size": 84,
+   "closing": "Você não monta uma empresa sozinho.<br>Não monte o seu atendimento com IA<br>sozinho <b>também</b>.",
+   "sources": "FONTES: CX TRENDS 2026 (OPINION BOX E OCTADESK), VIA ESTADO DE MINAS E JORNAL DE BARUERI"
+  }
  ]
 }

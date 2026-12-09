@@ -4,7 +4,9 @@ E não é que o brasileiro fuja da IA: 48% já interagem com algum tipo de intel
 
 E 63% dizem que um bom atendimento automático precisa dar a opção de falar com uma pessoa.
 
-O cliente não odeia IA. Odeia ficar preso num menu que não resolve e não passa a vez. Antes de colocar um robô no WhatsApp, escreva o que ele responde, como confere a informação e em que momento chama alguém do time.
+O cliente não odeia IA. Odeia ficar preso num menu que não resolve e não passa a vez. E esse menu costuma nascer do improviso: alguém liga um robô numa tarde e espera que ele resolva sozinho.
+
+Atendimento com IA que funciona tem processo escrito, informação certa, teste e uma pessoa pronta para assumir. Isso é trabalho de quem faz implantação todo dia. Você não monta uma empresa sozinho. Não monte o seu atendimento com IA sozinho também.
 
 Fontes: CX Trends 2026 (Opinion Box e Octadesk), divulgada por Estado de Minas e Jornal de Barueri. A Octadesk vende soluções de atendimento.
 
