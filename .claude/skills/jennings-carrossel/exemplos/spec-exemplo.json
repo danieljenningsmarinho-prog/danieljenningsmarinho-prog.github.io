@@ -4,11 +4,8 @@
   "slides": [
     {
       "type": "cover",
-      "headline": "Campanha com<br>nome bonito não<br>enche a agenda<br>do <i class=\"acc\">vendedor</i>.",
-      "size": 110,
-      "top": 230,
-      "subtitle": "O que enche é <i class=\"acc\">processo</i>. Arrasta e veja como.",
-      "sub_top": 790
+      "headline": "Campanha com nome bonito não enche a agenda do <i class=\"acc\">vendedor</i>.",
+      "subtitle": "O que enche é <i class=\"acc\">processo</i>. Arrasta e veja como."
     },
     {
       "type": "step",
@@ -21,8 +18,7 @@
         "A campanha gera interesse no WhatsApp, no direct e no site.",
         "Sem processo, o lead <b>espera</b>: a média de resposta já foi de <b>42 horas</b>.",
         "Quem responde em até 1 hora tem <b>~7x mais chance</b> de qualificar."
-      ],
-      "title_size": 98
+      ]
     },
     {
       "type": "step",
@@ -48,8 +44,7 @@
         "Liga, confirma, remarca, cobra resposta e faz o <b>pós-venda</b>.",
         "Vendedores passam <b>menos da metade</b> do tempo vendendo.",
         "O resto vai pra tarefa que <b>não fecha negócio</b>."
-      ],
-      "title_size": 88
+      ]
     },
     {
       "type": "step",
@@ -75,8 +70,7 @@
         "O vendedor chega <b>esperado</b>, não de surpresa.",
         "Leva o histórico da conversa: já sabe <b>o que o cliente quer</b>.",
         "O tempo dele vai pro que só ele faz: <b>vender</b>."
-      ],
-      "title_size": 94
+      ]
     },
     {
       "type": "step",
@@ -95,10 +89,7 @@
       "type": "final",
       "kick": "A CONCLUSÃO",
       "message": "Não entregue endereços.<br>Entregue <i class=\"acc\">visitas agendadas</i>.",
-      "size": 96,
-      "top": 330,
       "closing": "A campanha atrai. O processo vende.<br>E a <b>IA</b> é quem mantém o processo de pé.",
-      "closing_top": 840,
       "sources": "FONTES: HBR (2011), INSIDESALES/MIT, SALESFORCE STATE OF SALES"
     }
   ]

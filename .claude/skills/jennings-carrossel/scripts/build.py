@@ -56,7 +56,7 @@ body{{background:{BG};color:{HEAD};font-family:Poppins,sans-serif;position:relat
 .note{{position:absolute;left:72px;right:72px;font-family:'Montserrat';font-weight:700;font-size:46px;line-height:1.08;z-index:3;color:{HEAD}}}
 .items{{position:absolute;top:{IMG_H+235}px;left:72px;right:72px}}
 .it{{display:flex;align-items:flex-start;gap:26px;margin-bottom:26px;font-size:33px;line-height:1.3;color:{BODY}}}
-.it .n{{flex:0 0 auto;font-family:'Montserrat';font-weight:700;font-size:33px;color:{ACC_TXT};min-width:46px}}
+.it .n{{flex:0 0 auto;width:14px;height:14px;margin-top:15px;border-radius:3px;background:{ACC}}}
 .cap{{position:absolute;bottom:62px;right:72px;font-family:'Montserrat';font-weight:700;font-size:23px;letter-spacing:3px;color:{ACC_TXT}}}
 .mono{{font-family:'Montserrat';font-weight:700;letter-spacing:3px;color:{MUTED}}}
 .cmp{{position:absolute;left:0;right:0;height:560px}}
@@ -89,8 +89,15 @@ def photo(ref, cache):
     return "data:image/jpeg;base64," + base64.b64encode(data).decode()
 
 
+def sem_num(k):
+    """Tira a numeração do kicker ("1 · O DADO" -> "O DADO")."""
+    import re
+    return re.sub(r"^\s*\d+\s*[·.\-–]\s*", "", k)
+
+
 def top(n, total, handle):
-    return f'<div class="top"><span class="pg">{n:02d}/{total:02d}</span><span class="h">{handle}</span></div>'
+    # sem paginação: o Daniel não quer números nos cards (09/12/2026)
+    return f'<div class="top" style="justify-content:flex-end"><span class="h">{handle}</span></div>'
 
 
 def img(ref, cache, extra=""):
@@ -130,8 +137,7 @@ def visual(s, spec, cache):
             bg, fg, num = (ACC, NAVY, NAVY) if on else (BOX, BOX_TXT, ACC_TXT)
             caixas.append(f'<div style="flex:1;min-width:0;background:{bg};color:{fg};border-radius:22px;padding:26px 12px;text-align:center;'
                           f'display:flex;flex-direction:column;justify-content:center;box-shadow:0 14px 30px rgba(0,0,0,.25)">'
-                          f'<div style="font-family:\'Montserrat\';font-weight:700;font-size:52px;line-height:1;color:{num}">{i+1}</div>'
-                          f'<div style="font-size:{s.get("flow_size", 27 if n > 3 else 31)}px;font-weight:700;line-height:1.2;margin-top:12px">{et}</div></div>')
+                          f'<div style="font-size:{s.get("flow_size", 30 if n > 3 else 34)}px;font-weight:700;line-height:1.2">{et}</div></div>')
         seta = f'<div style="font-size:46px;font-weight:800;color:{ACC_TXT};padding:0 8px;flex:none;align-self:center">→</div>'
         return (f'<div class="img" style="background:{BG2};display:flex;align-items:center;padding:110px 56px 120px">'
                 f'<div style="display:flex;align-items:stretch;width:100%;height:250px">{seta.join(caixas)}</div></div>{tag}')
@@ -144,10 +150,10 @@ def visual(s, spec, cache):
 
 
 def step(s, n, total, spec, cache):
-    items = "".join(f'<div class="it"><div class="n">{i+1:02d}</div><div>{t}</div></div>'
-                    for i, t in enumerate(s.get("items", [])))
+    items = "".join(f'<div class="it"><div class="n"></div><div>{t}</div></div>'
+                    for t in s.get("items", []))
     return f"""{visual(s, spec, cache)}{top(n, total, spec['handle'])}
-<div class="kick">{s.get('kick','')}</div>
+<div class="kick">{sem_num(s.get('kick',''))}</div>
 <div class="title" style="font-size:{s.get('title_size',84)}px">{s['title']}</div>
 <div class="items">{items}</div><div class="cap">{s.get('caption','')}</div>"""
 
@@ -158,7 +164,7 @@ def final(s, n, total, spec, cache=None):
         bg = (f'<div style="position:absolute;inset:0;opacity:.28"><img src="{photo(s["photo"], cache)}" style="width:100%;height:100%;object-fit:cover"></div>')
     return f"""{bg}{top(n, total, spec['handle'])}
 <div style="position:absolute;top:{s.get('top',300)}px;left:72px;right:72px">
-<div class="kick" style="position:static;margin-bottom:40px">{s.get('kick','')}</div>
+<div class="kick" style="position:static;margin-bottom:40px">{sem_num(s.get('kick',''))}</div>
 <div style="font-family:'Montserrat';font-weight:700;font-size:{s.get('size',84)}px;line-height:1.05;letter-spacing:-1.5px;color:{HEAD}">{s['message']}</div>
 <div style="margin-top:56px;font-size:40px;line-height:1.35;color:{BODY}">{s.get('closing','')}</div></div>
 <div class="mono" style="position:absolute;bottom:64px;left:72px;right:72px;font-size:18px">{s.get('sources','')}</div>"""

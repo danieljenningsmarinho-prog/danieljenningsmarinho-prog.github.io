@@ -1,6 +1,6 @@
 ---
 name: jennings-carrossel
-description: Jennings Carrossel. Cria e publica carrossel para o Instagram @danieljennings usando os 5 formatos de retenção (cena contínua, linha de pensamento, revelação no fim, zoom progressivo, do borrado ao nítido), as 5 regras de design que fazem a pessoa parar no slide (leitura, formato 4:5, contraste, função por slide, imagem integrada) e o visual editorial claro (papel, serifada terracota, etiquetas mono). Use quando o Daniel pedir um carrossel, um post em slides, "o assunto da hora" para o Instagram, citar esse modelo, ou pedir "Jennings carrossel". Também funciona como time de conteúdo (radar de tendências, ganchos e roteiros, adaptação de formatos, Reels, design, planejador semanal e respostas a comentários) e aplica as 6 peças de storytelling (gancho, gatilho emocional, loop aberto, lacuna de curiosidade, quebra de padrão, ritmo). Busca fotos que mostram o que o texto de cada slide diz.
+description: Jennings Carrossel. Cria e publica carrossel para o Instagram @danieljennings usando os 5 formatos de retenção (cena contínua, linha de pensamento, revelação no fim, zoom progressivo, do borrado ao nítido), as 5 regras de design que fazem a pessoa parar no slide (leitura, formato 4:5, contraste, função por slide, imagem integrada) e a identidade própria (Montserrat Bold nos títulos, Poppins no corpo, azul-noite e branco alternados em xadrez na grade, acento âmbar, fotos reais sangradas). Use quando o Daniel pedir um carrossel, um post em slides, "o assunto da hora" para o Instagram, citar esse modelo, ou pedir "Jennings carrossel". Também funciona como time de conteúdo (radar de tendências, ganchos e roteiros, adaptação de formatos, Reels, design, planejador semanal e respostas a comentários) e aplica as 6 peças de storytelling (gancho, gatilho emocional, loop aberto, lacuna de curiosidade, quebra de padrão, ritmo). Busca fotos que mostram o que o texto de cada slide diz.
 ---
 
 # Jennings Carrossel
@@ -27,7 +27,7 @@ própria construção: a imagem que continua, o raciocínio que puxa o próximo 
 | Formato (`format`) | Como funciona | Melhor para |
 |---|---|---|
 | `cena-continua` | Uma foto larga dividida entre os slides; quem vê o começo quer ver a cena inteira. | Antes e depois, resultado, uma história em sequência. |
-| `linha` | **Linha de pensamento, não um traço desenhado.** Fotos reais da internet que se encadeiam numa jornada (ex.: campanha → vendedor na rua → agenda de papel → agenda cheia pela IA → visita → cliente satisfeito). Cada slide é uma etapa numerada no kicker ("1 · A CAMPANHA") e a legenda sob a foto faz a ponte para o próximo ("E QUEM FOI ATRÁS DELE? →"). | Raciocínio em etapas que leva a uma tese. |
+| `linha` | **Linha de pensamento, não um traço desenhado.** Fotos reais da internet que se encadeiam numa jornada (ex.: campanha → vendedor na rua → agenda de papel → agenda cheia pela IA → visita → cliente satisfeito). Cada slide é uma etapa com nome no kicker ("A CAMPANHA", sem número) e a legenda sob a foto faz a ponte para o próximo ("E QUEM FOI ATRÁS DELE? →"). | Raciocínio em etapas que leva a uma tese. |
 | `revelacao` | A capa promete um recado e não entrega; o miolo segura a curiosidade; o recado só aparece no último. | Notícia com uma lição escondida, contraintuitivo. |
 | `zoom` | Cada slide chega mais perto de uma frase (a frase cresce ou é quebrada em partes); ninguém para no meio de uma frase. | Uma frase forte, um número, um gancho emocional. |
 | `nitido` | A mesma imagem, mais nítida a cada slide; mostra o resultado antes de explicar. | Print de número, tela, produto, dado surpreendente. |
@@ -41,7 +41,7 @@ imagens e no encadeamento do texto. As imagens têm de ser **fotos reais** escol
 - **7 slides** (6 a 8 no máximo).
 - **Slide 1, o gancho:** promete e **não entrega a resposta**. Um contraste ou um número que gera pergunta.
   Sem a barra de textos no topo da capa (preferência do Daniel): só o @ centralizado.
-- **Slides 2 a 6:** **um passo por slide**. Um título curto, uma nota no visual e 2 ou 3 itens numerados, no máximo.
+- **Slides 2 a 6:** **um passo por slide**. Um título curto, uma nota no visual e 2 ou 3 itens com marcador (sem número), no máximo.
 - **Último slide:** entrega a conclusão em uma frase memorável e cita as fontes.
 - **Sem CTA do tipo "comente PALAVRA"** (o Daniel não quer). Se quiser fechar com algo além da frase, use uma
   pergunta reflexiva ou deixe só a frase.
@@ -107,7 +107,7 @@ referências vêm só a estratégia, o storytelling e as regras; o visual é del
 - Títulos em **Montserrat Bold (700)**, brancos, alinhados à esquerda, com a palavra-chave em âmbar
   (`<i>…</i>` vira âmbar, sem itálico; `<span class="hl">…</span>` é uma tarja âmbar). Corpo em **Poppins**. Fonte fixa em todos os posts: não trocar por post.
 - Slide de conteúdo: **imagem sangrada** no topo (690 px) com degradê para o azul; abaixo, kicker âmbar com barrinha
-  ("▌1 · A DIRETORIA"), título, itens com número âmbar ("01") e, no rodapé, a etiqueta (`tag`) à esquerda e a ponte
+  ("▌A DIRETORIA"), título, itens com marcador âmbar quadrado e, no rodapé, a etiqueta (`tag`) à esquerda e a ponte
   para o próximo slide (`caption`) à direita.
 - Capa: imagem na tela toda, degradê embaixo, manchete grande em branco por cima, "ARRASTA →" em âmbar.
 - Diagrama (`flow`), comparação (`compare`) e slide final nas mesmas cores.
@@ -124,6 +124,14 @@ texto azul-noite, acento âmbar escuro `#9a4f08` para texto pequeno).
 - Se um post for inserido no meio da fila, confira os vizinhos e troque o tema de quem quebrar o xadrez
   (apague e reagende o post no Zernio com `DELETE /posts/<id>`).
 
+### 3.5 Ajustes que já deram problema (confira antes da prévia)
+- `tag` (etiqueta embaixo à esquerda) e `caption` (ponte embaixo à direita) dividem a mesma linha: com legenda
+  longa (mais de ~28 caracteres), tire a `tag` ou encurte a legenda.
+- Specs antigos (visual papel/terracota) trazem `size`, `top`, `sub_top`, `title_size`, `closing_top` e `<br>`
+  na manchete: apague esses campos antes de re-renderizar no visual atual e dê `photo` à capa.
+- Montserrat é mais larga que a fonte anterior: título de 2 linhas é o normal; se passar de 2, encurte o texto.
+- Fotos que não podem se repetir: `radar.py` lista as já usadas.
+
 ### 3.1 As 5 regras de design (revisão obrigatória antes de mostrar a prévia)
 Vieram do segundo post de referência, da @gut1n (instagram.com/p/DfIH4czm2Rp, "carrossel que flopa vs. carrossel que
 viraliza"): conteúdo bom não salva
@@ -133,9 +141,9 @@ carrossel em que a pessoa não para no primeiro slide, e quase sempre o problema
 |---|---|---|---|
 | 1 | Ignora o jeito que a gente lê | **Ordem natural de leitura**: da esquerda pra direita, de cima pra baixo. Primeiro o que deve ser lido primeiro (título grande no alto), depois o apoio. | Hierarquia fixa: kicker → título → visual → itens. Nunca pôr a informação principal embaixo ou num canto. |
 | 2 | Formato quadrado (1080×1080) ou deitado | **Vertical 4:5 (1080×1350)**: mais tela no celular, mais atenção. | `build.py` só gera 1080×1350. |
-| 3 | Não pensa no contraste (texto cinza no fundo escuro, cor que some com brilho baixo) | **Cores fortes e fáceis de ler**: no mínimo 4.5:1 em texto pequeno e 3:1 em texto ≥ 32 px. | `render.js` mede o contraste de cada texto e avisa "CONTRASTE BAIXO". O terracota claro `#e0582b` (3.35:1) só vai em título grande; texto pequeno usa `#b5401a` e o cinza `#6a665f`. Texto sobre foto não é medido: confira no olho. |
+| 3 | Não pensa no contraste (texto cinza no fundo escuro, cor que some com brilho baixo) | **Cores fortes e fáceis de ler**: no mínimo 4.5:1 em texto pequeno e 3:1 em texto ≥ 32 px. | `render.js` mede o contraste de cada texto e avisa "CONTRASTE BAIXO". No tema escuro, âmbar `#f2a93b` e cinza `#a9b4c2` passam em tudo. No tema claro (branco), texto pequeno em âmbar usa `#9a4f08`; o âmbar vivo só vai em barras, tarjas e setas. Texto sobre foto (`.sobrefoto`) não é medido: confira no olho. |
 | 4 | Não segue uma estrutura (gancho sem graça, sem motivo pra arrastar, vende antes de ajudar, informação solta) | **Cada slide tem uma função**: 1 para o scroll → 2–3 despertam interesse com exemplo → 4–5 seguram a atenção com algo visual → miolo com informação prática → último fecha. | Escrever a função de cada slide antes do texto (ver Roteiro). Se um slide não tem função, corte. Ajudar antes de vender. |
-| 5 | Imagem chapada (fundo diferente, sem sombra, parece colada) | **Imagem integrada**, com o mesmo fundo, luz e sombra: parece profissional. | Foto sempre dentro de card arredondado com sombra suave sobre o papel; nada de recorte jogado sem sombra. |
+| 5 | Imagem chapada (fundo diferente, sem sombra, parece colada) | **Imagem integrada**, com o mesmo fundo, luz e sombra: parece profissional. | Foto sangrada no topo, com degradê que funde na cor de fundo do tema (azul-noite ou branco); nada de recorte jogado sem integração. |
 
 **Mapa da estrutura** (regra 4, do post de referência, para um carrossel de 10 slides; num de 7, comprima mantendo a
 ordem):
@@ -149,8 +157,8 @@ ordem):
 | 10 | **CTA simples**: salvar, mandar para alguém ou uma pergunta (nunca "comente PALAVRA") | Mais uma venda |
 
 **Diagrama (`flow`):** num slide `step`, use `"flow": ["Lead chega", "IA responde", "IA agenda", "Vendedor vende"]` no
-lugar de `photo`. Desenha 2 a 4 caixas numeradas ligadas por setas. Com `"flow_hl": 2` (contando do zero), a terceira
-caixa fica em terracota para marcar onde está o ponto do slide. Use 2 a 4 palavras por caixa.
+lugar de `photo`. Desenha 2 a 4 caixas só com texto (sem número), ligadas por setas. Com `"flow_hl": 2` (contando do zero), a terceira
+caixa fica em âmbar para marcar onde está o ponto do slide. Use 2 a 4 palavras por caixa.
 
 **Os 2 prompts do post de referência**, adaptados (o Claude não gera a imagem: monta o layout em HTML, escreve o
 texto e revisa o design):
@@ -163,7 +171,7 @@ texto e revisa o design):
 2. Todos os slides têm 1080×1350?
 3. O render não avisou CONTRASTE BAIXO, e o texto sobre foto se lê bem com o brilho baixo?
 4. Cada slide cumpre a sua função no mapa acima, e há ao menos um diagrama ou comparação no meio?
-5. Toda imagem está em card com sombra sobre o papel e mostra o que o texto do slide diz (seção 3.3)?
+5. Toda imagem se funde no fundo pelo degradê e mostra o que o texto do slide diz (seção 3.3)?
 
 Para mostrar um erro e o acerto lado a lado, use o slide `compare` (Errado ✕ em cinza em cima, Certo ✓ em tinta
 forte embaixo, com foto opcional em cada metade; a foto do "errado" sai em preto e branco).
@@ -178,7 +186,7 @@ carrossel que flopa, parte 2"). Valem junto com as 5 regras acima.
 
 | # | Errado | Certo | Como aplicar aqui |
 |---|---|---|---|
-| 6 | **Capa** com texto pequeno e simples por cima da foto | **Capa chamativa**: texto grande, uma palavra-chave destacada e uma foto que conversa com a manchete | No `cover`, use manchete de 100 px ou mais, com no máximo 12 palavras. Destaque **uma** palavra com `<span class="hl">…</span>` (tarja terracota com letra branca) ou `<i class="acc">…</i>`. Para a capa com foto, use `"photo": "<id>"`: a manchete fica no alto e a foto vai num card embaixo (`photo_top` ajusta a altura). |
+| 6 | **Capa** com texto pequeno e simples por cima da foto | **Capa chamativa**: texto grande, uma palavra-chave destacada e uma foto que conversa com a manchete | No `cover`, use manchete de 100 px ou mais, com no máximo 12 palavras. Destaque **uma** palavra com `<span class="hl">…</span>` (tarja âmbar com letra azul-noite) ou `<i>…</i>` (palavra em âmbar). A capa leva `"photo": "<id>"` em tela cheia, com a manchete embaixo à esquerda (`size` padrão 96; use 78–84 em manchete longa e confira se o texto não cai em cima da parte escura da foto no tema claro). |
 | 7 | **Carrossel só com texto**: parede de letra, nada para o olho | **Ilustrado com prints**: foto ou captura de tela em todo slide | Todo slide `step` leva `photo`. Quando o slide cita um estudo ou um caso, prefira um **print da fonte** (manchete da matéria, gráfico, tela do produto) a uma foto genérica. Tire o print com Playwright, recorte só o trecho e passe o caminho local em `photo`. O print entra como evidência: nada de logo de outra marca como assinatura. |
 | 8 | **Postado sem música** | **Com um áudio em alta** do Instagram | A API (Zernio e Meta) só põe música em Reel, não em carrossel de fotos. Antes de agendar, pergunte ao Daniel: (a) agendar pelo Zernio, sem música, ou (b) mandar os PNGs para ele postar pelo app, com um áudio em alta escolhido na hora. No fim, sempre sugira 2 ou 3 estilos de áudio que combinam com o tom do post. |
 | 9 | **Carrossel automático com cara de IA**: modelo genérico, inglês, frase de efeito vazia, igual ao de todo mundo | **Copy e personalidade**: a voz e a opinião do dono do perfil | Escreva como o Daniel fala: português direto, frases curtas, opinião assumida ("eu vejo isso todo dia…"), exemplos do mundo dele (vendas, atendimento, equipe). Nada de clichê ("no mundo de hoje", "revolucionar", "game changer"), de texto em inglês nem de lista genérica. Leia o roteiro em voz alta: se qualquer perfil pudesse ter escrito, reescreva. |
@@ -226,7 +234,7 @@ node   $SK/scripts/render.js saida/               # fatia em slide1..N.png e ger
   `final` (kick, message, closing, sources).
 - Campos do formato: `panorama` + `panorama_slides` (cena contínua); `blur` em cada slide (nítido); `phrase` + `zoom`
   em cada slide (zoom). `linha` e `revelacao` não têm camada visual própria: vivem na escolha das fotos e no texto
-  (kicker numerado + `caption` como ponte para o slide seguinte).
+  (kicker com o nome da etapa + `caption` como ponte para o slide seguinte).
 - Fotos: ID do Unsplash, URL https ou caminho local. Para achar a foto certa para cada texto, use `busca` + `fotos.py` (seção 3.3).
 - Sempre **olhar o preview.jpg** antes de mostrar e passar pelas 5 regras da seção 3.1. O render avisa se algum
   título estourou (reduza `title_size`) e se algum texto ficou com contraste baixo.
@@ -247,6 +255,9 @@ node   $SK/scripts/render.js saida/               # fatia em slide1..N.png e ger
 5. Guardar os PNGs e o preview numa pasta `carrossel-<tema>/` do repositório e fazer o commit.
 
 ## 6. Preferências do Daniel (acumuladas)
+- **Sem números nos cards** (09/12/2026): nada de paginação "02/07", de "01, 02" nos itens, de "1 ·" no kicker
+  nem de número nas caixas do diagrama. `build.py` já tira tudo isso (inclusive o "N · " de specs antigos).
+  Números de dado (64%, 2027) continuam.
 - **Fontes fixas**: Montserrat Bold nos títulos e Poppins no corpo, sempre (pedido em 09/12/2026).
 - **Sempre imagens** (fotos reais) ilustrando os slides.
 - **Grade em xadrez**: alternar tema escuro/claro a cada post (seção 3.0). Pedido em 09/12/2026.
@@ -280,6 +291,9 @@ node   $SK/scripts/render.js saida/               # fatia em slide1..N.png e ger
 - **YouTube:** legenda, áudio, página e yt-dlp caem no bot-check. O oEmbed (`youtube.com/oembed?url=...`) dá o título;
   com ele, o WebSearch acha as falas em reportagens. Melhor pedir ao Daniel o resumo logo de início.
 - **trends24.in** não responde do container; use WebSearch (modo `extended`) para o assunto da hora.
+- **Trocar um post já agendado** (mudou fonte, tema ou foto): `DELETE /api/v1/posts/<id>` e agende de novo com
+  `publish.py ... --at` no mesmo horário. A legenda de um post agendado pode ser lida em `GET /api/v1/posts/<id>`
+  (campo `content`); guarde-a em `legenda.txt` na pasta do carrossel.
 - **Zernio** (credencial injetada pelo proxy; use `Authorization: Bearer dummy`):
   - o `accountId` do Instagram muda a cada reconexão e às vezes volta `isActive=false` dias depois. `publish.py` já
     confere isso. Para reconectar: `GET /api/v1/connect/instagram?profileId=<id>` devolve o authUrl que o Daniel abre;
