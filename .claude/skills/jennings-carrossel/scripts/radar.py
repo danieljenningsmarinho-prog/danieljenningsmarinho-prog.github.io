@@ -4,7 +4,7 @@
 Mostra, antes de escolher pautas:
   1. o que já saiu ou está pronto (temas das capas em carrossel-*/spec.json), para não repetir assunto;
   2. as fotos já usadas, para não repetir imagem;
-  3. os posts já agendados no Zernio;
+  3. os posts que mais engajaram no perfil e os já agendados no Zernio;
   4. os melhores horários livres dos próximos N dias (best-time da conta, em horário de Brasília).
 
 Uso: python3 radar.py [--dias 7] [--repo .]
@@ -53,6 +53,12 @@ def main():
         print("\nInstagram não conectado no Zernio.")
         return
     print(f"\n== INSTAGRAM: {ig.get('username')} ativo={ig.get('isActive')} id={ig['_id']} ==")
+
+    print("\n== O QUE MAIS ENGAJOU NO SEU PERFIL (últimos 20 posts) ==")
+    recentes = get(f"/inbox/comments?platform=instagram&accountId={ig['_id']}&limit=20").get("data", [])
+    for p in sorted(recentes, key=lambda p: -(p.get("likeCount", 0) + 3 * p.get("commentCount", 0)))[:5]:
+        print(f"- {p.get('likeCount', 0):>3} curt. {p.get('commentCount', 0):>2} coment.  {p['permalink']}  "
+              f"{(p.get('content') or '')[:60].replace(chr(10), ' ')!r}")
 
     ag = get("/posts?status=scheduled&limit=50").get("posts", [])
     ocupados = set()

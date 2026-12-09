@@ -1,6 +1,6 @@
 ---
 name: jennings-carrossel
-description: Jennings Carrossel. Cria e publica carrossel para o Instagram @danieljennings usando os 5 formatos de retenção (cena contínua, linha de pensamento, revelação no fim, zoom progressivo, do borrado ao nítido), as 5 regras de design que fazem a pessoa parar no slide (leitura, formato 4:5, contraste, função por slide, imagem integrada) e o visual editorial claro (papel, serifada terracota, etiquetas mono). Use quando o Daniel pedir um carrossel, um post em slides, "o assunto da hora" para o Instagram, citar esse modelo, ou pedir "Jennings carrossel". Também faz o radar da semana (temas já feitos, horários livres, pautas do nicho) para planejar um carrossel por dia.
+description: Jennings Carrossel. Cria e publica carrossel para o Instagram @danieljennings usando os 5 formatos de retenção (cena contínua, linha de pensamento, revelação no fim, zoom progressivo, do borrado ao nítido), as 5 regras de design que fazem a pessoa parar no slide (leitura, formato 4:5, contraste, função por slide, imagem integrada) e o visual editorial claro (papel, serifada terracota, etiquetas mono). Use quando o Daniel pedir um carrossel, um post em slides, "o assunto da hora" para o Instagram, citar esse modelo, ou pedir "Jennings carrossel". Também funciona como time de conteúdo (radar de tendências, ganchos e roteiros, adaptação de formatos, Reels, design, planejador semanal e respostas a comentários).
 ---
 
 # Jennings Carrossel
@@ -48,31 +48,34 @@ imagens e no encadeamento do texto. As imagens têm de ser **fotos reais** escol
    comercial (ex.: Salesforce) de análise independente.
 3. A legenda tem de dizer exatamente o que a fonte diz (ex.: "converteu 72% melhor" ≠ "comprou 72% mais").
 
-### 2.1 Radar da semana (antes de planejar vários posts)
-Ideia vinda do post de referência da @erickcastilio.ia (instagram.com/p/DgtHWibIdMZ, "time de conteúdo no Claude"):
-antes de escrever, fazer um **radar** do que está em alta no nicho e organizar a semana de posts. Os slides desse
-post não carregaram no container (CDN do Instagram bloqueado); a seção foi montada a partir da legenda.
+### 2.1 Time de conteúdo: os 7 itens
+Vieram do post de referência da @erickcastilio.ia (instagram.com/p/DgtHWibIdMZ, "Meu time de conteúdo são 7 skills
+do Claude"). Cada item virou uma etapa desta skill. `SK=.claude/skills/jennings-carrossel`.
 
-1. **Radar da conta:** `python3 $SK/scripts/radar.py [--dias 7]` lista:
-   - os temas já feitos (capa de cada `carrossel-*/spec.json`), para não repetir assunto;
+| # | Item do post | O que faz aqui |
+|---|---|---|
+| 1 | **Radar de tendências** ("tenha referências antes de começar") | Veja "Radar" abaixo. Junta três frentes: o que bombou no nicho, o gancho por trás dos melhores e ideias novas para o perfil. |
+| 2 | **Ganchos e roteiros** (gancho, roteiro, legenda + CTA no seu tom) | Escreva primeiro o gancho da capa e depois um passo por slide (seção 1). A legenda vem em texto corrido, no tom do Daniel: direto, frases curtas, dado exato. O CTA é leve, como salvar o post, uma pergunta ou mandar para alguém. **Nunca "comente PALAVRA".** |
+| 3 | **Adaptação de formatos** (identifica o formato que funcionou, mantém a estrutura, reescreve) | Quando o Daniel mandar um post de referência, mapeie a estrutura (gancho → história → entrega → fecho), o tipo de gancho e o formato da seção 1. Depois reescreva com o assunto e os dados dele. Copie a estrutura, nunca o texto nem as imagens. |
+| 4 | **Criador de Reels** (cenas quadro a quadro, sua marca, exportação MP4) | Se ele pedir um Reel: use as skills `hyperframes` ou `remotion-*` (vídeo em código), 1080×1920, na mesma paleta e fontes desta skill, e exporte MP4 H.264. Poste com `mediaItems: [{type: "video"}]` (seção 7). |
+| 5 | **Design de carrosséis** (capa que chama atenção, capturas e logos reais, identidade em todos os slides) | Seções 3 e 3.1. **Mantenha o mesmo tema e a mesma identidade do primeiro ao último slide.** Logo ou captura de tela de empresa só como evidência de um caso citado, nunca como assinatura. |
+| 6 | **Planejador semanal** (planeja a semana, combina formatos, agenda cada post) | O `radar.py` mostra os horários livres. Monte o quadro da semana com um post por slot e varie o ângulo: dado novo, caso real, objeção do cliente, tendência, processo. Agende só o que ele aprovou (`publish.py --at`). |
+| 7 | **Respostas a comentários** (responde no seu tom, prepara envio por DM, capta leads) | `python3 $SK/scripts/comentarios.py` lista os comentários sem resposta dos posts recentes. Escreva rascunhos curtos no tom dele: agradecer, responder a dúvida, puxar conversa com quem mostrar interesse comercial. **Mostre os rascunhos e só publique com aprovação**, um por um: `comentarios.py --responder <postId> <commentId> "texto"`. Não responda provocação nem discussão de futebol ou política. Lead quente ("quanto custa?", "atende minha empresa?") vai para o Daniel, não para resposta automática. |
+
+**Radar (item 1) e semana (item 6), passo a passo:**
+1. `python3 $SK/scripts/radar.py [--dias 7]` lista:
+   - os temas já feitos (capa de cada `carrossel-*/spec.json`);
    - as fotos já usadas;
-   - os posts já agendados no Zernio;
-   - o melhor horário de cada dia dos próximos N dias (best-time da conta, em horário de Brasília), marcado como
-     livre, ocupado ou já passou.
-2. **Radar do nicho:** WebSearch (`extended`) nas frentes do Daniel: vendas, atendimento com IA, IA nos processos,
-   liderança. Procure notícia das últimas 72 h, pesquisa nova com número e caso de empresa (antes/depois).
-   Reels em alta não dá para raspar do container: se o Daniel quiser essa camada, peça prints ou links dos Reels.
-3. **Quadro de pautas:** para cada pauta, uma linha com:
-   - tema;
-   - gancho (a frase da capa);
-   - dado principal, já checado em duas fontes;
-   - formato (seção 1);
-   - por que agora;
-   - dia e horário livre do radar.
-   Não repita tema da lista "já feito". Varie o ângulo na semana: dado novo, caso real, objeção do cliente,
-   tendência e processo.
-4. **Semana:** um carrossel por slot livre. Monte todos, mostre a prévia e a legenda de cada um e agende só os
-   aprovados (`publish.py ... --at`). Rode o radar de novo no fim para conferir a agenda.
+   - os 5 posts que mais engajaram no perfil;
+   - o que já está agendado;
+   - o melhor horário de cada dia (livre, ocupado ou já passou).
+2. Radar do nicho: WebSearch `extended` em vendas, atendimento com IA, IA nos processos e liderança. Procure notícias
+   das últimas 72 h, pesquisas com número e casos de empresas. Para cada referência boa, anote o **tipo de gancho**:
+   afirmação ousada, lista, quebra de expectativa, número, antes/depois. Reels em alta de outros perfis não dá para
+   raspar do container: peça links ou prints ao Daniel.
+3. Quadro de pautas, uma linha por pauta: tema, gancho da capa, dado principal (duas fontes), formato, por que agora,
+   dia e horário. Não repita tema já feito.
+4. Monte todos, mostre a prévia e a legenda de cada um e agende só os aprovados. Rode o radar de novo no fim.
 
 ## 3. Visual (já implementado em `scripts/build.py`)
 - 1080×1350, fundo papel `#f3f2ee`, tinta `#151413`, acento terracota `#e0582b` (títulos) e `#b5401a` (texto pequeno).
@@ -151,8 +154,9 @@ node   $SK/scripts/render.js saida/               # fatia em slide1..N.png e ger
 - Legenda: texto corrido, curto, com o dado exato da fonte, a lista de fontes e 4 a 6 hashtags.
 
 ## 7. Operação no container (o que funciona e o que é bloqueado)
-- **Imagens do Instagram:** desde 09/12/2026 o proxy recusa `scontent-*.cdninstagram.com`. O embed ainda dá a
-  legenda; para ver os slides, peça prints ao Daniel.
+- **Imagens do Instagram:** o proxy só libera `scontent-ord5-1` e `scontent-ord5-2.cdninstagram.com`. Se o embed
+  devolver outro host (ex.: `scontent-iad3-2`), troque o host da URL por `scontent-ord5-1.cdninstagram.com`
+  (o caminho é o mesmo) e corrija `\u00253D` para `%3D`.
 - **Post de referência do Instagram:** `https://www.instagram.com/p/<código>/embed/captioned/` devolve o HTML com
   todos os slides em `edge_sidecar_to_children` (procure `display_url`) e a legenda. Baixe tudo e monte uma grade
   para ver. Não comite imagens de terceiros (o repositório é público); descreva o estilo no texto.
