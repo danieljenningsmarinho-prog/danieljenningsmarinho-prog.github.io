@@ -95,6 +95,20 @@ def band(s, spec, cache):
         note = f'<div class="note" style="{pos}">{s["note"]}</div>'
     if s.get("phrase"):                                    # zoom progressivo
         return f'<div class="band card">{tag}<div class="phrase" style="font-size:{s.get("zoom",60)}px"><span>{s["phrase"]}</span></div></div>'
+    if s.get("flow"):                                      # diagrama: etapas ligadas por setas (regra 4, slides 4-5)
+        hl = s.get("flow_hl", -1)
+        n = len(s["flow"])
+        caixas = []
+        for i, et in enumerate(s["flow"]):
+            on = i == hl
+            bg, fg, bd = ("#b5401a", "#fff", "#b5401a") if on else ("#fff", "#151413", "#d9d6cf")
+            caixas.append(f'<div style="flex:1;min-width:0;background:{bg};color:{fg};border:3px solid {bd};border-radius:20px;'
+                          f'padding:26px 14px;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.08);display:flex;flex-direction:column;justify-content:center">'
+                          f'<div style="font-family:\'Instrument Serif\';font-style:italic;font-size:54px;line-height:1">{i+1}</div>'
+                          f'<div style="font-size:{s.get("flow_size", 27 if n > 3 else 31)}px;font-weight:700;line-height:1.2;margin-top:10px">{et}</div></div>')
+        seta = '<div style="font-size:44px;color:#b5401a;padding:0 6px;flex:none;align-self:center">→</div>'
+        return (f'<div class="band" style="background:#ebe8e1;display:flex;align-items:center;padding:0 30px;box-sizing:border-box">'
+                f'{tag}<div style="display:flex;align-items:stretch;width:100%;height:210px;margin-top:50px">{seta.join(caixas)}</div></div>')
     if spec["format"] == "cena-continua" and not s.get("photo"):
         return f'<div class="band" style="background:transparent">{tag}{note}</div>'
     if s.get("photo"):

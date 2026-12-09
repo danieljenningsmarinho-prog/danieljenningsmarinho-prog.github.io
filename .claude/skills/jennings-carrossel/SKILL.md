@@ -109,7 +109,8 @@ do Claude"). Cada item virou uma etapa desta skill. `SK=.claude/skills/jennings-
 - O Daniel gosta de **fotos** nos slides do miolo (Unsplash com ID conhecido baixa bem do container).
 
 ### 3.1 As 5 regras de design (revisão obrigatória antes de mostrar a prévia)
-Vieram do segundo post de referência ("carrossel que flopa vs. carrossel que viraliza"): conteúdo bom não salva
+Vieram do segundo post de referência, da @gut1n (instagram.com/p/DfIH4czm2Rp, "carrossel que flopa vs. carrossel que
+viraliza"): conteúdo bom não salva
 carrossel em que a pessoa não para no primeiro slide, e quase sempre o problema é de design, não de assunto.
 
 | # | Errado | Certo | Como esta skill garante |
@@ -119,6 +120,34 @@ carrossel em que a pessoa não para no primeiro slide, e quase sempre o problema
 | 3 | Não pensa no contraste (texto cinza no fundo escuro, cor que some com brilho baixo) | **Cores fortes e fáceis de ler**: no mínimo 4.5:1 em texto pequeno e 3:1 em texto ≥ 32 px. | `render.js` mede o contraste de cada texto e avisa "CONTRASTE BAIXO". O terracota claro `#e0582b` (3.35:1) só vai em título grande; texto pequeno usa `#b5401a` e o cinza `#6a665f`. Texto sobre foto não é medido: confira no olho. |
 | 4 | Não segue uma estrutura (gancho sem graça, sem motivo pra arrastar, vende antes de ajudar, informação solta) | **Cada slide tem uma função**: 1 para o scroll → 2–3 despertam interesse com exemplo → 4–5 seguram a atenção com algo visual → miolo com informação prática → último fecha. | Escrever a função de cada slide antes do texto (ver Roteiro). Se um slide não tem função, corte. Ajudar antes de vender. |
 | 5 | Imagem chapada (fundo diferente, sem sombra, parece colada) | **Imagem integrada**, com o mesmo fundo, luz e sombra: parece profissional. | Foto sempre dentro de card arredondado com sombra suave sobre o papel; nada de recorte jogado sem sombra. |
+
+**Mapa da estrutura** (regra 4, do post de referência, para um carrossel de 10 slides; num de 7, comprima mantendo a
+ordem):
+
+| Slides | Função | Errado (o que flopa) |
+|---|---|---|
+| 1 | **Para o scroll e prende**: gancho | Gancho sem graça |
+| 2–3 | **Desperta interesse com um exemplo** (caso real, cena do dia a dia) | Sem motivo para arrastar |
+| 4–5 | **Segura a atenção com diagramas**: slide com `flow` (etapas ligadas por setas) ou `compare` | Vende antes de ajudar |
+| 6–9 | **Informação prática**: o que fazer, passo a passo | Informação solta |
+| 10 | **CTA simples**: salvar, mandar para alguém ou uma pergunta (nunca "comente PALAVRA") | Mais uma venda |
+
+**Diagrama (`flow`):** num slide `step`, use `"flow": ["Lead chega", "IA responde", "IA agenda", "Vendedor vende"]` no
+lugar de `photo`. Desenha 2 a 4 caixas numeradas ligadas por setas. Com `"flow_hl": 2` (contando do zero), a terceira
+caixa fica em terracota para marcar onde está o ponto do slide. Use 2 a 4 palavras por caixa.
+
+**Os 2 prompts do post de referência**, adaptados (o Claude não gera a imagem: monta o layout em HTML, escreve o
+texto e revisa o design):
+- *Montar*: "Monta um carrossel de 7 slides em 1080×1350 sobre [tema], seguindo as 5 regras: ordem de leitura,
+  formato vertical, contraste, estrutura e imagem integrada." Aqui, isso é o `spec.json` + `build.py`.
+- *Revisar*: antes de mostrar a prévia, passe o checklist abaixo slide por slide e corrija o que falhar.
+
+**Checklist de revisão** (todas têm de passar):
+1. O olho lê na ordem certa: kicker → título → visual → itens, sem nada importante embaixo ou num canto?
+2. Todos os slides têm 1080×1350?
+3. O render não avisou CONTRASTE BAIXO, e o texto sobre foto se lê bem com o brilho baixo?
+4. Cada slide cumpre a sua função no mapa acima, e há ao menos um diagrama ou comparação no meio?
+5. Toda imagem está em card com sombra sobre o papel e mostra o que o texto do slide diz (seção 3.3)?
 
 Para mostrar um erro e o acerto lado a lado, use o slide `compare` (Errado ✕ em cinza em cima, Certo ✓ em tinta
 forte embaixo, com foto opcional em cada metade; a foto do "errado" sai em preto e branco).
@@ -176,7 +205,7 @@ python3 $SK/scripts/build.py spec.json saida/     # monta UMA tela larga (N×108
 node   $SK/scripts/render.js saida/               # fatia em slide1..N.png e gera preview.jpg
 ```
 - O spec é JSON; veja `exemplos/spec-exemplo.json` (formato `linha`: IA no processo de vendas, visitas agendadas).
-- Tipos de slide: `cover` (headline, size, top, subtitle, sub_top, footer; ou `photo` + `photo_top` para capa com foto), `step` (kick, title, title_size, photo, blur, tag, note,
+- Tipos de slide: `cover` (headline, size, top, subtitle, sub_top, footer; ou `photo` + `photo_top` para capa com foto), `step` (kick, title, title_size, photo, flow + flow_hl, blur, tag, note,
   phrase+zoom, caption, items), `compare` (wrong {label, text, photo}, right {label, text, photo}),
   `final` (kick, message, closing, sources).
 - Campos do formato: `panorama` + `panorama_slides` (cena contínua); `blur` em cada slide (nítido); `phrase` + `zoom`
