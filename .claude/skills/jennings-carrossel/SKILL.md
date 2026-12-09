@@ -1,6 +1,6 @@
 ---
 name: jennings-carrossel
-description: Jennings Carrossel. Cria e publica carrossel para o Instagram @danieljennings usando os 5 formatos de retenção (cena contínua, linha de pensamento, revelação no fim, zoom progressivo, do borrado ao nítido), as 5 regras de design que fazem a pessoa parar no slide (leitura, formato 4:5, contraste, função por slide, imagem integrada) e o visual editorial claro (papel, serifada terracota, etiquetas mono). Use quando o Daniel pedir um carrossel, um post em slides, "o assunto da hora" para o Instagram, citar esse modelo, ou pedir "Jennings carrossel". Também funciona como time de conteúdo (radar de tendências, ganchos e roteiros, adaptação de formatos, Reels, design, planejador semanal e respostas a comentários) e aplica as 6 peças de storytelling (gancho, gatilho emocional, loop aberto, lacuna de curiosidade, quebra de padrão, ritmo).
+description: Jennings Carrossel. Cria e publica carrossel para o Instagram @danieljennings usando os 5 formatos de retenção (cena contínua, linha de pensamento, revelação no fim, zoom progressivo, do borrado ao nítido), as 5 regras de design que fazem a pessoa parar no slide (leitura, formato 4:5, contraste, função por slide, imagem integrada) e o visual editorial claro (papel, serifada terracota, etiquetas mono). Use quando o Daniel pedir um carrossel, um post em slides, "o assunto da hora" para o Instagram, citar esse modelo, ou pedir "Jennings carrossel". Também funciona como time de conteúdo (radar de tendências, ganchos e roteiros, adaptação de formatos, Reels, design, planejador semanal e respostas a comentários) e aplica as 6 peças de storytelling (gancho, gatilho emocional, loop aberto, lacuna de curiosidade, quebra de padrão, ritmo). Busca fotos que mostram o que o texto de cada slide diz.
 ---
 
 # Jennings Carrossel
@@ -138,6 +138,37 @@ carrossel que flopa, parte 2"). Valem junto com as 5 regras acima.
 | 8 | **Postado sem música** | **Com um áudio em alta** do Instagram | A API (Zernio e Meta) só põe música em Reel, não em carrossel de fotos. Antes de agendar, pergunte ao Daniel: (a) agendar pelo Zernio, sem música, ou (b) mandar os PNGs para ele postar pelo app, com um áudio em alta escolhido na hora. No fim, sempre sugira 2 ou 3 estilos de áudio que combinam com o tom do post. |
 | 9 | **Carrossel automático com cara de IA**: modelo genérico, inglês, frase de efeito vazia, igual ao de todo mundo | **Copy e personalidade**: a voz e a opinião do dono do perfil | Escreva como o Daniel fala: português direto, frases curtas, opinião assumida ("eu vejo isso todo dia…"), exemplos do mundo dele (vendas, atendimento, equipe). Nada de clichê ("no mundo de hoje", "revolucionar", "game changer"), de texto em inglês nem de lista genérica. Leia o roteiro em voz alta: se qualquer perfil pudesse ter escrito, reescreva. |
 
+### 3.3 Fotos que combinam com o texto (obrigatório)
+A foto de cada slide tem de **mostrar o que o texto daquele slide diz**. Se o título fala de "cliente mandando
+mensagem às 22h", a foto mostra uma pessoa no celular à noite, não um escritório genérico. Foto bonita que não
+conversa com o texto quebra o storytelling.
+
+1. **Escreva a cena antes de buscar.** Para cada slide, leia o título e os itens e descreva em uma linha a cena que
+   ilustra **aquela** frase: quem, onde, fazendo o quê, em que luz. Grave no spec em `busca`, em inglês e concreta.
+   Por exemplo:
+   - "Na reunião, a IA deu certo" → `busca: "executives smiling in boardroom meeting"`;
+   - "Quem atende acha pior" → `busca: "tired cashier at checkout counter"`;
+   - "Ninguém perguntou" → `busca: "manager talking while employee listens silently"`.
+   Evite busca abstrata ("AI", "success", "technology"): ela devolve robô, cérebro de circuito e aperto de mão.
+2. **Busque as candidatas:** `python3 $SK/scripts/fotos.py <pasta>` faz o seguinte:
+   - busca 6 fotos no Pexels para cada slide com `busca`;
+   - gera `<pasta>/busca.jpg`, com uma linha por slide: o texto do slide ao lado das 6 fotos numeradas.
+3. **Escolha olhando texto e foto lado a lado:** `python3 $SK/scripts/fotos.py <pasta> --escolher 2:3 4:1`.
+   A foto certa:
+   - mostra a ação ou o objeto do título;
+   - segue a jornada dos slides vizinhos (formato `linha`);
+   - não tem logo, texto em inglês nem cara de banco de imagem forçado;
+   - não foi usada em outro carrossel (o script avisa).
+   Se nenhuma das 6 serve, reescreva a `busca` e rode de novo; não aceite a "menos pior".
+4. **Confira na prévia:** para cada slide, descreva a foto em poucas palavras e compare com o título. Se a descrição
+   não bate com o texto, troque a foto antes de mostrar ao Daniel.
+
+**Chave do Pexels:** a API do Pexels é gratuita, mas exige uma chave (pexels.com/api). O Daniel a cadastra nas
+configurações do ambiente, em *Network secrets*: host `api.pexels.com`, cabeçalho `Authorization`, sem prefixo.
+Uma nova sessão passa a usá-la. Sem a chave, `fotos.py` avisa e para. Nesse caso, use o caminho antigo: monte uma
+folha de contatos com IDs do Unsplash conhecidos (seção 7) e escolha pelo mesmo critério do passo 3. A busca e as
+páginas do site do Unsplash ficam atrás de verificação anti-robô: não tente contorná-la.
+
 ## 4. Fluxo de produção
 ```bash
 SK=.claude/skills/jennings-carrossel
@@ -151,7 +182,7 @@ node   $SK/scripts/render.js saida/               # fatia em slide1..N.png e ger
 - Campos do formato: `panorama` + `panorama_slides` (cena contínua); `blur` em cada slide (nítido); `phrase` + `zoom`
   em cada slide (zoom). `linha` e `revelacao` não têm camada visual própria: vivem na escolha das fotos e no texto
   (kicker numerado + `caption` como ponte para o slide seguinte).
-- Fotos: ID do Unsplash, URL https ou caminho local.
+- Fotos: ID do Unsplash, URL https ou caminho local. Para achar a foto certa para cada texto, use `busca` + `fotos.py` (seção 3.3).
 - Sempre **olhar o preview.jpg** antes de mostrar e passar pelas 5 regras da seção 3.1. O render avisa se algum
   título estourou (reduza `title_size`) e se algum texto ficou com contraste baixo.
   Confira se o panorama não passa por cima de texto e se as fotos contam a jornada na ordem certa.
@@ -206,5 +237,5 @@ node   $SK/scripts/render.js saida/               # fatia em slide1..N.png e ger
   - `media.zernio.com` não deixa baixar de volta: guarde as imagens locais.
 - **Repost de Reel/vídeo:** peça o .mp4 ao Daniel. Se vier em AV1, reencode para H.264/AAC (`yuv420p`, `+faststart`)
   antes do presign. Poste com `mediaItems: [{type: "video", url}]` (sai como Reel em 1–2 min) e dê crédito ao autor.
-- Ao terminar: PNGs, preview e `spec.json` em `carrossel-<tema>/` (com `.gitignore` contendo `.fotos/`), commit e
+- Ao terminar: PNGs, preview e `spec.json` em `carrossel-<tema>/` (com `.gitignore` contendo `.fotos/`, `.busca/` e `busca.jpg`), commit e
   push na branch de trabalho.
