@@ -3,7 +3,8 @@
 
 Assim os formatos que dependem de continuidade funcionam de verdade:
   - cena-continua: uma foto larga atravessa a faixa visual de todos os slides;
-  - linha: um traço contínuo corre de slide em slide e termina no último;
+  - linha: linha de PENSAMENTO (nada de traço desenhado): fotos reais que se encadeiam numa
+    jornada, e cada legenda faz a ponte para o slide seguinte;
   - zoom: a mesma frase chega mais perto a cada slide (campo "zoom" no slide);
   - nitido: a mesma imagem fica menos borrada a cada slide (campo "blur");
   - revelacao: a capa promete, o miolo segura, o último entrega (só no texto).
@@ -35,7 +36,7 @@ body{{background:{PAPER};color:{INK};font-family:Inter,sans-serif;position:relat
 .tag{{position:absolute;left:28px;top:24px;background:#fff;border-radius:40px;padding:10px 20px;font-family:'JetBrains Mono';font-size:19px;letter-spacing:3px;display:flex;align-items:center;gap:10px;z-index:3}}
 .tag:before{{content:'';width:12px;height:12px;border-radius:50%;background:{ACC}}}
 .note{{position:absolute;left:44px;right:44px;font-family:'Instrument Serif';font-size:46px;line-height:1.08;z-index:3}}
-.cap{{position:absolute;top:842px;width:100%;text-align:center;font-family:'JetBrains Mono';font-size:18px;letter-spacing:5px;color:#8f8b84}}
+.cap{{position:absolute;top:840px;width:100%;text-align:center;font-family:'JetBrains Mono';font-size:21px;letter-spacing:4px;color:{ACC}}}
 .items{{position:absolute;top:905px;left:88px;right:88px}}
 .it{{display:flex;align-items:center;gap:30px;margin-bottom:34px;font-size:34px;line-height:1.3;color:#2a2826}}
 .it .n{{flex:0 0 78px;height:78px;border:2px solid #efb9a4;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif';font-style:italic;font-size:42px;color:{ACC}}}
@@ -71,8 +72,7 @@ def cover(s, handle):
 
 
 def band(s, spec, cache):
-    """Faixa visual do slide. Em cena-continua e linha a faixa fica transparente:
-    o que aparece é a camada contínua desenhada por baixo/por cima."""
+    """Faixa visual do slide. Em cena-continua a faixa fica transparente e o panorama aparece por baixo."""
     tag = f'<div class="tag">{s["tag"]}</div>' if s.get("tag") else ""
     note = ""
     if s.get("note"):
@@ -80,9 +80,8 @@ def band(s, spec, cache):
         note = f'<div class="note" style="{pos}">{s["note"]}</div>'
     if s.get("phrase"):                                    # zoom progressivo
         return f'<div class="band card">{tag}<div class="phrase" style="font-size:{s.get("zoom",60)}px"><span>{s["phrase"]}</span></div></div>'
-    if spec["format"] in ("cena-continua", "linha") and not s.get("photo"):
-        cls = "band" if spec["format"] == "cena-continua" else "band card"
-        return f'<div class="{cls}" style="background:{"transparent" if cls=="band" else "#fff"}">{tag}{note}</div>'
+    if spec["format"] == "cena-continua" and not s.get("photo"):
+        return f'<div class="band" style="background:transparent">{tag}{note}</div>'
     if s.get("photo"):
         blur = s.get("blur", 0)
         img = f'<img src="{photo(s["photo"], cache)}" style="filter:blur({blur}px) saturate(.75);transform:scale({1.08 if blur else 1})">'
@@ -120,38 +119,6 @@ def panorama_layer(spec, total, cache):
             f'background:url({photo(pano, cache)}) center/cover;filter:saturate(.75);border-radius:26px;z-index:0"></div>')
 
 
-def line_layer(spec, total):
-    """Traço tracejado contínuo que passa por todos os slides e termina num ponto no último."""
-    if spec["format"] != "linha":
-        return ""
-    end_slide = spec.get("line_end_slide", total)
-    x_end = (end_slide - 1) * W + spec.get("line_end_x", 540)
-    y_end = spec.get("line_end_y", 760)
-    # nasce embaixo da capa (perto do "ARRASTA"), sobe para a faixa visual,
-    # ondula pela parte de baixo da faixa (as notas ficam no alto) e desce até o ponto final
-    band_y = lambda k: BAND_TOP + BAND_H * (0.68 + 0.14 * math.sin(k))
-    start = (W / 2 + 120, H - 130)
-    pts, steps = [start], 24
-    for i in range(1, steps + 1):                       # capa -> faixa do slide 2
-        t = i / steps
-        x = start[0] + (W + 88 - start[0]) * (1 - (1 - t) ** 2)   # anda para o lado primeiro
-        y = start[1] + (band_y(0) - start[1]) * t ** 2              # e só sobe perto da borda
-        pts.append((x, y))
-    x, k = W + 88, 0.0
-    stop = x_end - 260
-    while x < stop:                                     # onda pelos slides do miolo
-        x += 30; k += 0.18
-        pts.append((x, band_y(k)))
-    last = pts[-1]
-    for i in range(1, steps + 1):                       # pousa no ponto do último slide
-        t = i / steps
-        pts.append((last[0] + (x_end - last[0]) * t, last[1] + (y_end - last[1]) * t * t))
-    d = "M" + " L".join(f"{px:.0f} {py:.0f}" for px, py in pts)
-    return (f'<svg style="position:absolute;left:0;top:0;z-index:4;pointer-events:none" width="{total*W}" height="{H}">'
-            f'<path d="{d}" fill="none" stroke="{ACC}" stroke-width="5" stroke-dasharray="16 12" stroke-linecap="round"/>'
-            f'<circle cx="{x_end}" cy="{y_end}" r="18" fill="{ACC}"/></svg>')
-
-
 def main():
     spec = json.loads(pathlib.Path(sys.argv[1]).read_text())
     out = pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
@@ -166,7 +133,7 @@ def main():
         panels.append(f'<div class="s" style="left:{(n-1)*W}px;z-index:1">{body}</div>')
     doc = (f"<!DOCTYPE html><html><head><meta charset='utf-8'><style>{CSS}"
            f"html,body{{width:{total*W}px;height:{H}px}}</style></head><body>"
-           f"{panorama_layer(spec, total, cache)}{''.join(panels)}{line_layer(spec, total)}</body></html>")
+           f"{panorama_layer(spec, total, cache)}{''.join(panels)}</body></html>")
     (out / "carrossel.html").write_text(doc)
     (out / "meta.json").write_text(json.dumps({"total": total}))
     print(f"{total} slides ({spec['format']}) em {out/'carrossel.html'}")

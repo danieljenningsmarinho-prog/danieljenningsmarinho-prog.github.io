@@ -1,82 +1,105 @@
 {
   "format": "linha",
   "handle": "@danieljennings",
-  "line_end_slide": 7,
-  "line_end_x": 540,
-  "line_end_y": 760,
   "slides": [
     {
       "type": "cover",
-      "headline": "A IA entrou em metade das lojas na Black Friday.<br>E comprou em menos de <i class=\"acc\">1%</i>.",
-      "size": 100,
-      "top": 260,
-      "subtitle": "Por que isso importa pra quem <i class=\"acc\">vende</i>.",
-      "sub_top": 760
+      "headline": "Campanha com<br>nome bonito não<br>enche a agenda<br>do <i class=\"acc\">vendedor</i>.",
+      "size": 110,
+      "top": 230,
+      "subtitle": "O que enche é <i class=\"acc\">processo</i>. Arrasta e veja como.",
+      "sub_top": 790
     },
     {
       "type": "step",
-      "kick": "O QUE ACONTECEU",
-      "title": "O 1º Natal dos <i>agentes</i>",
-      "note": "Agentes de IA visitaram<br><i class=\"acc\">55% das lojas</i>…",
-      "caption": "DADOS: ACCERTIFY",
+      "kick": "1 · A CAMPANHA",
+      "title": "Nome lindo, <i>lead</i> parado",
+      "photo": "1607083206869-4c7672e72a8a",
+      "tag": "MARKETING FEZ A PARTE DELE",
+      "caption": "O LEAD CHEGOU. E QUEM FOI ATRÁS DELE? →",
       "items": [
-        "Fizeram pedidos em <b>55%</b> das lojas online.",
-        "Mas ficaram com <b>menos de 1%</b> das compras."
+        "A campanha gera interesse no WhatsApp, no direct e no site.",
+        "Sem processo, o lead <b>espera</b>: a média de resposta já foi de <b>42 horas</b>.",
+        "Quem responde em até 1 hora tem <b>~7x mais chance</b> de qualificar."
+      ],
+      "title_size": 98
+    },
+    {
+      "type": "step",
+      "kick": "2 · O VENDEDOR",
+      "title": "Uma lista de <i>endereços</i>",
+      "photo": "1449965408869-eaa3f722e40d",
+      "tag": "BATENDO NA PORTA NO ESCURO",
+      "caption": "E QUANDO ELE NÃO ESTÁ NA RUA… →",
+      "items": [
+        "Endereço <b>não é venda</b>: é uma porta que pode nem abrir.",
+        "Ele roda a cidade sem saber <b>quem quer comprar</b>.",
+        "Gasolina, tempo e motivação <b>indo embora</b>."
       ]
     },
     {
       "type": "step",
-      "kick": "O OUTRO LADO",
-      "title": "Quem vem da IA <i>compra</i>",
-      "note": "…e quem chegou por eles<br>converteu <i class=\"acc\">72% melhor</i>.",
-      "caption": "DADOS: ADOBE, CYBER MONDAY",
+      "kick": "3 · O TEMPO PERDIDO",
+      "title": "Vendedor virou <i>secretário</i>",
+      "photo": "1435527173128-983b87201f4d",
+      "tag": "AGENDA NA MÃO",
+      "caption": "É AQUI QUE A IA ENTRA NO PROCESSO →",
       "items": [
-        "Conversão <b>72% maior</b> (era 17% em 2025).",
-        "<b>103% mais receita</b> por visita."
+        "Liga, confirma, remarca, cobra resposta e faz o <b>pós-venda</b>.",
+        "Vendedores passam <b>menos da metade</b> do tempo vendendo.",
+        "O resto vai pra tarefa que <b>não fecha negócio</b>."
+      ],
+      "title_size": 88
+    },
+    {
+      "type": "step",
+      "kick": "4 · O PROCESSO COM IA",
+      "title": "A IA <i>agenda</i>",
+      "photo": "1506784983877-45594efa4cbe",
+      "tag": "AGENDA CHEIA, SEM LIGAÇÃO",
+      "caption": "E O VENDEDOR RECEBE… →",
+      "items": [
+        "Responde o lead <b>em minutos</b>, a qualquer hora.",
+        "Qualifica com as perguntas certas: interesse, prazo, orçamento.",
+        "Marca <b>dia e hora</b> direto na agenda do vendedor."
       ]
     },
     {
       "type": "step",
-      "kick": "O PONTO CENTRAL",
-      "title": "A IA ainda <i>indica</i>",
-      "note": "A pesquisa mudou<br>de <i class=\"acc\">lugar</i>.",
-      "caption": "O CLIENTE PERGUNTA PRO CHAT ANTES",
+      "kick": "5 · A VISITA",
+      "title": "Visita com <i>hora marcada</i>",
+      "photo": "1521791136064-7986c2920216",
+      "tag": "O CLIENTE ESTÁ ESPERANDO",
+      "caption": "E DEPOIS DO SIM? →",
       "items": [
-        "Quando chega, já vem <b>quase decidido</b>.",
-        "Quem não aparece na resposta <b>nem entra</b> na disputa."
-      ]
+        "O vendedor chega <b>esperado</b>, não de surpresa.",
+        "Leva o histórico da conversa: já sabe <b>o que o cliente quer</b>.",
+        "O tempo dele vai pro que só ele faz: <b>vender</b>."
+      ],
+      "title_size": 94
     },
     {
       "type": "step",
-      "kick": "PRA QUEM VENDE",
-      "title": "Fale com <i>duas</i> plateias",
-      "title_size": 100,
-      "note": "Pessoas e<br><i class=\"acc\">máquinas</i>.",
-      "caption": "A IA SÓ RECOMENDA O QUE ENTENDE",
+      "kick": "6 · O PÓS-VENDA",
+      "title": "Cliente que <i>volta</i>",
+      "photo": "1573497019940-1c28c88b4f3e",
+      "tag": "A IA NÃO ESQUECE NINGUÉM",
+      "caption": "O CICLO FECHA E RECOMEÇA →",
       "items": [
-        "Preço, prazo e diferencial <b>claros</b> na página.",
-        "Dúvidas respondidas e <b>avaliações reais</b>."
-      ]
-    },
-    {
-      "type": "step",
-      "kick": "O QUE NÃO MUDA",
-      "title": "Confiança é <i>humana</i>",
-      "note": "O cliente delega a busca,<br><i class=\"acc\">não a decisão</i>.",
-      "caption": "O FECHAMENTO AINDA É SEU",
-      "items": [
-        "Poucos deixam o robô <b>pagar</b> por eles.",
-        "Atendimento rápido e humano é o que <b>fecha</b>."
+        "Confirma entrega e pergunta <b>como foi</b>.",
+        "Lembra a hora da <b>recompra</b> e pede indicação.",
+        "Só chama o vendedor quando <b>precisa dele</b>."
       ]
     },
     {
       "type": "final",
-      "kick": "ONDE A LINHA TERMINA",
-      "message": "A IA traz o cliente até a porta.<br>Quem <i class=\"acc\">abre a porta</i> ainda é você.",
-      "size": 84,
-      "top": 290,
-      "closing": "",
-      "sources": "FONTES: ACCERTIFY, FORTER, ADOBE ANALYTICS, FORRESTER"
+      "kick": "A CONCLUSÃO",
+      "message": "Não entregue endereços.<br>Entregue <i class=\"acc\">visitas agendadas</i>.",
+      "size": 96,
+      "top": 330,
+      "closing": "A campanha atrai. O processo vende.<br>E a <b>IA</b> é quem mantém o processo de pé.",
+      "closing_top": 840,
+      "sources": "FONTES: HBR (2011), INSIDESALES/MIT, SALESFORCE STATE OF SALES"
     }
   ]
 }
