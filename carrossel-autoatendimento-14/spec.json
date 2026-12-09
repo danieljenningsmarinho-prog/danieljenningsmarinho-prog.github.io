@@ -1,7 +1,7 @@
 {
   "format": "revelacao",
   "handle": "@danieljennings",
-  "tema": "claro",
+  "tema": "escuro",
   "slides": [
     {
       "type": "cover",
@@ -13,7 +13,11 @@
       "type": "step",
       "kick": "O DADO",
       "title": "14 em <i>100</i>",
-      "chart": {"type": "waffle", "value": 14, "label": "problemas resolvidos <b>por completo</b> no autoatendimento"},
+      "chart": {
+        "type": "waffle",
+        "value": 14,
+        "label": "problemas resolvidos <b>por completo</b> no autoatendimento"
+      },
       "caption": "E O QUE É FÁCIL? →",
       "items": [
         "Pesquisa Gartner com <b>5.728 clientes</b>.",
@@ -24,7 +28,19 @@
       "type": "step",
       "kick": "O SIMPLES",
       "title": "Nem o <i>fácil</i> se resolve",
-      "chart": {"type": "bars", "rows": [["Problemas que o cliente chama de muito simples", 36], ["Todos os problemas", 14]]},
+      "chart": {
+        "type": "bars",
+        "rows": [
+          [
+            "Problemas que o cliente chama de muito simples",
+            36
+          ],
+          [
+            "Todos os problemas",
+            14
+          ]
+        ]
+      },
       "caption": "ONDE TRAVA? →",
       "items": [
         "Mesmo no que é <b>muito simples</b>, só 36% resolvem sozinhos.",
@@ -46,7 +62,12 @@
       "type": "step",
       "kick": "O QUE MUDA",
       "title": "IA que <i>sabe</i> da sua empresa",
-      "flow": ["Cliente pergunta", "IA consulta sua base", "Resolve", "Ou chama uma pessoa"],
+      "flow": [
+        "Cliente pergunta",
+        "IA consulta sua base",
+        "Resolve",
+        "Ou chama uma pessoa"
+      ],
       "flow_hl": 1,
       "caption": "E NA PRÁTICA? →",
       "items": [
@@ -56,8 +77,14 @@
     },
     {
       "type": "compare",
-      "wrong": {"text": "Robô com menu fixo e um FAQ genérico que <b>ninguém atualiza</b>.", "photo": "1593642632559-0c6d3fc62b89"},
-      "right": {"text": "IA treinada no <b>conteúdo da sua empresa</b>, que entrega a pessoa certa quando precisa.", "photo": "1544027993-37dbfe43562a"}
+      "wrong": {
+        "text": "Robô com menu fixo e um FAQ genérico que <b>ninguém atualiza</b>.",
+        "photo": "1593642632559-0c6d3fc62b89"
+      },
+      "right": {
+        "text": "IA treinada no <b>conteúdo da sua empresa</b>, que entrega a pessoa certa quando precisa.",
+        "photo": "1544027993-37dbfe43562a"
+      }
     },
     {
       "type": "final",

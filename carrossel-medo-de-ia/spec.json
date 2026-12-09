@@ -12,13 +12,25 @@
       "type": "step",
       "kick": "1 · O DADO",
       "title": "O cliente <i>desconfia</i>",
-      "photo": "1515378791036-0648a3ef77b2",
       "tag": "GARTNER · 5.728 CLIENTES",
       "caption": "MAS DESCONFIA DE QUÊ? →",
       "items": [
-        "<b>64%</b> prefeririam que a empresa não usasse IA no atendimento.",
-        "<b>53%</b> considerariam trocar de empresa se soubessem que ela ia usar."
-      ]
+        "Pesquisa Gartner com <b>5.728 clientes</b>.",
+        "Mais da metade pensaria em <b>trocar de empresa</b> por causa da IA."
+      ],
+      "chart": {
+        "type": "bars",
+        "rows": [
+          [
+            "Prefeririam que a empresa não usasse IA",
+            64
+          ],
+          [
+            "Considerariam trocar de empresa",
+            53
+          ]
+        ]
+      }
     },
     {
       "type": "step",
@@ -84,5 +96,5 @@
       "sources": "DADOS: GARTNER, PESQUISA COM 5.728 CLIENTES (JUL/2024)"
     }
   ],
-  "tema": "claro"
+  "tema": "escuro"
 }

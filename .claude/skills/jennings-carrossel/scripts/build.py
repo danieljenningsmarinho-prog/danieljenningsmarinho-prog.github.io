@@ -125,15 +125,18 @@ def chart(c):
     """Gráfico estático na faixa de cima (skill dataviz): uma série só, cor da marca MARK (>= 3:1 contra o fundo,
     validada com validate_palette.js), trilho neutro TRACK, rótulos sempre na cor de texto, nunca na cor da série.
     waffle: {"type":"waffle","value":14,"label":"..."}  -> 100 quadradinhos, N preenchidos.
-    bars:   {"type":"bars","rows":[["rótulo",36],["rótulo",14]],"unit":"%"} -> barras horizontais com rótulo direto."""
+    bars:   {"type":"bars","rows":[["rótulo",36],["rótulo",14]],"unit":"%"} -> barras horizontais com rótulo direto.
+    Opcional: "display" no waffle ("2/3") e um 3º item na linha das barras ("<2 min") para o texto do valor; "max" na escala."""
     if c["type"] == "waffle":
         v = int(round(c["value"]))
+        unit = c.get("unit", "%")
+        disp = c.get("display", f'{v}<span style="font-size:70px">{unit}</span>')
         cells = "".join(f'<div style="width:40px;height:40px;border-radius:6px;background:{MARK if i < v else TRACK}"></div>'
                         for i in range(100))
         return (f'<div class="img chart" style="background:{BG2};display:flex;align-items:center;gap:56px;padding:120px 72px 110px">'
                 f'<div style="display:grid;grid-template-columns:repeat(10,40px);gap:8px;flex:none">{cells}</div>'
-                f'<div><div style="font-family:Montserrat;font-weight:700;font-size:150px;line-height:.9;color:{HEAD}">{v}'
-                f'<span style="font-size:70px">{c.get("unit","%")}</span></div>'
+                f'<div><div style="font-family:Montserrat;font-weight:700;font-size:150px;line-height:.9;color:{HEAD};white-space:nowrap">'
+                f'{disp}</div>'
                 f'<div style="margin-top:18px;font-size:30px;line-height:1.3;color:{BODY}">{c.get("label","")}</div></div></div>')
     if c["type"] == "bars":
         mx = c.get("max", 100)
@@ -141,8 +144,8 @@ def chart(c):
             f'<div style="margin-bottom:38px"><div style="font-size:30px;font-weight:500;color:{BODY};margin-bottom:12px">{lab}</div>'
             f'<div style="display:flex;align-items:center;gap:20px"><div style="flex:1;height:54px;background:{TRACK};border-radius:4px;overflow:hidden">'
             f'<div style="width:{val/mx*100:.1f}%;height:100%;background:{MARK};border-radius:4px"></div></div>'
-            f'<div style="font-family:Montserrat;font-weight:700;font-size:56px;color:{HEAD};min-width:150px;text-align:right">{val}{c.get("unit","%")}</div></div></div>'
-            for lab, val in c["rows"])
+            f'<div style="font-family:Montserrat;font-weight:700;font-size:56px;color:{HEAD};min-width:150px;text-align:right;white-space:nowrap">{disp}</div></div></div>'
+            for lab, val, disp in [(r[0], r[1], r[2] if len(r) > 2 else f'{r[1]}{c.get("unit","%")}') for r in c["rows"]])
         return f'<div class="img chart" style="background:{BG2};display:flex;flex-direction:column;justify-content:center;padding:110px 72px 40px">{rows}</div>'
     raise ValueError(c["type"])
 

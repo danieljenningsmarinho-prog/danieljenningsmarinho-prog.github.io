@@ -12,25 +12,45 @@
       "type": "step",
       "kick": "1 · O ANÚNCIO",
       "title": "2,3 milhões de <i>conversas</i>",
-      "photo": "1563986768609-322da13575f3",
       "tag": "KLARNA · FEV/2024",
       "caption": "E O CLIENTE GOSTOU? →",
       "items": [
         "A Klarna, fintech sueca de pagamentos, lançou um assistente de IA.",
         "No 1º mês: <b>2/3 dos chats</b>, o equivalente a <b>700 atendentes</b>."
-      ]
+      ],
+      "chart": {
+        "type": "waffle",
+        "value": 67,
+        "display": "2/3",
+        "label": "dos chats no 1º mês ficaram com a IA"
+      }
     },
     {
       "type": "step",
       "kick": "2 · A VELOCIDADE",
       "title": "De 11 para <i>2 minutos</i>",
-      "photo": "1495364141860-b0d03eccd065",
       "tag": "NÚMEROS DA EMPRESA",
       "caption": "PARECIA O FIM DA HISTÓRIA… →",
       "items": [
         "O tempo para resolver caiu de <b>11 min</b> para <b>menos de 2</b>.",
         "Satisfação no mesmo nível do atendimento humano, segundo a Klarna."
-      ]
+      ],
+      "chart": {
+        "type": "bars",
+        "max": 11,
+        "rows": [
+          [
+            "Antes do assistente",
+            11,
+            "11 min"
+          ],
+          [
+            "Com o assistente de IA",
+            2,
+            "&lt;2 min"
+          ]
+        ]
+      }
     },
     {
       "type": "step",
@@ -83,5 +103,6 @@
       "closing": "Automatize o repetitivo.<br>Deixe a porta para o <b>humano</b> sempre aberta.",
       "sources": "DADOS: KLARNA (FEV/2024) · BLOOMBERG E ENTREPRENEUR (MAI/2025)"
     }
-  ]
+  ],
+  "tema": "claro"
 }

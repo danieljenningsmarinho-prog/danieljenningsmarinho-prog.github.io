@@ -25,13 +25,28 @@
       "type": "step",
       "kick": "2 · A VELOCIDADE",
       "title": "Lead esfria em <i>horas</i>",
-      "photo": "1556656793-08538906a9f8",
       "caption": "E QUEM DEVERIA ESTAR RESPONDENDO… →",
       "items": [
         "Respondendo em até 1 hora, a chance de qualificar é <b>~7x maior</b>.",
         "A média das empresas já foi de <b>42 horas</b>.",
         "Ninguém no seu time consegue responder <b>24 horas por dia</b>."
-      ]
+      ],
+      "chart": {
+        "type": "bars",
+        "max": 42,
+        "rows": [
+          [
+            "Responder em até 1 hora (chance ~7x maior)",
+            1,
+            "1 h"
+          ],
+          [
+            "Tempo médio de resposta das empresas",
+            42,
+            "42 h"
+          ]
+        ]
+      }
     },
     {
       "type": "step",
@@ -90,5 +105,5 @@
       "size": 80
     }
   ],
-  "tema": "claro"
+  "tema": "escuro"
 }
