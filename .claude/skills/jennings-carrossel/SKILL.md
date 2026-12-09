@@ -100,8 +100,12 @@ node   $SK/scripts/render.js saida/               # fatia em slide1..N.png e ger
    - faz o presign e o PUT de cada slide;
    - cria o post com `publishNow`;
    - acompanha até `published` e imprime a URL do post.
-3. Se o Instagram estiver inativo: `GET /api/v1/connect/instagram?profileId=<id>` devolve o link que o Daniel precisa abrir.
-4. Guardar os PNGs e o preview numa pasta `carrossel-<tema>/` do repositório e fazer o commit.
+3. **Agendar** (quando ele pedir "amanhã", "no melhor horário" etc.): veja o melhor horário da conta em
+   `GET /api/v1/analytics/best-time?platform=instagram&accountId=<id>` (`day_of_week` 0 = segunda; `hour` em UTC;
+   Brasília = UTC−3; amostra pequena, então diga quantos posts sustentam o horário) e rode
+   `publish.py saida/ legenda.txt --at AAAA-MM-DDTHH:MM:00` (horário de Brasília). Confira com `GET /api/v1/posts/<id>`.
+4. Se o Instagram estiver inativo: `GET /api/v1/connect/instagram?profileId=<id>` devolve o link que o Daniel precisa abrir.
+5. Guardar os PNGs e o preview numa pasta `carrossel-<tema>/` do repositório e fazer o commit.
 
 ## 6. Preferências do Daniel (acumuladas)
 - **Capa sem a barra de 3 textos no topo** ("Liderança com Propósito" / @ / data): só o @danieljennings centralizado.
@@ -115,6 +119,9 @@ node   $SK/scripts/render.js saida/               # fatia em slide1..N.png e ger
   a IA tira dele o agendamento e o pós-venda. Evitar escândalo e fofoca corporativa.
 - Assinatura sempre @danieljennings. Nunca usar nome ou logo de outra marca (por exemplo, Forbes) como se fosse dele.
 - **Mostrar a prévia e a legenda e pedir aprovação** antes de publicar, mesmo quando ele disser "pra colocar agora".
+- **Não repetir fotos** já usadas em carrosséis publicados: confira os `spec.json` das pastas `carrossel-*/`.
+- Quando o conteúdo de um vídeo não estiver acessível, não inventar falas do autor: os conselhos são do Daniel,
+  inspirados no tema, e o vídeo entra como crédito de inspiração na legenda.
 - Legenda: texto corrido, curto, com o dado exato da fonte, a lista de fontes e 4 a 6 hashtags.
 
 ## 7. Operação no container (o que funciona e o que é bloqueado)

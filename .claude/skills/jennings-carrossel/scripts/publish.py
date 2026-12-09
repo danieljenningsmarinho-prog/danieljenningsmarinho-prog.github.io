@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Publica um carrossel no Instagram pelo Zernio (credencial injetada pelo proxy da sessão).
 
-Uso: python3 publish.py pasta legenda.txt [--dry-run]
+Uso: python3 publish.py pasta legenda.txt [--dry-run] [--at 2026-12-10T08:00]
+  --at agenda no horário de Brasília (America/Sao_Paulo) em vez de publicar agora.
+  Para escolher o horário: GET /api/v1/analytics/best-time?platform=instagram&accountId=<id>
+  (day_of_week 0=segunda; hour em UTC, Brasília = UTC-3).
 - Confere em /api/v1/accounts a conta instagram ativa (o accountId muda a cada reconexão).
 - Converte slideN.png em JPEG, faz presign + PUT de cada um, cria o post com publishNow
   e acompanha até "published" ou "failed".
@@ -23,6 +26,7 @@ def call(method, path, body=None):
 def main():
     folder, caption_file = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
     dry = "--dry-run" in sys.argv
+    at = sys.argv[sys.argv.index("--at") + 1] if "--at" in sys.argv else None
     accs = call("GET", "/accounts")
     accs = accs.get("accounts", accs)
     ig = [a for a in accs if a.get("platform") == "instagram"]
@@ -49,12 +53,20 @@ def main():
     if dry:
         print(f"dry-run: {len(pngs)} slides prontos, nada enviado"); return
 
-    post = call("POST", "/posts", {
-        "content": caption_file.read_text().strip(),
-        "mediaItems": [{"type": "image", "url": u} for u in urls],
-        "platforms": [{"platform": "instagram", "accountId": acc}],
-        "publishNow": True})["post"]
+    body = {"content": caption_file.read_text().strip(),
+            "mediaItems": [{"type": "image", "url": u} for u in urls],
+            "platforms": [{"platform": "instagram", "accountId": acc}]}
+    if at:
+        body.update({"scheduledFor": at, "timezone": "America/Sao_Paulo", "publishNow": False})
+    else:
+        body["publishNow"] = True
+    res = call("POST", "/posts", body)
+    if "post" not in res:
+        print("erro:", res); sys.exit(1)
+    post = res["post"]
     pid = post["_id"]
+    if at:
+        print("agendado:", pid, post.get("status"), post.get("scheduledFor"), post.get("timezone")); return
     for _ in range(30):
         p = call("GET", f"/posts/{pid}").get("post", {})
         plats = p.get("platforms", [])
