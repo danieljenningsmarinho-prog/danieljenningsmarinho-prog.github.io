@@ -19,7 +19,7 @@ W, H = 1080, 1350
 IMG_H = 690                          # altura da imagem (sangrada) no topo de cada slide de conteúdo
 BAND_TOP, BAND_H = 0, IMG_H          # usado pelo panorama (cena-continua)
 # Identidade própria do @danieljennings (não imita nenhum perfil de referência):
-# fundo azul-noite, texto claro, acento âmbar, títulos em sans pesada (Plus Jakarta Sans 800), corpo em Inter.
+# fundo azul-noite, texto claro, acento âmbar, títulos em sans pesada (Montserrat Bold), corpo em Poppins.
 # Dois temas que se alternam post a post: com 3 colunas no perfil, alternar escuro/claro vira xadrez na grade.
 TEMAS = {
     "escuro": dict(BG="#0e1a2b", BG2="#17283f", RGB="14,26,43", HEAD="#ffffff", BODY="{BODY}",
@@ -37,37 +37,37 @@ def usar_tema(nome):
 
 def css():
     return f"""
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap');
 *{{margin:0;padding:0;box-sizing:border-box}}
-body{{background:{BG};color:{HEAD};font-family:Inter,sans-serif;position:relative;overflow:hidden}}
+body{{background:{BG};color:{HEAD};font-family:Poppins,sans-serif;position:relative;overflow:hidden}}
 .acc{{color:{ACC_TXT}}} i{{font-style:normal;color:{ACC_TXT}}} b{{font-weight:700;color:{HEAD}}}
 .hl{{background:{ACC};color:{NAVY};font-style:normal;padding:0 .12em;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}}
 .s{{position:absolute;top:0;width:{W}px;height:{H}px;overflow:hidden}}
 .img{{position:absolute;top:0;left:0;right:0;height:{IMG_H}px;overflow:hidden}}
 .img img{{width:100%;height:100%;object-fit:cover}}
 .img:after{{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba({RGB},.55) 0%,rgba({RGB},0) 22%,rgba({RGB},0) 62%,{BG} 100%)}}
-.top{{position:absolute;top:56px;left:72px;right:72px;display:flex;justify-content:space-between;align-items:center;font-family:'Plus Jakarta Sans';font-weight:700;font-size:26px;color:{HEAD};z-index:5}}
+.top{{position:absolute;top:56px;left:72px;right:72px;display:flex;justify-content:space-between;align-items:center;font-family:'Montserrat';font-weight:700;font-size:26px;color:{HEAD};z-index:5}}
 .top .pg{{background:rgba({RGB},.72);border-radius:30px;padding:8px 20px;letter-spacing:2px}}
 .top .h{{background:rgba({RGB},.72);border-radius:30px;padding:8px 20px}}
-.kick{{position:absolute;top:{IMG_H-40}px;left:72px;right:72px;font-family:'Plus Jakarta Sans';font-weight:800;font-size:24px;letter-spacing:4px;color:{ACC_TXT};display:flex;align-items:center;gap:16px;z-index:3}}
+.kick{{position:absolute;top:{IMG_H-40}px;left:72px;right:72px;font-family:'Montserrat';font-weight:700;font-size:24px;letter-spacing:4px;color:{ACC_TXT};display:flex;align-items:center;gap:16px;z-index:3}}
 .kick:before{{content:'';width:8px;height:34px;background:{ACC};border-radius:3px}}
-.title{{position:absolute;top:{IMG_H+12}px;left:72px;right:72px;height:200px;font-family:'Plus Jakarta Sans';font-weight:800;line-height:1.02;letter-spacing:-1.5px;color:{HEAD};overflow:hidden;z-index:3}}
-.tag{{position:absolute;left:72px;bottom:70px;background:rgba({RGB},.78);color:{HEAD};border:2px solid {ACC_TXT};border-radius:40px;padding:10px 22px;font-family:'Plus Jakarta Sans';font-weight:700;font-size:20px;letter-spacing:2px;z-index:3}}
-.note{{position:absolute;left:72px;right:72px;font-family:'Plus Jakarta Sans';font-weight:800;font-size:46px;line-height:1.08;z-index:3;color:{HEAD}}}
+.title{{position:absolute;top:{IMG_H+12}px;left:72px;right:72px;height:200px;font-family:'Montserrat';font-weight:700;line-height:1.02;letter-spacing:-1.5px;color:{HEAD};overflow:hidden;z-index:3}}
+.tag{{position:absolute;left:72px;bottom:70px;background:rgba({RGB},.78);color:{HEAD};border:2px solid {ACC_TXT};border-radius:40px;padding:10px 22px;font-family:'Montserrat';font-weight:700;font-size:20px;letter-spacing:2px;z-index:3}}
+.note{{position:absolute;left:72px;right:72px;font-family:'Montserrat';font-weight:700;font-size:46px;line-height:1.08;z-index:3;color:{HEAD}}}
 .items{{position:absolute;top:{IMG_H+235}px;left:72px;right:72px}}
 .it{{display:flex;align-items:flex-start;gap:26px;margin-bottom:26px;font-size:33px;line-height:1.3;color:{BODY}}}
-.it .n{{flex:0 0 auto;font-family:'Plus Jakarta Sans';font-weight:800;font-size:33px;color:{ACC_TXT};min-width:46px}}
-.cap{{position:absolute;bottom:62px;right:72px;font-family:'Plus Jakarta Sans';font-weight:800;font-size:23px;letter-spacing:3px;color:{ACC_TXT}}}
-.mono{{font-family:'Plus Jakarta Sans';font-weight:700;letter-spacing:3px;color:{MUTED}}}
+.it .n{{flex:0 0 auto;font-family:'Montserrat';font-weight:700;font-size:33px;color:{ACC_TXT};min-width:46px}}
+.cap{{position:absolute;bottom:62px;right:72px;font-family:'Montserrat';font-weight:700;font-size:23px;letter-spacing:3px;color:{ACC_TXT}}}
+.mono{{font-family:'Montserrat';font-weight:700;letter-spacing:3px;color:{MUTED}}}
 .cmp{{position:absolute;left:0;right:0;height:560px}}
 .cmp .pic{{position:absolute;left:0;top:0;width:430px;height:100%;overflow:hidden}}
 .cmp .pic img{{width:100%;height:100%;object-fit:cover}}
 .cmp .body{{position:absolute;left:480px;right:72px;top:50%;transform:translateY(-50%)}}
-.cmp .lab{{font-family:'Plus Jakarta Sans';font-weight:800;font-size:70px;line-height:1;display:flex;align-items:center;gap:18px;letter-spacing:-1px}}
+.cmp .lab{{font-family:'Montserrat';font-weight:700;font-size:70px;line-height:1;display:flex;align-items:center;gap:18px;letter-spacing:-1px}}
 .cmp .ico{{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800}}
 .cmp .txt{{margin-top:22px;font-size:36px;line-height:1.3}}
 .cmp .txt b{{color:inherit}}
-.phrase{{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Plus Jakarta Sans';font-weight:800;line-height:1.02;color:{HEAD};padding:0 60px}}
+.phrase{{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Montserrat';font-weight:700;line-height:1.02;color:{HEAD};padding:0 60px}}
 """
 
 
@@ -107,8 +107,8 @@ def cover(s, handle, cache=None):
     return f"""{bg}<div class="top" style="justify-content:center"><span class="h">{handle}</span></div>
 <div class="sobrefoto" style="position:absolute;left:72px;right:72px;bottom:{s.get('bottom',170)}px">
 <div style="width:90px;height:10px;background:{ACC};border-radius:4px;margin-bottom:34px"></div>
-<div style="font-family:'Plus Jakarta Sans';font-weight:800;font-size:{s.get('size',96)}px;line-height:1.12;letter-spacing:-2px;color:{HEAD}">{s['headline']}</div>{sub}</div>
-<div class="sobrefoto" style="position:absolute;bottom:72px;right:72px;font-family:'Plus Jakarta Sans';font-weight:800;font-size:24px;letter-spacing:4px;color:{ACC_TXT}">{s.get('footer','ARRASTA →')}</div>"""
+<div style="font-family:'Montserrat';font-weight:700;font-size:{s.get('size',96)}px;line-height:1.12;letter-spacing:-2px;color:{HEAD}">{s['headline']}</div>{sub}</div>
+<div class="sobrefoto" style="position:absolute;bottom:72px;right:72px;font-family:'Montserrat';font-weight:700;font-size:24px;letter-spacing:4px;color:{ACC_TXT}">{s.get('footer','ARRASTA →')}</div>"""
 
 
 def visual(s, spec, cache):
@@ -130,7 +130,7 @@ def visual(s, spec, cache):
             bg, fg, num = (ACC, NAVY, NAVY) if on else (BOX, BOX_TXT, ACC_TXT)
             caixas.append(f'<div style="flex:1;min-width:0;background:{bg};color:{fg};border-radius:22px;padding:26px 12px;text-align:center;'
                           f'display:flex;flex-direction:column;justify-content:center;box-shadow:0 14px 30px rgba(0,0,0,.25)">'
-                          f'<div style="font-family:\'Plus Jakarta Sans\';font-weight:800;font-size:52px;line-height:1;color:{num}">{i+1}</div>'
+                          f'<div style="font-family:\'Montserrat\';font-weight:700;font-size:52px;line-height:1;color:{num}">{i+1}</div>'
                           f'<div style="font-size:{s.get("flow_size", 27 if n > 3 else 31)}px;font-weight:700;line-height:1.2;margin-top:12px">{et}</div></div>')
         seta = f'<div style="font-size:46px;font-weight:800;color:{ACC_TXT};padding:0 8px;flex:none;align-self:center">→</div>'
         return (f'<div class="img" style="background:{BG2};display:flex;align-items:center;padding:110px 56px 120px">'
@@ -159,7 +159,7 @@ def final(s, n, total, spec, cache=None):
     return f"""{bg}{top(n, total, spec['handle'])}
 <div style="position:absolute;top:{s.get('top',300)}px;left:72px;right:72px">
 <div class="kick" style="position:static;margin-bottom:40px">{s.get('kick','')}</div>
-<div style="font-family:'Plus Jakarta Sans';font-weight:800;font-size:{s.get('size',84)}px;line-height:1.05;letter-spacing:-1.5px;color:{HEAD}">{s['message']}</div>
+<div style="font-family:'Montserrat';font-weight:700;font-size:{s.get('size',84)}px;line-height:1.05;letter-spacing:-1.5px;color:{HEAD}">{s['message']}</div>
 <div style="margin-top:56px;font-size:40px;line-height:1.35;color:{BODY}">{s.get('closing','')}</div></div>
 <div class="mono" style="position:absolute;bottom:64px;left:72px;right:72px;font-size:18px">{s.get('sources','')}</div>"""
 

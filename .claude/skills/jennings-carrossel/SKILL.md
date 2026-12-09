@@ -104,8 +104,8 @@ do Claude"). Cada item virou uma etapa desta skill. `SK=.claude/skills/jennings-
 **Não imite o visual de nenhum perfil de referência** (pedido do Daniel em 08/12/2026: "não imite o gio"). Das
 referências vêm só a estratégia, o storytelling e as regras; o visual é dele:
 - 1080×1350, fundo **azul-noite** `#0e1a2b`, texto claro `#f5f3ee`, acento **âmbar** `#f2a93b` (8.9:1), cinza `#a9b4c2`.
-- Títulos em **Plus Jakarta Sans 800** (sans pesada), brancos, alinhados à esquerda, com a palavra-chave em âmbar
-  (`<i>…</i>` vira âmbar, sem itálico; `<span class="hl">…</span>` é uma tarja âmbar). Corpo em **Inter**.
+- Títulos em **Montserrat Bold (700)**, brancos, alinhados à esquerda, com a palavra-chave em âmbar
+  (`<i>…</i>` vira âmbar, sem itálico; `<span class="hl">…</span>` é uma tarja âmbar). Corpo em **Poppins**. Fonte fixa em todos os posts: não trocar por post.
 - Slide de conteúdo: **imagem sangrada** no topo (690 px) com degradê para o azul; abaixo, kicker âmbar com barrinha
   ("▌1 · A DIRETORIA"), título, itens com número âmbar ("01") e, no rodapé, a etiqueta (`tag`) à esquerda e a ponte
   para o próximo slide (`caption`) à direita.
@@ -247,6 +247,8 @@ node   $SK/scripts/render.js saida/               # fatia em slide1..N.png e ger
 5. Guardar os PNGs e o preview numa pasta `carrossel-<tema>/` do repositório e fazer o commit.
 
 ## 6. Preferências do Daniel (acumuladas)
+- **Fontes fixas**: Montserrat Bold nos títulos e Poppins no corpo, sempre (pedido em 09/12/2026).
+- **Sempre imagens** (fotos reais) ilustrando os slides.
 - **Grade em xadrez**: alternar tema escuro/claro a cada post (seção 3.0). Pedido em 09/12/2026.
 - **Capa sem a barra de 3 textos no topo** ("Liderança com Propósito" / @ / data): só o @danieljennings centralizado.
 - **Formato livre**: não forçar "5 lições" nem lista de lições.
