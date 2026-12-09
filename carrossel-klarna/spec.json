@@ -6,11 +6,7 @@
    "type": "cover",
    "headline": "Uma empresa pôs a IA para fazer o trabalho de <span class=\"hl\">700</span> atendentes.",
    "size": 96,
-   "photo": "1560264280-88b68371db39",
-   "fade": [
-    28,
-    50
-   ]
+   "photo": "1560264280-88b68371db39"
   },
   {
    "type": "step",
@@ -108,5 +104,5 @@
    "sources": "DADOS: KLARNA (FEV/2024) · BLOOMBERG E ENTREPRENEUR (MAI/2025)"
   }
  ],
- "tema": "escuro"
+ "tema": "claro"
 }
