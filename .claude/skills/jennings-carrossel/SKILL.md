@@ -132,6 +132,15 @@ texto azul-noite, acento âmbar escuro `#9a4f08` para texto pequeno).
 - Montserrat é mais larga que a fonte anterior: título de 2 linhas é o normal; se passar de 2, encurte o texto.
 - Fotos que não podem se repetir: `radar.py` lista as já usadas.
 
+### 3.6 Gráfico de dado (skill `dataviz`) e crítica de design (plugin `design`)
+- Quando o slide traz um número, troque a foto por um gráfico: `"chart": {"type": "waffle", "value": 14, "label": "…"}`
+  (100 quadradinhos, bom para "X em 100") ou `"chart": {"type": "bars", "rows": [["rótulo", 36], ["rótulo", 14]]}`
+  (barras horizontais com rótulo direto). Uma série só, cor `MARK` do tema (âmbar `#f2a93b` no escuro,
+  `#c27708` no branco: ambas passam 3:1 no `validate_palette.js` da skill dataviz), trilho neutro `TRACK`, números
+  e rótulos na cor de texto. Sem eixo duplo, sem legenda (é uma série só), sem número em cada ponto.
+- Antes de mostrar a prévia, rode a skill `design:design-critique` sobre os slides e corrija o que ela apontar
+  como prioridade (ex.: caixa do diagrama com texto em 4 linhas, gráfico desalinhado).
+
 ### 3.1 As 5 regras de design (revisão obrigatória antes de mostrar a prévia)
 Vieram do segundo post de referência, da @gut1n (instagram.com/p/DfIH4czm2Rp, "carrossel que flopa vs. carrossel que
 viraliza"): conteúdo bom não salva

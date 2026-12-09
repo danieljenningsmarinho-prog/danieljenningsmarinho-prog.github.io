@@ -1,0 +1,71 @@
+{
+  "format": "revelacao",
+  "handle": "@danieljennings",
+  "tema": "claro",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "Só <span class=\"hl\">14%</span> dos problemas se resolvem no autoatendimento.",
+      "size": 88,
+      "photo": "1531482615713-2afd69097998"
+    },
+    {
+      "type": "step",
+      "kick": "O DADO",
+      "title": "14 em <i>100</i>",
+      "chart": {"type": "waffle", "value": 14, "label": "problemas resolvidos <b>por completo</b> no autoatendimento"},
+      "caption": "E O QUE É FÁCIL? →",
+      "items": [
+        "Pesquisa Gartner com <b>5.728 clientes</b>.",
+        "Os outros 86 acabam em <b>telefone, chat ou e-mail</b>."
+      ]
+    },
+    {
+      "type": "step",
+      "kick": "O SIMPLES",
+      "title": "Nem o <i>fácil</i> se resolve",
+      "chart": {"type": "bars", "rows": [["Problemas que o cliente chama de muito simples", 36], ["Todos os problemas", 14]]},
+      "caption": "ONDE TRAVA? →",
+      "items": [
+        "Mesmo no que é <b>muito simples</b>, só 36% resolvem sozinhos.",
+        "O problema não é o cliente. É o <b>caminho</b>."
+      ]
+    },
+    {
+      "type": "step",
+      "kick": "ONDE TRAVA",
+      "title": "Ele não <i>acha</i> a resposta",
+      "photo": "1516321318423-f06f85e504b3",
+      "caption": "ENTÃO O QUE MUDA? →",
+      "items": [
+        "Em <b>43%</b> das falhas, o cliente não encontrou conteúdo sobre o problema dele.",
+        "Robô sem base de conhecimento só <b>repete o menu</b>."
+      ]
+    },
+    {
+      "type": "step",
+      "kick": "O QUE MUDA",
+      "title": "IA que <i>sabe</i> da sua empresa",
+      "flow": ["Cliente pergunta", "IA consulta sua base", "Resolve", "Ou chama uma pessoa"],
+      "flow_hl": 1,
+      "caption": "E NA PRÁTICA? →",
+      "items": [
+        "Ligada a pedidos, estoque e políticas, ela <b>responde de verdade</b>.",
+        "Quando não sabe, <b>passa para uma pessoa</b> com o histórico."
+      ]
+    },
+    {
+      "type": "compare",
+      "wrong": {"text": "Robô com menu fixo e um FAQ genérico que <b>ninguém atualiza</b>.", "photo": "1593642632559-0c6d3fc62b89"},
+      "right": {"text": "IA treinada no <b>conteúdo da sua empresa</b>, que entrega a pessoa certa quando precisa.", "photo": "1544027993-37dbfe43562a"}
+    },
+    {
+      "type": "final",
+      "kick": "O RECADO",
+      "message": "Autoatendimento não falha por ser <i>automático</i>. Falha quando não tem a resposta.",
+      "size": 80,
+      "closing": "Antes de escolher a IA,<br>organize o que ela precisa <b>saber</b>.",
+      "sources": "DADOS: GARTNER, PESQUISA COM 5.728 CLIENTES (AGO/2024)"
+    }
+  ]
+}

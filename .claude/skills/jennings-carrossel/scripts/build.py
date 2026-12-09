@@ -23,9 +23,11 @@ BAND_TOP, BAND_H = 0, IMG_H          # usado pelo panorama (cena-continua)
 # Dois temas que se alternam post a post: com 3 colunas no perfil, alternar escuro/claro vira xadrez na grade.
 TEMAS = {
     "escuro": dict(BG="#0e1a2b", BG2="#17283f", RGB="14,26,43", HEAD="#ffffff", BODY="{BODY}",
-                   MUTED="#a9b4c2", ACC="#f2a93b", ACC_TXT="#f2a93b", BOX="#22385a", BOX_TXT="#ffffff"),
+                   MUTED="#a9b4c2", ACC="#f2a93b", ACC_TXT="#f2a93b", BOX="#22385a", BOX_TXT="#ffffff",
+                   MARK="#f2a93b", TRACK="#2a3d5a"),
     "claro":  dict(BG="#ffffff", BG2="#eef1f5", RGB="255,255,255", HEAD="#0e1a2b", BODY="#2a3646",
-                   MUTED="#566170", ACC="#f2a93b", ACC_TXT="#9a4f08", BOX="#ffffff", BOX_TXT="#0e1a2b"),
+                   MUTED="#566170", ACC="#f2a93b", ACC_TXT="#9a4f08", BOX="#ffffff", BOX_TXT="#0e1a2b",
+                   MARK="#c27708", TRACK="#e3e7ec"),
 }
 NAVY = "#0e1a2b"                     # texto sobre o marca-texto âmbar, nos dois temas
 
@@ -45,6 +47,7 @@ body{{background:{BG};color:{HEAD};font-family:Poppins,sans-serif;position:relat
 .s{{position:absolute;top:0;width:{W}px;height:{H}px;overflow:hidden}}
 .img{{position:absolute;top:0;left:0;right:0;height:{IMG_H}px;overflow:hidden}}
 .img img{{width:100%;height:100%;object-fit:cover}}
+.img.chart:after{{display:none}}
 .img:after{{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba({RGB},.55) 0%,rgba({RGB},0) 22%,rgba({RGB},0) 62%,{BG} 100%)}}
 .top{{position:absolute;top:56px;left:72px;right:72px;display:flex;justify-content:space-between;align-items:center;font-family:'Montserrat';font-weight:700;font-size:26px;color:{HEAD};z-index:5}}
 .top .pg{{background:rgba({RGB},.72);border-radius:30px;padding:8px 20px;letter-spacing:2px}}
@@ -118,6 +121,32 @@ def cover(s, handle, cache=None):
 <div class="sobrefoto" style="position:absolute;bottom:72px;right:72px;font-family:'Montserrat';font-weight:700;font-size:24px;letter-spacing:4px;color:{ACC_TXT}">{s.get('footer','ARRASTA →')}</div>"""
 
 
+def chart(c):
+    """Gráfico estático na faixa de cima (skill dataviz): uma série só, cor da marca MARK (>= 3:1 contra o fundo,
+    validada com validate_palette.js), trilho neutro TRACK, rótulos sempre na cor de texto, nunca na cor da série.
+    waffle: {"type":"waffle","value":14,"label":"..."}  -> 100 quadradinhos, N preenchidos.
+    bars:   {"type":"bars","rows":[["rótulo",36],["rótulo",14]],"unit":"%"} -> barras horizontais com rótulo direto."""
+    if c["type"] == "waffle":
+        v = int(round(c["value"]))
+        cells = "".join(f'<div style="width:40px;height:40px;border-radius:6px;background:{MARK if i < v else TRACK}"></div>'
+                        for i in range(100))
+        return (f'<div class="img chart" style="background:{BG2};display:flex;align-items:center;gap:56px;padding:120px 72px 110px">'
+                f'<div style="display:grid;grid-template-columns:repeat(10,40px);gap:8px;flex:none">{cells}</div>'
+                f'<div><div style="font-family:Montserrat;font-weight:700;font-size:150px;line-height:.9;color:{HEAD}">{v}'
+                f'<span style="font-size:70px">{c.get("unit","%")}</span></div>'
+                f'<div style="margin-top:18px;font-size:30px;line-height:1.3;color:{BODY}">{c.get("label","")}</div></div></div>')
+    if c["type"] == "bars":
+        mx = c.get("max", 100)
+        rows = "".join(
+            f'<div style="margin-bottom:38px"><div style="font-size:30px;font-weight:500;color:{BODY};margin-bottom:12px">{lab}</div>'
+            f'<div style="display:flex;align-items:center;gap:20px"><div style="flex:1;height:54px;background:{TRACK};border-radius:4px;overflow:hidden">'
+            f'<div style="width:{val/mx*100:.1f}%;height:100%;background:{MARK};border-radius:4px"></div></div>'
+            f'<div style="font-family:Montserrat;font-weight:700;font-size:56px;color:{HEAD};min-width:150px;text-align:right">{val}{c.get("unit","%")}</div></div></div>'
+            for lab, val in c["rows"])
+        return f'<div class="img chart" style="background:{BG2};display:flex;flex-direction:column;justify-content:center;padding:110px 72px 40px">{rows}</div>'
+    raise ValueError(c["type"])
+
+
 def visual(s, spec, cache):
     """Parte de cima do slide de conteúdo: imagem sangrada, frase (zoom) ou diagrama (flow)."""
     tag = f'<div class="tag">{s["tag"]}</div>' if s.get("tag") else ""
@@ -128,6 +157,8 @@ def visual(s, spec, cache):
     if s.get("phrase"):                                    # zoom progressivo
         return (f'<div class="img" style="background:{BG2}"><div class="phrase" style="font-size:{s.get("zoom",60)}px">'
                 f'<span>{s["phrase"]}</span></div></div>{tag}')
+    if s.get("chart"):
+        return chart(s["chart"]) + tag
     if s.get("flow"):                                      # diagrama: etapas ligadas por setas (slides 4-5)
         hl = s.get("flow_hl", -1)
         n = len(s["flow"])

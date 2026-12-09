@@ -1,0 +1,11 @@
+Uma pesquisa da Gartner com 5.728 clientes, divulgada em agosto de 2024, mostrou que só 14% dos problemas de atendimento são resolvidos por completo no autoatendimento.
+
+Mesmo nos problemas que o próprio cliente chamou de muito simples, só 36% se resolveram ali. E a falha mais comum: em 43% dos casos, o cliente não encontrou conteúdo sobre o problema dele.
+
+O cliente não precisa de mais um menu. Precisa de uma IA que conheça os pedidos, o estoque e as regras da sua empresa, e que chame uma pessoa quando não souber a resposta.
+
+Antes de escolher a ferramenta, organize o que ela precisa saber.
+
+Fonte: Gartner, pesquisa com 5.728 clientes (press release de 19/08/2024).
+
+#atendimentoaocliente #inteligenciaartificial #autoatendimento #vendas #gestao
