@@ -46,10 +46,21 @@
    "kick": "O SEU INSTAGRAM",
    "title": "Conversa com a sua <i>conta</i>",
    "photo": "1577563908411-5077b6dc7624",
-   "caption": "E QUANDO VOCÊ ESTÁ NA RUA? →",
+   "caption": "E QUANDO VOCÊ FECHA O APP? →",
    "items": [
     "Conecta o seu <b>Instagram</b> e mostra, por exemplo, quem não te segue de volta.",
     "Você pede pelo <b>WhatsApp</b>, de onde estiver, sem abrir outro app."
+   ]
+  },
+  {
+   "type": "step",
+   "kick": "NO SEU HORÁRIO",
+   "title": "Trabalha <i>depois</i> que você sai",
+   "photo": "1495364141860-b0d03eccd065",
+   "caption": "E QUANDO VOCÊ ESTÁ NA RUA? →",
+   "items": [
+    "Roda <b>tarefas recorrentes</b> no horário que você marca, como um resumo toda segunda.",
+    "Segue a tarefa em segundo plano depois que você <b>fecha o app</b>, até você cancelar."
    ]
   },
   {
@@ -108,7 +119,7 @@
    "message": "O Muse organiza o <i>seu</i> dia. Quem vende ainda é o seu processo.",
    "size": 80,
    "closing": "Escreva como você atende, agenda<br>e faz pós-venda. É isso que qualquer IA<br>vai precisar <b>saber</b>.",
-   "sources": "FONTES: META (JUN E DEZ/2026), EXAME, TECHCRUNCH E AXIOS (SET/2026), INFOMONEY"
+   "sources": "FONTES: META (JUN E DEZ/2026, CENTRAL DE AJUDA), EXAME, TECHCRUNCH E AXIOS (SET/2026), INFOMONEY, @BRANDSDECODED__"
   }
  ]
 }
