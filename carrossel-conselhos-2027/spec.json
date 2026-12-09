@@ -1,0 +1,71 @@
+{
+  "format": "linha",
+  "handle": "@danieljennings",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "Conselhos brutalmente<br>honestos pra quem<br>tem empresa<br>em <i class=\"acc\">2027</i>.",
+      "size": 112, "top": 230,
+      "subtitle": "Nenhum deles é sobre ter <i class=\"acc\">mais ideias</i>.",
+      "sub_top": 800
+    },
+    {
+      "type": "step", "kick": "1 · O MARKETING", "title": "Nome bonito não <i>vende</i>",
+      "title_size": 100,
+      "photo": "1607083206869-4c7672e72a8a", "tag": "CAMPANHA SEM PROCESSO",
+      "caption": "O LEAD CHEGOU. QUEM RESPONDEU? →",
+      "items": ["A campanha atrai. Quem <b>vende</b> é o processo.",
+                "Antes do próximo nome criativo, desenhe o <b>caminho do lead</b>.",
+                "Interesse sem resposta vira <b>venda do concorrente</b>."]
+    },
+    {
+      "type": "step", "kick": "2 · A VELOCIDADE", "title": "Lead esfria em <i>horas</i>",
+      "photo": "1512941937669-90a1b58e7e9c", "tag": "TEMPO DE RESPOSTA",
+      "caption": "E QUEM DEVERIA ESTAR RESPONDENDO… →",
+      "items": ["Respondendo em até 1 hora, a chance de qualificar é <b>~7x maior</b>.",
+                "A média das empresas já foi de <b>42 horas</b>.",
+                "Ninguém no seu time consegue responder <b>24 horas por dia</b>."]
+    },
+    {
+      "type": "step", "kick": "3 · O VENDEDOR", "title": "Pare de entregar <i>endereços</i>",
+      "title_size": 92,
+      "photo": "1449965408869-eaa3f722e40d", "tag": "ELE ESTÁ NA RUA NO ESCURO",
+      "caption": "O QUE ELE PRECISA RECEBER É OUTRA COISA →",
+      "items": ["Vendedor passa <b>menos da metade</b> do tempo vendendo.",
+                "O resto vai em ligar, agendar, remarcar e fazer pós-venda.",
+                "Entregue <b>visitas agendadas</b>, com dia e hora."]
+    },
+    {
+      "type": "step", "kick": "4 · A IA", "title": "IA é <i>processo</i>, não app",
+      "photo": "1531482615713-2afd69097998", "tag": "ONDE A IA ENTRA DE VERDADE",
+      "caption": "MAS PROCESSO SEM GENTE NÃO ANDA →",
+      "items": ["Comprar ferramenta não muda nada se o processo <b>continua igual</b>.",
+                "Ponha a IA para <b>responder, qualificar e agendar</b>.",
+                "E para cuidar do <b>pós-venda</b>, que ninguém lembra de fazer."]
+    },
+    {
+      "type": "step", "kick": "5 · O TIME", "title": "Fale a <i>verdade</i> pro time",
+      "photo": "1542744173-8e7e53415bb0", "tag": "FEEDBACK SEM ENROLAÇÃO",
+      "caption": "E QUEM FALA A VERDADE PRA VOCÊ? →",
+      "items": ["Ninguém melhora no que <b>não sabe</b> que precisa melhorar.",
+                "Gentileza não é esconder o problema: é <b>dizer cedo</b>.",
+                "Meta clara, conversa franca e <b>acompanhamento</b> toda semana."]
+    },
+    {
+      "type": "step", "kick": "6 · VOCÊ", "title": "Não decida <i>sozinho</i>",
+      "photo": "1515169067868-5387ec356754", "tag": "CONSELHEIROS E MENTORES",
+      "caption": "ENTÃO, O QUE 2027 VAI COBRAR? →",
+      "items": ["O dono costuma ser o último a ouvir <b>um não</b>.",
+                "Tenha gente de fora que <b>discorde de você</b>.",
+                "Um bom conselho custa menos que <b>um ano de erro</b>."]
+    },
+    {
+      "type": "final", "kick": "O RECADO PRA 2027",
+      "message": "2027 não vai premiar a melhor ideia. Vai premiar quem tem <i class=\"acc\">processo</i>.",
+      "size": 86, "top": 300,
+      "closing": "Desenhe o processo. Coloque IA nele.<br>E deixe o seu time <b>vender</b>.",
+      "closing_top": 860,
+      "sources": "DADOS: HBR (2011), SALESFORCE · INSPIRADO EM BRUNO NARDON"
+    }
+  ]
+}
