@@ -114,6 +114,16 @@ referências vêm só a estratégia, o storytelling e as regras; o visual é del
 - Imagens: **fotos reais** que combinam com o texto de cada slide (seção 3.3). **Não usar API de geração de imagem**
   (Nano Banana/Gemini ou outra): o Daniel decidiu em 08/12/2026 não usar.
 
+### 3.0 Xadrez na grade (sempre)
+O Daniel quer a grade do perfil em **xadrez**: cada post alterna a cor do anterior. Com 3 colunas, alternar post a
+post já forma o xadrez. No `spec.json`, use `"tema": "escuro"` (azul-noite, padrão) ou `"tema": "claro"` (creme
+`#f4f0e8`, texto azul-noite, acento âmbar escuro `#9a4f08` para texto pequeno).
+- Antes de montar, veja a capa do post imediatamente anterior na fila (publicado ou agendado, em ordem de data) e
+  escolha o tema oposto. Na dúvida, meça a cor média do `slide1.png` dele (clara > 128).
+- Ao agendar a semana, monte a sequência inteira alternando (escuro, claro, escuro…).
+- Se um post for inserido no meio da fila, confira os vizinhos e troque o tema de quem quebrar o xadrez
+  (apague e reagende o post no Zernio com `DELETE /posts/<id>`).
+
 ### 3.1 As 5 regras de design (revisão obrigatória antes de mostrar a prévia)
 Vieram do segundo post de referência, da @gut1n (instagram.com/p/DfIH4czm2Rp, "carrossel que flopa vs. carrossel que
 viraliza"): conteúdo bom não salva
@@ -237,6 +247,7 @@ node   $SK/scripts/render.js saida/               # fatia em slide1..N.png e ger
 5. Guardar os PNGs e o preview numa pasta `carrossel-<tema>/` do repositório e fazer o commit.
 
 ## 6. Preferências do Daniel (acumuladas)
+- **Grade em xadrez**: alternar tema escuro/claro a cada post (seção 3.0). Pedido em 09/12/2026.
 - **Capa sem a barra de 3 textos no topo** ("Liderança com Propósito" / @ / data): só o @danieljennings centralizado.
 - **Formato livre**: não forçar "5 lições" nem lista de lições.
 - **Sem API de geração de imagem** (Nano Banana/Gemini): decisão do Daniel em 08/12/2026.

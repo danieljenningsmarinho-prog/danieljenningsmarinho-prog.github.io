@@ -20,33 +20,44 @@ IMG_H = 690                          # altura da imagem (sangrada) no topo de ca
 BAND_TOP, BAND_H = 0, IMG_H          # usado pelo panorama (cena-continua)
 # Identidade própria do @danieljennings (não imita nenhum perfil de referência):
 # fundo azul-noite, texto claro, acento âmbar, títulos em sans pesada (Plus Jakarta Sans 800), corpo em Inter.
-NAVY, NAVY2, INK = "#0e1a2b", "#17283f", "#f5f3ee"
-ACC = "#f2a93b"                      # âmbar: 8.9:1 sobre o azul-noite
-MUTED = "#a9b4c2"                    # 8.0:1 sobre o azul-noite
-ACC_TXT = ACC
+# Dois temas que se alternam post a post: com 3 colunas no perfil, alternar escuro/claro vira xadrez na grade.
+TEMAS = {
+    "escuro": dict(BG="#0e1a2b", BG2="#17283f", RGB="14,26,43", HEAD="#ffffff", BODY="{BODY}",
+                   MUTED="#a9b4c2", ACC="#f2a93b", ACC_TXT="#f2a93b", BOX="#22385a", BOX_TXT="#ffffff"),
+    "claro":  dict(BG="#f4f0e8", BG2="#e8e0d0", RGB="244,240,232", HEAD="#0e1a2b", BODY="#2a3646",
+                   MUTED="#566170", ACC="#f2a93b", ACC_TXT="#9a4f08", BOX="#ffffff", BOX_TXT="#0e1a2b"),
+}
+NAVY = "#0e1a2b"                     # texto sobre o marca-texto âmbar, nos dois temas
 
-CSS = f"""
+
+def usar_tema(nome):
+    globals().update(TEMAS[nome])
+    globals()["CSS"] = css()
+
+
+def css():
+    return f"""
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 *{{margin:0;padding:0;box-sizing:border-box}}
-body{{background:{NAVY};color:{INK};font-family:Inter,sans-serif;position:relative;overflow:hidden}}
-.acc{{color:{ACC}}} i{{font-style:normal;color:{ACC}}} b{{font-weight:700;color:#fff}}
+body{{background:{BG};color:{HEAD};font-family:Inter,sans-serif;position:relative;overflow:hidden}}
+.acc{{color:{ACC_TXT}}} i{{font-style:normal;color:{ACC_TXT}}} b{{font-weight:700;color:{HEAD}}}
 .hl{{background:{ACC};color:{NAVY};font-style:normal;padding:0 .12em;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}}
 .s{{position:absolute;top:0;width:{W}px;height:{H}px;overflow:hidden}}
 .img{{position:absolute;top:0;left:0;right:0;height:{IMG_H}px;overflow:hidden}}
 .img img{{width:100%;height:100%;object-fit:cover}}
-.img:after{{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,26,43,.55) 0%,rgba(14,26,43,0) 22%,rgba(14,26,43,0) 62%,{NAVY} 100%)}}
-.top{{position:absolute;top:56px;left:72px;right:72px;display:flex;justify-content:space-between;align-items:center;font-family:'Plus Jakarta Sans';font-weight:700;font-size:26px;color:#fff;z-index:5}}
-.top .pg{{background:rgba(14,26,43,.72);border-radius:30px;padding:8px 20px;letter-spacing:2px}}
-.top .h{{background:rgba(14,26,43,.72);border-radius:30px;padding:8px 20px}}
-.kick{{position:absolute;top:{IMG_H-40}px;left:72px;right:72px;font-family:'Plus Jakarta Sans';font-weight:800;font-size:24px;letter-spacing:4px;color:{ACC};display:flex;align-items:center;gap:16px;z-index:3}}
+.img:after{{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba({RGB},.55) 0%,rgba({RGB},0) 22%,rgba({RGB},0) 62%,{BG} 100%)}}
+.top{{position:absolute;top:56px;left:72px;right:72px;display:flex;justify-content:space-between;align-items:center;font-family:'Plus Jakarta Sans';font-weight:700;font-size:26px;color:{HEAD};z-index:5}}
+.top .pg{{background:rgba({RGB},.72);border-radius:30px;padding:8px 20px;letter-spacing:2px}}
+.top .h{{background:rgba({RGB},.72);border-radius:30px;padding:8px 20px}}
+.kick{{position:absolute;top:{IMG_H-40}px;left:72px;right:72px;font-family:'Plus Jakarta Sans';font-weight:800;font-size:24px;letter-spacing:4px;color:{ACC_TXT};display:flex;align-items:center;gap:16px;z-index:3}}
 .kick:before{{content:'';width:8px;height:34px;background:{ACC};border-radius:3px}}
-.title{{position:absolute;top:{IMG_H+12}px;left:72px;right:72px;height:200px;font-family:'Plus Jakarta Sans';font-weight:800;line-height:1.02;letter-spacing:-1.5px;color:#fff;overflow:hidden;z-index:3}}
-.tag{{position:absolute;left:72px;bottom:70px;background:rgba(14,26,43,.78);color:#fff;border:2px solid {ACC};border-radius:40px;padding:10px 22px;font-family:'Plus Jakarta Sans';font-weight:700;font-size:20px;letter-spacing:2px;z-index:3}}
-.note{{position:absolute;left:72px;right:72px;font-family:'Plus Jakarta Sans';font-weight:800;font-size:46px;line-height:1.08;z-index:3;color:#fff}}
+.title{{position:absolute;top:{IMG_H+12}px;left:72px;right:72px;height:200px;font-family:'Plus Jakarta Sans';font-weight:800;line-height:1.02;letter-spacing:-1.5px;color:{HEAD};overflow:hidden;z-index:3}}
+.tag{{position:absolute;left:72px;bottom:70px;background:rgba({RGB},.78);color:{HEAD};border:2px solid {ACC_TXT};border-radius:40px;padding:10px 22px;font-family:'Plus Jakarta Sans';font-weight:700;font-size:20px;letter-spacing:2px;z-index:3}}
+.note{{position:absolute;left:72px;right:72px;font-family:'Plus Jakarta Sans';font-weight:800;font-size:46px;line-height:1.08;z-index:3;color:{HEAD}}}
 .items{{position:absolute;top:{IMG_H+235}px;left:72px;right:72px}}
-.it{{display:flex;align-items:flex-start;gap:26px;margin-bottom:26px;font-size:33px;line-height:1.3;color:#e6e9ee}}
-.it .n{{flex:0 0 auto;font-family:'Plus Jakarta Sans';font-weight:800;font-size:33px;color:{ACC};min-width:46px}}
-.cap{{position:absolute;bottom:62px;right:72px;font-family:'Plus Jakarta Sans';font-weight:800;font-size:23px;letter-spacing:3px;color:{ACC}}}
+.it{{display:flex;align-items:flex-start;gap:26px;margin-bottom:26px;font-size:33px;line-height:1.3;color:{BODY}}}
+.it .n{{flex:0 0 auto;font-family:'Plus Jakarta Sans';font-weight:800;font-size:33px;color:{ACC_TXT};min-width:46px}}
+.cap{{position:absolute;bottom:62px;right:72px;font-family:'Plus Jakarta Sans';font-weight:800;font-size:23px;letter-spacing:3px;color:{ACC_TXT}}}
 .mono{{font-family:'Plus Jakarta Sans';font-weight:700;letter-spacing:3px;color:{MUTED}}}
 .cmp{{position:absolute;left:0;right:0;height:560px}}
 .cmp .pic{{position:absolute;left:0;top:0;width:430px;height:100%;overflow:hidden}}
@@ -56,8 +67,11 @@ body{{background:{NAVY};color:{INK};font-family:Inter,sans-serif;position:relati
 .cmp .ico{{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800}}
 .cmp .txt{{margin-top:22px;font-size:36px;line-height:1.3}}
 .cmp .txt b{{color:inherit}}
-.phrase{{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Plus Jakarta Sans';font-weight:800;line-height:1.02;color:#fff;padding:0 60px}}
+.phrase{{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Plus Jakarta Sans';font-weight:800;line-height:1.02;color:{HEAD};padding:0 60px}}
 """
+
+
+usar_tema("escuro")
 
 
 def photo(ref, cache):
@@ -86,15 +100,15 @@ def img(ref, cache, extra=""):
 def cover(s, handle, cache=None):
     """Capa: imagem sangrada na tela toda, degradê embaixo e manchete grande por cima (regra 6)."""
     bg = (f'<div style="position:absolute;inset:0"><img src="{photo(s["photo"], cache)}" style="width:100%;height:100%;object-fit:cover"></div>'
-          f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,26,43,.5) 0%,rgba(14,26,43,0) 18%,rgba(14,26,43,0) 38%,rgba(14,26,43,.92) 66%,{NAVY} 100%)"></div>'
+          f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba({RGB},.5) 0%,rgba({RGB},0) 18%,rgba({RGB},0) 38%,rgba({RGB},.92) 66%,{BG} 100%)"></div>'
           if s.get("photo") else "")
-    sub = (f'<div class="sobrefoto" style="font-size:40px;line-height:1.25;color:#e6e9ee;margin-top:28px">{s["subtitle"]}</div>'
+    sub = (f'<div class="sobrefoto" style="font-size:40px;line-height:1.25;color:{BODY};margin-top:28px">{s["subtitle"]}</div>'
            if s.get("subtitle") else "")
     return f"""{bg}<div class="top" style="justify-content:center"><span class="h">{handle}</span></div>
 <div class="sobrefoto" style="position:absolute;left:72px;right:72px;bottom:{s.get('bottom',170)}px">
 <div style="width:90px;height:10px;background:{ACC};border-radius:4px;margin-bottom:34px"></div>
-<div style="font-family:'Plus Jakarta Sans';font-weight:800;font-size:{s.get('size',96)}px;line-height:1.12;letter-spacing:-2px;color:#fff">{s['headline']}</div>{sub}</div>
-<div class="sobrefoto" style="position:absolute;bottom:72px;right:72px;font-family:'Plus Jakarta Sans';font-weight:800;font-size:24px;letter-spacing:4px;color:{ACC}">{s.get('footer','ARRASTA →')}</div>"""
+<div style="font-family:'Plus Jakarta Sans';font-weight:800;font-size:{s.get('size',96)}px;line-height:1.12;letter-spacing:-2px;color:{HEAD}">{s['headline']}</div>{sub}</div>
+<div class="sobrefoto" style="position:absolute;bottom:72px;right:72px;font-family:'Plus Jakarta Sans';font-weight:800;font-size:24px;letter-spacing:4px;color:{ACC_TXT}">{s.get('footer','ARRASTA →')}</div>"""
 
 
 def visual(s, spec, cache):
@@ -105,7 +119,7 @@ def visual(s, spec, cache):
         pos = "top:150px" if s.get("note_pos", "top") == "top" else "bottom:120px"
         note = f'<div class="note sobrefoto" style="{pos}">{s["note"]}</div>'
     if s.get("phrase"):                                    # zoom progressivo
-        return (f'<div class="img" style="background:{NAVY2}"><div class="phrase" style="font-size:{s.get("zoom",60)}px">'
+        return (f'<div class="img" style="background:{BG2}"><div class="phrase" style="font-size:{s.get("zoom",60)}px">'
                 f'<span>{s["phrase"]}</span></div></div>{tag}')
     if s.get("flow"):                                      # diagrama: etapas ligadas por setas (slides 4-5)
         hl = s.get("flow_hl", -1)
@@ -113,20 +127,20 @@ def visual(s, spec, cache):
         caixas = []
         for i, et in enumerate(s["flow"]):
             on = i == hl
-            bg, fg, num = (ACC, NAVY, NAVY) if on else ("#22385a", "#fff", ACC)
+            bg, fg, num = (ACC, NAVY, NAVY) if on else (BOX, BOX_TXT, ACC_TXT)
             caixas.append(f'<div style="flex:1;min-width:0;background:{bg};color:{fg};border-radius:22px;padding:26px 12px;text-align:center;'
                           f'display:flex;flex-direction:column;justify-content:center;box-shadow:0 14px 30px rgba(0,0,0,.25)">'
                           f'<div style="font-family:\'Plus Jakarta Sans\';font-weight:800;font-size:52px;line-height:1;color:{num}">{i+1}</div>'
                           f'<div style="font-size:{s.get("flow_size", 27 if n > 3 else 31)}px;font-weight:700;line-height:1.2;margin-top:12px">{et}</div></div>')
-        seta = f'<div style="font-size:46px;font-weight:800;color:{ACC};padding:0 8px;flex:none;align-self:center">→</div>'
-        return (f'<div class="img" style="background:{NAVY2};display:flex;align-items:center;padding:110px 56px 120px">'
+        seta = f'<div style="font-size:46px;font-weight:800;color:{ACC_TXT};padding:0 8px;flex:none;align-self:center">→</div>'
+        return (f'<div class="img" style="background:{BG2};display:flex;align-items:center;padding:110px 56px 120px">'
                 f'<div style="display:flex;align-items:stretch;width:100%;height:250px">{seta.join(caixas)}</div></div>{tag}')
     if spec["format"] == "cena-continua" and not s.get("photo"):
         return f'{tag}{note}'
     if s.get("photo"):
         blur = s.get("blur", 0)
         return img(s["photo"], cache, f"filter:blur({blur}px);transform:scale({1.08 if blur else 1})") + tag + note
-    return f'<div class="img" style="background:{NAVY2}"></div>{tag}{note}'
+    return f'<div class="img" style="background:{BG2}"></div>{tag}{note}'
 
 
 def step(s, n, total, spec, cache):
@@ -145,8 +159,8 @@ def final(s, n, total, spec, cache=None):
     return f"""{bg}{top(n, total, spec['handle'])}
 <div style="position:absolute;top:{s.get('top',300)}px;left:72px;right:72px">
 <div class="kick" style="position:static;margin-bottom:40px">{s.get('kick','')}</div>
-<div style="font-family:'Plus Jakarta Sans';font-weight:800;font-size:{s.get('size',84)}px;line-height:1.05;letter-spacing:-1.5px;color:#fff">{s['message']}</div>
-<div style="margin-top:56px;font-size:40px;line-height:1.35;color:#e6e9ee">{s.get('closing','')}</div></div>
+<div style="font-family:'Plus Jakarta Sans';font-weight:800;font-size:{s.get('size',84)}px;line-height:1.05;letter-spacing:-1.5px;color:{HEAD}">{s['message']}</div>
+<div style="margin-top:56px;font-size:40px;line-height:1.35;color:{BODY}">{s.get('closing','')}</div></div>
 <div class="mono" style="position:absolute;bottom:64px;left:72px;right:72px;font-size:18px">{s.get('sources','')}</div>"""
 
 
@@ -157,11 +171,11 @@ def compare(s, n, total, spec, cache):
         if part.get("photo"):
             filt = "grayscale(1) brightness(.8)" if wrong else "none"
             pic = f'<div class="pic"><img src="{photo(part["photo"], cache)}" style="filter:{filt}"></div>'
-        color = MUTED if wrong else "#fff"
+        color = MUTED if wrong else HEAD
         ico = (f'<span class="ico" style="border:3px solid {MUTED};color:{MUTED}">✕</span>' if wrong else
                f'<span class="ico" style="background:{ACC};color:{NAVY}">✓</span>')
         lab = part.get("label", "Errado" if wrong else "Certo")
-        return (f'<div class="cmp" style="top:{top_}px">{pic}<div class="body"><div class="lab" style="color:{color if wrong else ACC}">'
+        return (f'<div class="cmp" style="top:{top_}px">{pic}<div class="body"><div class="lab" style="color:{color if wrong else ACC_TXT}">'
                 f'{lab}{ico}</div><div class="txt" style="color:{color}">{part["text"]}</div></div></div>')
     return f"""{half(s['wrong'], 130, True)}
 <div style="position:absolute;top:700px;left:0;right:0;height:4px;background:{ACC}"></div>
@@ -184,6 +198,7 @@ def main():
     spec = json.loads(pathlib.Path(sys.argv[1]).read_text())
     out = pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
     spec.setdefault("handle", "@danieljennings")
+    usar_tema(spec.get("tema", "escuro"))
     cache = out / ".fotos"
     slides = spec["slides"]; total = len(slides)
     panels = []
