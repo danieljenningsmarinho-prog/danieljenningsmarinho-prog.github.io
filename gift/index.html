@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift Momentos · Camisetas, uniformes e roupas personalizadas</title>
+<meta name="description" content="Camisetas, uniformes e roupas personalizadas no atacado e varejo. Escolha a peça, conte a sua ideia e a gente cria junto com você.">
+<meta property="og:title" content="Gift Momentos · Roupas personalizadas">
+<meta property="og:description" content="Você tem uma ideia. A gente ajuda a tirar ela do papel.">
+<meta property="og:image" content="img/hero.jpg">
+<meta name="theme-color" content="#fb0a52">
+<link rel="icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<div class="faixa">
+  <div class="faixa-trilho">
+    <span>Atacado e varejo</span><span>Produção em 15 dias</span><span>Sua arte ou criada com a gente</span><span>Orçamento pelo WhatsApp</span>
+    <span aria-hidden="true">Atacado e varejo</span><span aria-hidden="true">Produção em 15 dias</span><span aria-hidden="true">Sua arte ou criada com a gente</span><span aria-hidden="true">Orçamento pelo WhatsApp</span>
+  </div>
+</div>
+
+<header class="topo">
+  <div class="topo-in">
+    <a href="#inicio" class="marca" aria-label="Gift Momentos, início"><img src="img/logo.png" alt="Gift Momentos" width="120" height="73"></a>
+    <nav class="menu" id="menu">
+      <a href="#colecao">Coleção</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#preco">Orçamento</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <button class="btn-lista" id="abrirLista" aria-label="Abrir lista de orçamento">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M7 4h10l1 3h3v2h-1.2l-1.6 10.4A2 2 0 0 1 16.2 21H7.8a2 2 0 0 1-2-1.6L4.2 9H3V7h3l1-3Zm-.8 5 1.6 10h8.4l1.6-10H6.2ZM8.4 6l-.3 1h7.8l-.3-1H8.4Z"/></svg>
+      <span>Minha lista</span><b id="contador">0</b>
+    </button>
+    <button class="btn-menu" id="btnMenu" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="inicio">
+
+<section class="hero">
+  <div class="hero-txt">
+    <p class="sobre">Gift Momentos</p>
+    <h1>Você tem uma ideia.<br><em>A gente ajuda a tirar ela do papel.</em></h1>
+    <p class="lead">Uma camiseta pode lembrar uma viagem. Um uniforme pode fazer uma equipe se sentir parte de alguma coisa. Escolha a peça, conte a sua ideia e a gente cria junto com você.</p>
+    <div class="acoes">
+      <a href="#colecao" class="btn btn-rosa">Ver a coleção</a>
+      <a class="btn btn-linha js-wa" data-msg="Oi, Pâmela! Vim pelo site da Gift Momentos e quero tirar uma ideia do papel.">Falar no WhatsApp</a>
+    </div>
+    <ul class="hero-num">
+      <li><b>17</b><span>modelos</span></li>
+      <li><b>+100</b><span>opções de cor</span></li>
+      <li><b>15 dias</b><span>de produção</span></li>
+    </ul>
+  </div>
+  <div class="hero-foto">
+    <img src="img/hero.jpg" alt="Mulher sorrindo vestindo camiseta branca com a estampa Gift Momentos" width="1000" height="1333">
+    <span class="adesivo">Feito<br>com você</span>
+  </div>
+</section>
+
+<section class="para-quem" aria-label="Para quem a gente faz">
+  <div class="cartao-ocasiao"><span>👥</span><b>Equipes</b><small>uniformes que fazem a turma se sentir parte</small></div>
+  <div class="cartao-ocasiao"><span>🎉</span><b>Eventos</b><small>aniversários, encontros, formaturas</small></div>
+  <div class="cartao-ocasiao"><span>🏷️</span><b>Marcas</b><small>a sua logo vestida no dia a dia</small></div>
+  <div class="cartao-ocasiao"><span>✈️</span><b>Viagens</b><small>camisetas que guardam lembranças</small></div>
+  <div class="cartao-ocasiao"><span>👨‍👩‍👧</span><b>Família</b><small>do 2 ao G3, todo mundo combina</small></div>
+</section>
+
+<section class="secao" id="colecao">
+  <div class="cab">
+    <p class="sobre">A coleção</p>
+    <h2>Escolha a sua peça.</h2>
+    <p>O preço é montado por <strong class="rosa">peça + estampa + quantidade</strong>. Toque numa peça para ver tecido, cores e medidas.</p>
+  </div>
+  <div class="filtros" id="filtros" role="tablist" aria-label="Filtrar por categoria"></div>
+  <p class="cat-desc" id="catDesc"></p>
+  <div class="grade" id="grade"></div>
+</section>
+
+<section class="secao secao-escura" id="como-funciona">
+  <div class="cab">
+    <p class="sobre">Como funciona</p>
+    <h2>Sem complicar.<br>A conversa vem antes da produção.</h2>
+  </div>
+  <ol class="passos">
+    <li><b>1</b><h3>Você conta</h3><p>Pode mandar texto, áudio, foto, print ou referência. Mesmo que ainda esteja tudo meio solto.</p></li>
+    <li><b>2</b><h3>A gente cria</h3><p>Pensamos em arte, produto, cores e aplicação que façam sentido.</p></li>
+    <li><b>3</b><h3>Ajustamos juntos</h3><p>Você vê, comenta e ajuda a deixar tudo com a sua cara.</p></li>
+    <li><b>4</b><h3>A ideia ganha forma</h3><p>Produzimos algo que antes só existia na sua cabeça.</p></li>
+  </ol>
+</section>
+
+<section class="secao" id="preco">
+  <div class="cab">
+    <p class="sobre">Orçamento</p>
+    <h2>Como montamos o seu preço.</h2>
+    <p>Não existe um valor fixo por camiseta. O seu preço é montado a partir de três escolhas, e a gente faz o orçamento junto com você.</p>
+  </div>
+  <div class="formula">
+    <div class="bloco"><span>01</span><h3>A peça</h3><p>O modelo e o tecido que você escolher na coleção.</p><ul><li>Modelo (comfort, oversized, regata...)</li><li>Tecido e gramatura</li></ul></div>
+    <div class="mais">+</div>
+    <div class="bloco"><span>02</span><h3>A estampa</h3><p>A personalização da sua arte.</p><ul><li>Tamanho da estampa</li><li>Número de cores</li><li>Posições: frente, costas, manga</li></ul></div>
+    <div class="mais">+</div>
+    <div class="bloco"><span>03</span><h3>A quantidade</h3><p>Quanto mais peças, menor o valor por unidade.</p><ul><li>Atacado</li><li>Varejo</li></ul></div>
+  </div>
+  <p class="igual"><b>Peça + Estampa + Quantidade</b> = seu preço</p>
+  <p class="centro nota">Os valores são passados no orçamento, pelo WhatsApp. Monte a sua lista na coleção e mande tudo de uma vez.</p>
+</section>
+
+<section class="cta-final" id="contato">
+  <div>
+    <p class="sobre claro">Como pedir</p>
+    <h2>Escolheu a sua peça?<br>Me chama.</h2>
+    <p>Mande pelo WhatsApp o modelo, a quantidade e a sua ideia. Pode ser uma foto, um print ou um áudio.</p>
+    <a class="btn btn-branco js-wa" data-msg="Oi, Pâmela! Escolhi a minha peça no site da Gift Momentos e quero um orçamento.">
+      <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.1l-1 1.3c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5v-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
+      (41) 92000-0196
+    </a>
+    <small>WhatsApp · Pâmela, Gift Momentos</small>
+  </div>
+  <ul class="garantias">
+    <li><b>15 dias</b><span>Prazo de produção</span></li>
+    <li><b>Atacado</b><span>e varejo</span></li>
+    <li><b>Sua arte</b><span>ou criada com a gente</span></li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <img src="img/logo.png" alt="Gift Momentos" width="100" height="61">
+  <p>Camisetas, uniformes e roupas personalizadas · Atacado e varejo</p>
+  <p><a class="js-wa" data-msg="Oi, Pâmela! Vim pelo site da Gift Momentos.">WhatsApp (41) 92000-0196</a></p>
+  <p class="mini">© <span id="ano"></span> Gift Momentos. As cores na tela são aproximadas.</p>
+</footer>
+
+<a class="wa-flutuante js-wa" data-msg="Oi, Pâmela! Vim pelo site da Gift Momentos." aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.1l-1 1.3c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5v-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
+</a>
+
+<!-- Detalhe do produto -->
+<dialog class="modal" id="modal" aria-labelledby="mNome">
+  <button class="fechar" data-fechar aria-label="Fechar">×</button>
+  <div class="modal-in">
+    <div class="m-foto"><img id="mFoto" alt=""></div>
+    <div class="m-info">
+      <p class="sobre" id="mCat"></p>
+      <h2 id="mNome"></h2>
+      <p class="m-tecido" id="mTecido"></p>
+      <div class="m-specs" id="mSpecs"></div>
+      <div class="selos" id="mSelos"></div>
+
+      <h3 class="m-tit">Cor <span id="mCorNome"></span></h3>
+      <div class="cores" id="mCores"></div>
+      <p class="mini" id="mObs"></p>
+
+      <h3 class="m-tit">Quantidade por tamanho</h3>
+      <div class="qtds" id="mQtds"></div>
+
+      <details class="medidas" id="mMedidas">
+        <summary>Tabela de medidas (cm)</summary>
+        <div id="mTabela"></div>
+      </details>
+
+      <div class="m-acoes">
+        <button class="btn btn-rosa" id="mAdd">Adicionar à lista</button>
+        <button class="btn btn-linha" id="mWa">Pedir esta no WhatsApp</button>
+      </div>
+      <p class="mini" id="mAviso" role="status"></p>
+    </div>
+  </div>
+</dialog>
+
+<!-- Lista de orçamento -->
+<aside class="gaveta" id="gaveta" aria-hidden="true" aria-labelledby="gTit">
+  <div class="gaveta-cab">
+    <h2 id="gTit">Minha lista de orçamento</h2>
+    <button class="fechar" id="fecharLista" aria-label="Fechar lista">×</button>
+  </div>
+  <div class="gaveta-corpo" id="gItens"></div>
+  <div class="gaveta-pe">
+    <label>Seu nome<input id="gNome" autocomplete="name" placeholder="Como podemos te chamar?"></label>
+    <label>Conte a sua ideia<textarea id="gIdeia" rows="3" placeholder="Ex.: logo da equipe na frente, nome nas costas, 2 cores…"></textarea></label>
+    <button class="btn btn-rosa largo" id="gEnviar">Enviar lista no WhatsApp</button>
+    <p class="mini centro">Sem compromisso: a Pâmela responde com o orçamento.</p>
+  </div>
+</aside>
+<div class="veu" id="veu"></div>
+
+<script src="produtos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
