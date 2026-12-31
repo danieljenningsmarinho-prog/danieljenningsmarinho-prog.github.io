@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Simulador do cartão próprio | Silcard</title>
+<style>
+:root{--navy:#0B1E3C;--ink:#14213A;--mut:#55617A;--line:#D9DFEA;--bg:#F3F5F9;--card:#fff;--in:#1F62C4;--out:#D9480F;--org:#F26322;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+header{background:var(--navy);color:#fff;padding:22px 0 84px}
+header img{height:64px;display:block}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.08;letter-spacing:-.025em;margin:34px 0 14px;max-width:17ch;text-wrap:balance}
+header p{margin:0;color:#C9D3E6;max-width:56ch}
+main{margin-top:-52px;display:grid;gap:20px;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
+section,.box{background:var(--card);border-radius:14px;padding:24px;border:1px solid var(--line);min-width:0}
+.col{display:grid;gap:20px;min-width:0}
+h2{font-size:21px;line-height:1.25;letter-spacing:-.01em;margin:0 0 16px}
+.f{margin:0 0 22px}
+.f:last-child{margin-bottom:0}
+.f label{display:block;font-weight:600}
+.f .h{color:var(--mut);font-size:15px;margin:2px 0 8px}
+.ctl{display:flex;gap:14px;align-items:center}
+.ctl input[type=range]{flex:1;min-width:0;accent-color:var(--org);height:32px}
+.num{display:flex;align-items:center;border:1px solid #8C98AE;border-radius:8px;background:#fff;padding:0 10px;height:46px;flex:none}
+.num input{border:0;outline:0;font:600 18px system-ui,sans-serif;color:var(--ink);width:56px;text-align:right;background:none;height:100%}
+.num.big{width:100%}.num.big input{flex:1;width:100%;font-size:24px;text-align:left;padding-left:8px}
+.num:focus-within,button:focus-visible,a:focus-visible,summary:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--in);outline-offset:2px}
+summary{cursor:pointer;font-weight:600;padding:4px 0;margin-top:20px}
+@media(min-width:821px){main>.col:first-child{position:sticky;top:20px}}
+details[open] summary{margin-bottom:18px}
+#hero{font-size:clamp(38px,6.4vw,62px);font-weight:750;letter-spacing:-.035em;line-height:1.05;font-variant-numeric:tabular-nums;margin:0}
+.k{color:var(--mut);margin:0 0 4px}
+#say{margin:14px 0 0;max-width:58ch}
+.scen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:22px 0 0;border-top:1px solid var(--line)}
+.scen div{padding:14px 12px 0 0}
+.scen div+div{padding-left:14px;border-left:1px solid var(--line)}
+.scen b{display:block;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scen span{font-size:14px;color:var(--mut);display:block;line-height:1.35}
+table{width:100%;border-collapse:collapse}
+td,th{padding:10px 0;text-align:left;font-weight:400;vertical-align:top;border-top:1px solid var(--line)}
+tr:first-child td,tr:first-child th{border-top:0}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:14px;font-weight:600}
+th small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+.bar{height:10px;margin-top:7px}.bar i{display:block;height:100%;border-radius:0 4px 4px 0;min-width:2px}
+.leg{display:flex;gap:18px;font-size:14px;color:var(--mut);margin:-6px 0 8px}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+tr.tot th,tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+ul{margin:0;padding-left:20px}li+li{margin-top:8px}
+.cta{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cta p{color:#C9D3E6;margin:0 0 18px}
+.cta a{display:inline-block;background:#fff;color:var(--navy);font-weight:700;text-decoration:none;padding:14px 22px;border-radius:10px}
+.note{font-size:14px;color:var(--mut);margin:14px 0 0}
+footer{padding:28px 0 48px;color:var(--mut);font-size:14px}footer p{max-width:85ch;margin:0 0 8px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}section,.box{padding:20px 18px}.scen b{font-size:16px}.scen div+div{padding-left:9px}.scen div{padding-right:4px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<img alt="Silcard" src="data:image/png;base64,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">
+<h1>O cartão próprio se paga no seu supermercado?</h1>
+<p>Coloque o seu faturamento e veja a conta completa: o que entra, o que sai e quanto dinheiro fica na rua.</p>
+</div></header>
+<div class="w"><main>
+<div class="col">
+<section aria-labelledby="t1"><h2 id="t1">Seu supermercado</h2>
+<div class="f"><label for="fat">Faturamento por mês</label><div class="h">Some todas as lojas.</div>
+<div class="num big"><span>R$</span><input id="fat" inputmode="numeric" autocomplete="off" value="1.000.000"></div></div>
+<div id="main"></div>
+<details><summary>Ajustar as outras contas</summary><div id="adv"></div></details>
+</section>
+</div>
+<div class="col">
+<section aria-live="polite"><p class="k">Resultado estimado por mês</p><p id="hero"></p><p id="say"></p>
+<div class="scen" id="scen"></div></section>
+<section><h2>De onde vem esse número</h2>
+<div class="leg"><span><i style="background:var(--in)"></i>Entra</span><span><i style="background:var(--out)"></i>Sai</span></div>
+<table id="tb"></table></section>
+<section><h2>Para começar</h2><table id="st"></table><p class="note" id="stn"></p></section>
+<section><h2>Quando não vale a pena</h2><ul>
+<li>A loja está sem caixa para esperar o cliente pagar a fatura.</li>
+<li>Ninguém da equipe vai consultar o crédito antes de aprovar.</li>
+<li>O cartão só troca a forma de pagar, sem trazer compra nova.</li></ul></section>
+<section class="cta"><h2>Quer conferir com os números da sua loja?</h2>
+<p>O WhatsApp abre com o resumo desta simulação. Você revisa antes de enviar.</p>
+<a id="wa" target="_blank" rel="noopener">Falar com a Silcard no WhatsApp</a></section>
+</div>
+</main></div>
+<footer><div class="w">
+<p>Simulação para orientar a conversa. Não é proposta nem promessa de resultado. O risco de o cliente não pagar é do supermercado.</p>
+<p>Juros e multas por atraso ficaram fora da conta. Trate o que entrar como reserva para perdas e confirme com o seu advogado quanto a loja pode cobrar.</p>
+<p>Taxa de cartão de crédito usada como referência: 2,09%, média do 2º trimestre de 2026 com base em dados do Banco Central. Troque pela taxa do seu contrato.</p>
+<p>Nada do que você digita é gravado ou enviado por esta página.</p></div></footer>
+<script>
+"use strict";
+// ===== Preços e contato: conferir com a Silcard antes de publicar =====
+const CFG={whats:"5548991990822",adm:0.0099,consulta:9.99,emissao:24.99,tarifa:18.90,lotes:[[300,21],[500,17],[1000,15],[2000,12]]};
+// id, rótulo, ajuda, valor, mín, máx, passo, sufixo
+const MAIN=[["pen","Vendas que passariam no cartão próprio","Em relação ao faturamento de hoje.",8,1,30,1,"%"],
+["nova","Quanto disso seria venda nova","Compra que hoje o cliente faz no concorrente.",20,0,60,1,"%"],
+["perda","Quanto você não receberia","Parte das vendas no cartão que vira calote.",3,0,25,0.5,"%"]];
+const ADV=[["marg","Margem sobre a venda","Preço menos o custo da mercadoria.",25,5,45,1,"%"],
+["cred","Vendas atuais no crédito","Entre os clientes que mudariam para o cartão próprio.",50,0,100,5,"%"],
+["mdr","Taxa atual da maquininha","No crédito.",2.09,0,6,0.01,"%"],
+["cap","Custo do dinheiro por mês","O que você paga ou deixa de ganhar.",1.5,0,6,0.1,"%"],
+["dias","Prazo médio até receber","Da compra até o pagamento da fatura.",30,15,60,1,"dias"],
+["gasto","Compra mensal por cliente ativo","No cartão próprio.",400,100,1500,10,"R$"],
+["ativ","Cartões que ficam em uso","De cada 100 emitidos, quantos compram todo mês.",30,10,90,5,"%"]];
+const $=i=>document.getElementById(i),S={};
+const br=(v,d=0)=>v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const rs=v=>{const r=Math.round(v);return (r<0?"− ":"")+"R$ "+br(Math.abs(r));};
+const show=v=>v.toLocaleString("pt-BR",{maximumFractionDigits:2});
+function parse(t){t=String(t).replace(/[^\d,.]/g,"");if(t.includes(","))t=t.replace(/\./g,"").replace(",",".");else if(/^\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,"");const n=parseFloat(t);return isFinite(n)?n:0;}
+function field([id,l,h,v,a,b,s,u]){S[id]=v;return `<div class="f"><label for="${id}">${l}</label><div class="h">${h}</div><div class="ctl"><input type="range" id="${id}_r" min="${a}" max="${b}" step="${s}" value="${v}" aria-label="${l}"><span class="num">${u==="R$"?"R$":""}<input id="${id}" inputmode="decimal" value="${show(v)}">${u==="R$"?"":"&nbsp;"+u}</span></div></div>`;}
+$("main").innerHTML=MAIN.map(field).join("");$("adv").innerHTML=ADV.map(field).join("");
+S.fat=1e6;
+function calc(o){const x={...S,...o},p=k=>x[k]/100,V=x.fat*p("pen"),N=V*p("nova"),M=V-N,C=M*p("cred"),D=M-C;
+ const rua=(C*Math.max(0,x.dias-30)+D*x.dias+N*(1-p("marg"))*x.dias)/30;
+ const r={V,N,margem:N*p("marg"),taxa:C*p("mdr"),perda:V*p("perda"),adm:V*(1-p("perda"))*CFG.adm,cap:rua*p("cap"),rua};
+ r.res=r.margem+r.taxa-r.perda-r.adm-r.cap;return r;}
+function empate(){const a=calc({nova:0}).res,b=calc({nova:100}).res;if(a>=0)return 0;if(b<=0)return null;return Math.ceil(-a/(b-a)*100);}
+function draw(){
+ const r=calc({}),e=empate();
+ $("hero").textContent=rs(r.res);
+ $("say").textContent=(r.V<=0?"Preencha o faturamento para ver a conta.":e===null?"Com essas contas, o cartão não se paga nem com todas as vendas sendo novas. Reveja a perda e a margem.":e===0?"Com essas contas, o cartão se paga mesmo sem venda nova.":`O cartão começa a se pagar quando pelo menos ${e}% das vendas nele são novas. Você colocou ${show(S.nova)}%.`);
+ const sc=[["Se for mal",{nova:S.nova/2,perda:Math.min(100,S.perda*2)},"metade da venda nova, dobro da perda"],["Como você colocou",{},`${show(S.nova)}% nova, ${show(S.perda)}% de perda`],["Se for bem",{nova:Math.min(100,S.nova*1.5),perda:S.perda*.7},"50% mais venda nova, 30% menos perda"]];
+ $("scen").innerHTML=sc.map(([t,o,d])=>`<div><span>${t}</span><b>${rs(calc(o).res)}</b><span>${d}</span></div>`).join("");
+ const L=[["Margem das vendas novas",`${rs(r.N)} em compras novas`,r.margem,1],["Taxa de maquininha que você deixa de pagar","Só sobre o que hoje passa no crédito",r.taxa,1],["Clientes que não pagam",`${show(S.perda)}% de ${rs(r.V)}`,-r.perda,0],["Administração Silcard","0,99% sobre o que você recebe",-r.adm,0],["Custo do dinheiro na rua",`${rs(r.rua)} esperando pagamento`,-r.cap,0]];
+ const mx=Math.max(1,...L.map(l=>Math.abs(l[2])));
+ $("tb").innerHTML=L.map(l=>`<tr><th scope="row">${l[0]}<small>${l[1]}</small><div class="bar"><i style="width:${Math.abs(l[2])/mx*100}%;background:var(--${l[3]?"in":"out"})"></i></div></th><td>${l[3]?"+ ":""}${rs(l[2])}</td></tr>`).join("")+`<tr class="tot"><th scope="row">Resultado do mês</th><td>${rs(r.res)}</td></tr>`;
+ const cli=S.gasto>0?Math.ceil(r.V/S.gasto):0,car=S.ativ>0?Math.ceil(cli/(S.ativ/100)):0;
+ let q=0,un=0;const big=CFG.lotes[CFG.lotes.length-1];
+ if(car>big[0]){q=Math.ceil(car/big[0])*big[0];un=big[1];}else if(car>0)[q,un]=CFG.lotes.find(l=>l[0]>=car);
+ const lote=q*un,cons=car*CFG.consulta,vol=car*CFG.emissao,ini=vol-lote-cons;
+ $("st").innerHTML=[["Clientes comprando todo mês",br(cli)],["Cartões a emitir",br(car)],[`Lote de ${br(q)} cartões`,rs(-lote)],["Consultas de crédito",rs(-cons)],["Taxa de emissão paga pelos clientes","+ "+rs(vol)]].map(a=>`<tr><th scope="row">${a[0]}</th><td>${a[1]}</td></tr>`).join("")+`<tr class="tot"><th scope="row">Saldo da emissão</th><td>${rs(ini)}</td></tr><tr><th scope="row">Caixa para financiar as compras</th><td>${rs(r.rua)}</td></tr>`;
+ $("stn").textContent=`O seu cliente paga R$ ${br(CFG.emissao,2)} pelo cartão e R$ ${br(CFG.tarifa,2)} em cada mês com fatura. Para quem compra ${rs(S.gasto)} por mês, a tarifa equivale a ${S.gasto>0?br(CFG.tarifa/S.gasto*100,1):0}% da compra. Consultas de clientes recusados não estão na conta.`;
+ $("wa").href="https://wa.me/"+CFG.whats+"?text="+encodeURIComponent(`Olá! Fiz a simulação do cartão próprio.\nFaturamento: ${rs(S.fat)} por mês\nVendas no cartão: ${show(S.pen)}% (${rs(r.V)})\nVenda nova: ${show(S.nova)}%\nPerda: ${show(S.perda)}%\nResultado estimado: ${rs(r.res)} por mês\nQuero conferir com os números da minha loja.`);
+}
+for(const [id,,,,a,b] of [...MAIN,...ADV]){
+ $(id+"_r").addEventListener("input",e=>{S[id]=+e.target.value;$(id).value=show(S[id]);draw();});
+ $(id).addEventListener("input",e=>{S[id]=Math.min(b,parse(e.target.value));$(id+"_r").value=S[id];draw();});
+ $(id).addEventListener("blur",e=>{S[id]=Math.max(a,Math.min(b,S[id]));e.target.value=show(S[id]);$(id+"_r").value=S[id];draw();});
+}
+$("fat").addEventListener("input",e=>{const n=parseInt(e.target.value.replace(/\D/g,"").slice(0,11)||"0",10);S.fat=n;e.target.value=n?br(n):"";draw();});
+draw();
+</script>
+</body></html>
