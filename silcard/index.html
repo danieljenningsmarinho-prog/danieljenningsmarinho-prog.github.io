@@ -69,7 +69,7 @@ details summary{cursor:pointer;font-weight:600;font-size:14px}
 <body>
 <header>
   <h1>Prospecção Silcard: mercados do interior</h1>
-  <p>Encontra mercados independentes no interior do Amazonas e de Rondônia, pelo Google Maps e pelo OpenStreetMap, e organiza os leads.</p>
+  <p>Encontra mercados independentes no interior do Amazonas, de Rondônia e do Paraná, pelo Google Maps e pelo OpenStreetMap, e organiza os leads.</p>
 </header>
 
 <main>
@@ -80,6 +80,7 @@ details summary{cursor:pointer;font-weight:600;font-size:14px}
     <select id="uf">
       <option value="AM">Amazonas (interior, sem Manaus)</option>
       <option value="RO">Rondônia (interior, sem Porto Velho)</option>
+      <option value="PR">Paraná (interior, sem Curitiba)</option>
     </select>
     <label>Cidades <span class="muted" id="cityCount"></span></label>
     <div class="row" style="margin-bottom:6px">
@@ -175,9 +176,11 @@ const STATES = {
   AM: { name: "Amazonas", ibge: 13, capital: "Manaus", center: [-4.5, -63.5], zoom: 5,
     cities: ["Alvarães","Amaturá","Anamã","Anori","Apuí","Atalaia do Norte","Autazes","Barcelos","Barreirinha","Benjamin Constant","Beruri","Boa Vista do Ramos","Boca do Acre","Borba","Caapiranga","Canutama","Carauari","Careiro","Careiro da Várzea","Coari","Codajás","Eirunepé","Envira","Fonte Boa","Guajará","Humaitá","Ipixuna","Iranduba","Itacoatiara","Itamarati","Itapiranga","Japurá","Juruá","Jutaí","Lábrea","Manacapuru","Manaquiri","Manicoré","Maraã","Maués","Nhamundá","Nova Olinda do Norte","Novo Airão","Novo Aripuanã","Parintins","Pauini","Presidente Figueiredo","Rio Preto da Eva","Santa Isabel do Rio Negro","Santo Antônio do Içá","São Gabriel da Cachoeira","São Paulo de Olivença","São Sebastião do Uatumã","Silves","Tabatinga","Tapauá","Tefé","Tonantins","Uarini","Urucará","Urucurituba"] },
   RO: { name: "Rondônia", ibge: 11, capital: "Porto Velho", center: [-10.9, -62.8], zoom: 6,
-    cities: ["Alta Floresta D'Oeste","Alto Alegre dos Parecis","Alto Paraíso","Alvorada D'Oeste","Ariquemes","Buritis","Cabixi","Cacaulândia","Cacoal","Campo Novo de Rondônia","Candeias do Jamari","Castanheiras","Cerejeiras","Chupinguaia","Colorado do Oeste","Corumbiara","Costa Marques","Cujubim","Espigão D'Oeste","Governador Jorge Teixeira","Guajará-Mirim","Itapuã do Oeste","Jaru","Ji-Paraná","Machadinho D'Oeste","Ministro Andreazza","Mirante da Serra","Monte Negro","Nova Brasilândia D'Oeste","Nova Mamoré","Nova União","Novo Horizonte do Oeste","Ouro Preto do Oeste","Parecis","Pimenta Bueno","Pimenteiras do Oeste","Presidente Médici","Primavera de Rondônia","Rio Crespo","Rolim de Moura","Santa Luzia D'Oeste","São Felipe D'Oeste","São Francisco do Guaporé","São Miguel do Guaporé","Seringueiras","Teixeirópolis","Theobroma","Urupá","Vale do Anari","Vale do Paraíso","Vilhena"] }
+    cities: ["Alta Floresta D'Oeste","Alto Alegre dos Parecis","Alto Paraíso","Alvorada D'Oeste","Ariquemes","Buritis","Cabixi","Cacaulândia","Cacoal","Campo Novo de Rondônia","Candeias do Jamari","Castanheiras","Cerejeiras","Chupinguaia","Colorado do Oeste","Corumbiara","Costa Marques","Cujubim","Espigão D'Oeste","Governador Jorge Teixeira","Guajará-Mirim","Itapuã do Oeste","Jaru","Ji-Paraná","Machadinho D'Oeste","Ministro Andreazza","Mirante da Serra","Monte Negro","Nova Brasilândia D'Oeste","Nova Mamoré","Nova União","Novo Horizonte do Oeste","Ouro Preto do Oeste","Parecis","Pimenta Bueno","Pimenteiras do Oeste","Presidente Médici","Primavera de Rondônia","Rio Crespo","Rolim de Moura","Santa Luzia D'Oeste","São Felipe D'Oeste","São Francisco do Guaporé","São Miguel do Guaporé","Seringueiras","Teixeirópolis","Theobroma","Urupá","Vale do Anari","Vale do Paraíso","Vilhena"] },
+  PR: { name: "Paraná", ibge: 41, capital: "Curitiba", center: [-24.7, -51.8], zoom: 7,
+    cities: ["Almirante Tamandaré", "Arapoti", "Bituruna", "Campo Largo", "Campo Mourão", "Carambeí", "Castro", "Cerro Azul", "Chopinzinho", "Coronel Vivida", "Cruz Machado", "Dois Vizinhos", "Francisco Beltrão", "General Carneiro", "Goioerê", "Guaíra", "Guarapuava", "Imbituva", "Irati", "Ivaiporã", "Jaguariaíva", "Lapa", "Laranjeiras do Sul", "Loanda", "Mallet", "Marechal Cândido Rondon", "Medianeira", "Ortigueira", "Palmas", "Palmeira", "Paranavaí", "Pato Branco", "Pinhão", "Pitanga", "Prudentópolis", "Quedas do Iguaçu", "Rebouças", "Reserva", "Rio Azul", "Rio Branco do Sul", "Rio Negro", "Santo Antônio da Platina", "São Mateus do Sul", "Sengés", "Telêmaco Borba", "Tibagi", "Ubiratã", "União da Vitória", "Wenceslau Braz"] }
 };
-const DEFAULT_CHAINS = ["Atacadão","Assaí","Carrefour","Makro","DB Supermercados","Nova Era","Irmãos Gonçalves","Fort Atacadista","Atack","Pátio Gourmet","Mateus","Grupo Mateus","Big Bompreço","Walmart","Pão de Açúcar","Extra"];
+const DEFAULT_CHAINS = ["Atacadão","Assaí","Carrefour","Makro","DB Supermercados","Nova Era","Irmãos Gonçalves","Fort Atacadista","Atack","Pátio Gourmet","Mateus","Grupo Mateus","Big Bompreço","Walmart","Pão de Açúcar","Muffato","Condor","Festval","Angeloni","Jacomar","Superpão"];
 const STATUSES = [["novo","Novo"],["contatar","A contatar"],["contatado","Contatado"],["interessado","Interessado"],["visita","Visita marcada"],["fechado","Fechado"],["descartado","Descartado"]];
 const STATUS_COLOR = {novo:"#0b5cad",contatar:"#6a4fc9",contatado:"#b7791f",interessado:"#1d8a4e",visita:"#0f8f8f",fechado:"#145c33",descartado:"#8a94a0"};
 const GOOGLE_FIELDS = ["id","displayName","formattedAddress","location","nationalPhoneNumber","internationalPhoneNumber","rating","userRatingCount","websiteURI","googleMapsURI","businessStatus","primaryType","types"];
