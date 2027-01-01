@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lembretes-whatsapp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "triggers": { "crons": ["* * * * *"] },
+  "ai": { "binding": "AI" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "lembretes", "database_id": "PREENCHER-NO-DEPLOY", "migrations_dir": "migrations" }
+  ],
+  "vars": {
+    "NOME": "Amiel",
+    "FUSO": "America/Sao_Paulo",
+    "AVISOS": "30,15,0",
+    "MODELO": "claude-opus-5-6",
+    "TEMPLATE": "lembrete_pessoal"
+  },
+  "observability": { "enabled": true }
+}
