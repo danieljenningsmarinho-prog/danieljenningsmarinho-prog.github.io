@@ -106,7 +106,7 @@ test("lembrete para quem nunca escreveu sai pelo modelo; depois botão sem id fu
   await mandar(ANA, { text: "lembra o Beto" });
   assert.match(enviados[0].corpo.message, /Vou avisar Beto/);
   enviados = [];
-  await avisar(env, Date.now() + 61 * MIN);
+  await avisar(env, (await linhas())[0].evento);
   assert.equal(enviados[0].corpo.participantId, BETO);
   assert.deepEqual(enviados[0].corpo.templateParams, ["Beto", "Levar o carro (pedido de Ana) 🕒 É agora!"]);
 
